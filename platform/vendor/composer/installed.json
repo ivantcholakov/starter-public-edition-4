@@ -1359,17 +1359,17 @@
         },
         {
             "name": "netcarver/textile",
-            "version": "v4.1.4",
-            "version_normalized": "4.1.4.0",
+            "version": "v4.1.20",
+            "version_normalized": "4.1.20.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/textile/php-textile.git",
-                "reference": "53593a5a57b4c1db37d96237ab204b4d5548f19f"
+                "reference": "4c7435882e3117320dcbffbe34e3cab064eff3bd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/textile/php-textile/zipball/53593a5a57b4c1db37d96237ab204b4d5548f19f",
-                "reference": "53593a5a57b4c1db37d96237ab204b4d5548f19f",
+                "url": "https://api.github.com/repos/textile/php-textile/zipball/4c7435882e3117320dcbffbe34e3cab064eff3bd",
+                "reference": "4c7435882e3117320dcbffbe34e3cab064eff3bd",
                 "shasum": ""
             },
             "require": {
@@ -1378,11 +1378,12 @@
             "require-dev": {
                 "phpstan/phpstan": "1.12.11",
                 "phpunit/phpunit": "^9.5.20",
-                "psy/psysh": "^0.12.4",
+                "psy/psysh": "dev-main#b0d75ae4d3e2384770ce3dd0ad8e171ddd79ba86@dev",
                 "squizlabs/php_codesniffer": "3.*",
                 "symfony/yaml": "^5.4.40"
             },
-            "time": "2025-12-20T18:52:55+00:00",
+            "time": "2026-12-23T19:57:14+00:00",
+            "published-time": "2026-12-23T19:58:04+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {

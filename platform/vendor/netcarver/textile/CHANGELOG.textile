@@ -2,6 +2,81 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
+h2. "Version 4.1.20 - 2026/12/23":https://github.com/textile/php-textile/releases/tag/v4.1.20
+
+* In lite mode, do not insert extra trailing space at the end of a paragraph, if the paragraph ends to substitution glyph symbol, such as a double quote. Now the generated result matches non-lite mode.
+* Improve handling of long individual lines that end to a line break and appear at the middle of a longer paragraph block. During line break post-processing pass, only check existance of single required character on the line, rather than capturing the whole line.
+
+h2. "Version 4.1.19 - 2026/12/18":https://github.com/textile/php-textile/releases/tag/v4.1.19
+
+* Improve processing of needlessly deeply nested ordered or unordered lists. Limits the maximum ordered and unordered list nesting depth to 32 layers, giving it to safe bailout limit. This avoids the parser from trying to process a list that is thousands of layers deep.
+
+h2. "Version 4.1.18 - 2026/12/18":https://github.com/textile/php-textile/releases/tag/v4.1.18
+
+* Improve large paragraph handling, in cases where the paragraph starts with thousands of hyphens. Previously, the paragraph would be swallowed if it contained too many leading hyphens, due to the hyphens being matched as a potential table's starting vertical alignment attribute.
+
+h2. "Version 4.1.17 - 2026/12/17":https://github.com/textile/php-textile/releases/tag/v4.1.17
+
+* Cache span tag regular expression fragments to avoid rebuilding them on each recursive span tag parsing call.
+* Improve parsing performance when the parser is given a malicious document containing a large repeating noteref link opening syntax (fixes "GHSA-8cx9-2gr4-3qcj":https://github.com/textile/php-textile/security/advisories/GHSA-8cx9-2gr4-3qcj).
+* Improve link alias and large paragraph handling, in cases where it contains hundreds or thousands of instances what looks like a potential opening of a link alias. Previously, the paragraph would be swallowed if it contained too many square bracket pairs in a row.
+
+h2. "Version 4.1.16 - 2026/12/17":https://github.com/textile/php-textile/releases/tag/v4.1.16
+
+* Fixed: In restricted mode, keeps a link URL's trailing ampersand intact. Previously, in restricted mode, if the ampersand was the last character of the used URL, the encoded @&amp;@ entity would be split by the semicolon between the link URL and the text rendered after the link, generating different result than in unrestricted mode ("#238":https://github.com/textile/php-textile/pull/238, thank you "shaurya703":https://github.com/shaurya703).
+
+h2. "Version 4.1.15 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.15
+
+* Fixed: Regression introduced in v4.1.14, where a span following right after a punctuation symbol and a line-break, would eat the line-break and repeat the punctuation ("#237":https://github.com/textile/php-textile/pull/237, thank you "BenMorel":https://github.com/BenMorel).
+
+h2. "Version 4.1.14 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.14
+
+* This release contains optimizations and performance improvements, allowing processing of larger Textile documents.
+* Improve processing of larger individual paragraphs with reduced server load. Historically, PHP-Textile parses given documents one paragraph block at a time. Previously, individual paragraph block could only be so long, until the regular expression based parsing system would swallow the paragraph block due to it's length, rendering it as a set of empty paragraph tags. Now individual paragraph can be tens of thousands of words long, with thousands of span tags.
+* Span tag parsing no longer uses individual complex regular expression, but scans document lines for potential candidates and evaluates each one-by-one, avoiding issues with regular expression capture, lookahead and lookbehind limits.
+* Shelving and shelf retrieval post-pass no longer uses regular expressions, but strict token replacements. This improves performance if the document contains thousands of shelved tokens, such as URLs or span tags' HTML fragments.
+* Line-break post pass' enclosing HTML element lookup no longer uses regular expressions, but simplified tag-pair token scanning.
+
+h2. "Version 4.1.13 - 2026/12/04":https://github.com/textile/php-textile/releases/tag/v4.1.13
+
+* Fix closing span tag handling regression introduced in PHP-Textile version 4.1.10. If a line contains two or more instances of the same span tag, the span tag will terminate on the next closing tag instance, rather than on the first one, like it did before version 4.1.10 (closes "#235":https://github.com/textile/php-textile/issues/235).
+
+h2. "Version 4.1.12 - 2026/11/28":https://github.com/textile/php-textile/releases/tag/v4.1.12
+
+* Allow wrapping links in @+@, @-@ and @_@ Textile span tags. Previously the link would swallow the trailing Textile syntax character attached to the URL, making it part of the link href. Now the trailing tag syntax characters are excluded from the URL, unless the URL is wrapped in square brackets, allowing trailing @+@, @-@ and @_@ Textile syntax characters be used at the end of the URL (closes "#234":https://github.com/textile/php-textile/issues/234).
+
+h2. "Version 4.1.11 - 2026/11/26":https://github.com/textile/php-textile/releases/tag/v4.1.11
+
+* Optimize uppercase word handling and caps span wrapping. Improves parsing performance when the parser is given a malicious document containing a long line of multiple uppercase words.
+
+h2. "Version 4.1.10 - 2026/11/26":https://github.com/textile/php-textile/releases/tag/v4.1.10
+
+* Use tempered greedy token regular expression pattern for span tag parsing pass, improving parsing performance when the parser is given a malicious document containing a deeply nested Textile span tag structure (fixes "GHSA-g2xq-387j-r2vx":https://github.com/textile/php-textile/security/advisories/GHSA-g2xq-387j-r2vx).
+
+h2. "Version 4.1.9 - 2026/11/13":https://github.com/textile/php-textile/releases/tag/v4.1.9
+
+* Improve support for literal IPv6 addresses in links. Supports literal IPv6 address format's square bracket syntax in regular Textile links.
+* Fixed: Avoid eating single trailing angle bracket characters that is used right after link URL. Instead, render the trailing angle bracket after the link, similarly how @!@, @,@ and @.@ symbols already worked.
+* Fixed: Handle trailing angle brackets that are used right after link URL the same way in restricted and unrestricted modes, rendering the angle bracket in HTML encoded format after the link. Previously in restricted mode, part of the HTML encoded character would be included in the URL and @;@ would be rendered after the link.
+
+h2. "Version 4.1.8 - 2026/11/09":https://github.com/textile/php-textile/releases/tag/v4.1.8
+
+* This is a security update, which fixes XSS vulnerability in notextile tag handling.
+* Fixed: In restricted mode, escape quotes used within notextile blocks (fixes "GHSA-vm23-93g8-64vv":https://github.com/textile/php-textile/security/advisories/GHSA-vm23-93g8-64vv).
+
+h2. "Version 4.1.7 - 2026/11/02":https://github.com/textile/php-textile/releases/tag/v4.1.7
+
+* Use tempered greedy token regular expression pattern for line-break conversion post-processing pass, to improve parsing performance when the parser is given a document with a deeply nested raw HTML paragraph structure (fixes "GHSA-xv54-7vfx-96j8":https://github.com/textile/php-textile/security/advisories/GHSA-xv54-7vfx-96j8).
+
+h2. "Version 4.1.6 - 2026/10/16":https://github.com/textile/php-textile/releases/tag/v4.1.6
+
+* Improved support for BCP 47 language tags. Reduces language code restrictions, allowing the use of three letter language codes, and languages with multiple RFC 5646 sub-tags (closes "#233":https://github.com/textile/php-textile/issues/233).
+
+h2. "Version 4.1.5 - 2026/08/21":https://github.com/textile/php-textile/releases/tag/v4.1.5
+
+* This is a security update, which fixes stored XSS vulnerability in cite tag's cite attribute handling.
+* Fixed: Escape any HTML special characters used in cite tag's cite attribute (fixes "GHSA-8c32-52rh-j928":https://github.com/textile/php-textile/security/advisories/GHSA-8c32-52rh-j928).
+
 h2. "Version 4.1.4 - 2025/12/20":https://github.com/textile/php-textile/releases/tag/v4.1.4
 
 * Fix PHP 8.5 compatibility issues with note list rendering.
@@ -9,7 +84,7 @@ h2. "Version 4.1.4 - 2025/12/20":https://github.com/textile/php-textile/releases
 h2. "Version 4.1.3 - 2025/01/07":https://github.com/textile/php-textile/releases/tag/v4.1.3
 
 * This is a security update, which fixes stored XSS vulnerability in image link handing.
-* Fixed: In restricted mode, restrict image link protocol. Previously and an image link's href allowed all protocols in restricted mode. Now it goes through the same validation as text links.
+* Fixed: In restricted mode, restrict image link protocol. Previously and an image link's href allowed all protocols in restricted mode. Now it goes through the same validation as text links (fixes "GHSA-95m2-chm4-mq7m":https://github.com/textile/php-textile/security/advisories/GHSA-95m2-chm4-mq7m).
 
 h2. "Version 4.1.2 - 2024/08/29":https://github.com/textile/php-textile/releases/tag/v4.1.2
 
