@@ -27,7 +27,7 @@
         "symfony/options-resolver": "8.2.0",
         "symfony/process": "8.2.2",
         "symfony/filesystem": "8.2.2",
-        "symfony/finder": "7.4.8",
+        "symfony/finder": "8.2.2",
         "psr/cache": "3.0.0",
         "fg/multiplayer": "1.2.1",
         "voku/portable-utf8": "6.1.1",
