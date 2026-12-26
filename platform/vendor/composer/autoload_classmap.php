@@ -1474,6 +1474,8 @@ return array(
     'Twig\\Util\\TemplateDirIterator' => $vendorDir . '/twig/twig/src/Util/TemplateDirIterator.php',
     'UnhandledMatchError' => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
     'ValueError' => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
+    'Voku\\PortableAsciiMappingData\\BankMap' => $vendorDir . '/voku/portable-ascii-mapping-data/src/BankMap.php',
+    'Voku\\PortableUtf8EmojiData\\EmojiMap' => $vendorDir . '/voku/portable-utf8-emoji-data/src/EmojiMap.php',
     'WhichBrowser\\Analyser' => $vendorDir . '/whichbrowser/parser/src/Analyser.php',
     'WhichBrowser\\Analyser\\Camouflage' => $vendorDir . '/whichbrowser/parser/src/Analyser/Camouflage.php',
     'WhichBrowser\\Analyser\\Corrections' => $vendorDir . '/whichbrowser/parser/src/Analyser/Corrections.php',

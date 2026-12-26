@@ -54,6 +54,11 @@ class ComposerStaticInite8cec9e0c2dc76883ed32798db3a44e5
         array (
             'WhichBrowser\\' => 13,
         ),
+        'V' =>
+        array (
+            'Voku\\PortableUtf8EmojiData\\' => 27,
+            'Voku\\PortableAsciiMappingData\\' => 30,
+        ),
         'T' =>
         array (
             'Twig\\Extra\\String\\' => 18,
@@ -147,6 +152,14 @@ class ComposerStaticInite8cec9e0c2dc76883ed32798db3a44e5
         'WhichBrowser\\' =>
         array (
             0 => __DIR__ . '/..' . '/whichbrowser/parser/src',
+        ),
+        'Voku\\PortableUtf8EmojiData\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/voku/portable-utf8-emoji-data/src',
+        ),
+        'Voku\\PortableAsciiMappingData\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/voku/portable-ascii-mapping-data/src',
         ),
         'Twig\\Extra\\String\\' =>
         array (
@@ -1834,6 +1847,8 @@ class ComposerStaticInite8cec9e0c2dc76883ed32798db3a44e5
         'Twig\\Util\\TemplateDirIterator' => __DIR__ . '/..' . '/twig/twig/src/Util/TemplateDirIterator.php',
         'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
         'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
+        'Voku\\PortableAsciiMappingData\\BankMap' => __DIR__ . '/..' . '/voku/portable-ascii-mapping-data/src/BankMap.php',
+        'Voku\\PortableUtf8EmojiData\\EmojiMap' => __DIR__ . '/..' . '/voku/portable-utf8-emoji-data/src/EmojiMap.php',
         'WhichBrowser\\Analyser' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser.php',
         'WhichBrowser\\Analyser\\Camouflage' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Camouflage.php',
         'WhichBrowser\\Analyser\\Corrections' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Corrections.php',
