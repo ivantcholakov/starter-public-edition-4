@@ -22,7 +22,7 @@
         "symfony/polyfill-intl-messageformatter": "1.38.0",
         "symfony/polyfill-intl-normalizer": "1.43.0",
         "symfony/polyfill-uuid": "1.43.0",
-        "symfony/deprecation-contracts": "3.7.0",
+        "symfony/deprecation-contracts": "3.8.1",
         "symfony/string": "8.1.0",
         "symfony/options-resolver": "7.4.8",
         "symfony/process": "7.4.13",
