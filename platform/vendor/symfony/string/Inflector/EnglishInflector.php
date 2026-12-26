@@ -98,6 +98,9 @@ final class EnglishInflector implements InflectorInterface
         // codes (code)
         ['sedoc', 5, false, true, 'code'],
 
+        // bookies (bookie), cookies (cookie), rookies (rookie)
+        ['seikoo', 6, true, true, 'ookie'],
+
         // selfies (selfie)
         ['seifles', 7, true, true, 'selfie'],
 
@@ -152,8 +155,17 @@ final class EnglishInflector implements InflectorInterface
         // drives (drive)
         ['sevird', 6, false, true, 'drive'],
 
-        // lives (life), wives (wife)
-        ['sevi', 4, false, true, 'ife'],
+        // knives (knife), jackknives (jackknife)
+        ['sevink', 6, true, true, 'knife'],
+
+        // wives (wife), midwives (midwife)
+        ['seviw', 5, true, true, 'wife'],
+
+        // lives (life)
+        ['sevil', 5, false, true, 'life'],
+
+        // archives (archive), explosives (explosive), hives (hive), olives (olive)
+        ['sevi', 4, true, true, 'ive'],
 
         // moves (move)
         ['sevom', 5, true, true, 'move'],
@@ -383,7 +395,7 @@ final class EnglishInflector implements InflectorInterface
         ['xaoh', 4, true, false, 'hoaxes'],
 
         // indices (index)
-        ['xedni', 5, false, true, ['indicies', 'indexes']],
+        ['xedni', 5, false, true, ['indices', 'indexes']],
 
         // fax (faxes, faxxes)
         ['xaf', 3, true, true, ['faxes', 'faxxes']],
