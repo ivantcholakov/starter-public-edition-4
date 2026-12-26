@@ -38,7 +38,7 @@
         "pixel418/markdownify": "2.3.3",
         "mustache/mustache": "3.2.0",
         "netcarver/textile": "4.1.20",
-        "twig/twig": "3.28.0",
+        "twig/twig": "3.32.1",
         "twig/string-extra": "3.24.0",
         "salesforce/handlebars-php": "3.0.1",
         "scssphp/scssphp": "2.1.0",
