@@ -10,7 +10,7 @@
         "paragonie/sodium_compat": "2.6.5",
         "codeigniter/framework": "3.1.13",
         "symfony/polyfill-php83": "1.44.1",
-        "symfony/polyfill-php84": "1.38.1",
+        "symfony/polyfill-php84": "1.43.0",
         "symfony/polyfill-php85": "1.38.1",
         "symfony/polyfill-ctype": "1.37.0",
         "symfony/polyfill-mbstring": "1.38.2",
