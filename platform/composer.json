@@ -14,7 +14,7 @@
         "symfony/polyfill-php85": "1.44.0",
         "symfony/polyfill-php86": "1.44.1",
         "symfony/polyfill-ctype": "1.37.0",
-        "symfony/polyfill-mbstring": "1.38.2",
+        "symfony/polyfill-mbstring": "1.44.1",
         "symfony/polyfill-iconv": "1.37.0",
         "symfony/polyfill-intl-grapheme": "1.38.1",
         "symfony/polyfill-intl-idn": "1.38.1",
