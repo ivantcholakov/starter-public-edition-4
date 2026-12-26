@@ -6,13 +6,13 @@
 A CodeIgniter compatible email-library powered by PHPMailer
 ===========================================================
 
-Version: 1.6.0  
+Version: 1.6.1  
 Author: Ivan Tcholakov <ivantcholakov@gmail.com>, 2012-2026.  
 License: The MIT License (MIT), http://opensource.org/licenses/MIT
 
 This library is compatible with CodeIgniter 3.1.x and PHP >= 8.1.0.
 
-Tested on CodeIgniter 3.1.13 (March 3rd, 2022) and PHPMailer Version 7.1.1 (May 18th, 2026).
+Tested on CodeIgniter 3.1.13 (March 3rd, 2022) and PHPMailer Version 7.5.0 (December 7th, 2026).
 
 Links
 -----
@@ -124,7 +124,7 @@ $config['smtp_crypto']      = 'tls';                    // '' or 'tls' or 'ssl'
 $config['smtp_debug']       = 0;                        // PHPMailer's SMTP debug info level: 0 = off, 1 = commands, 2 = commands and data, 3 = as 2 plus connection status, 4 = low level data output.
 $config['debug_output']     = '';                       // PHPMailer's SMTP debug output: 'html', 'echo', 'error_log' or user defined function with parameter $str and $level. NULL or '' means 'echo' on CLI, 'html' otherwise.
 $config['smtp_auto_tls']    = false;                    // Whether to enable TLS encryption automatically if a server supports it, even if `smtp_crypto` is not set to 'tls'.
-$config['smtp_conn_options'] = array();                 // SMTP connection options, an array passed to the function stream_context_create() when connecting via SMTP.
+$config['smtp_conn_options'] = [];                      // SMTP connection options, an array passed to the function stream_context_create() when connecting via SMTP.
 $config['wordwrap']         = true;
 $config['wrapchars']        = 76;
 $config['mailtype']         = 'html';                   // 'text' or 'html'

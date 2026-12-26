@@ -46,11 +46,12 @@
         "t1st3/php-json-minify": "0.6.2",
         "whichbrowser/parser": "2.3.2",
         "ezyang/htmlpurifier": "4.19.1",
-        "ivantcholakov/codeigniter-phpmailer": "1.6.0",
+        "ivantcholakov/codeigniter-phpmailer": "1.6.1",
         "guzzlehttp/guzzle": "7.13.2",
         "intervention/image": "2.7.2",
         "yohang88/letter-avatar": "1.0.5",
         "athlon1600/php-proxy": "5.2.0",
-        "scrivo/highlight.php": "9.18.1.10"
+        "scrivo/highlight.php": "9.18.1.10",
+        "phpmailer/phpmailer": "7.5.0"
     }
 }
