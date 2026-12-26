@@ -1877,6 +1877,8 @@ class ComposerStaticInite8cec9e0c2dc76883ed32798db3a44e5
         'WhichBrowser\\Analyser\\Header' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header.php',
         'WhichBrowser\\Analyser\\Header\\Baidu' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/Baidu.php',
         'WhichBrowser\\Analyser\\Header\\BrowserId' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/BrowserId.php',
+        'WhichBrowser\\Analyser\\Header\\ClientHints' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/ClientHints.php',
+        'WhichBrowser\\Analyser\\Header\\ClientHints\\StructuredField' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/ClientHints/StructuredField.php',
         'WhichBrowser\\Analyser\\Header\\OperaMini' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/OperaMini.php',
         'WhichBrowser\\Analyser\\Header\\Puffin' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/Puffin.php',
         'WhichBrowser\\Analyser\\Header\\UCBrowserNew' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/UCBrowserNew.php',

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "64fae541c555b0b47cba19a411c29b4f",
+    "content-hash": "19590f1ca8845d0f151b4dfd5768d157",
     "packages": [
         {
             "name": "athlon1600/php-proxy",
@@ -4530,30 +4530,30 @@
         },
         {
             "name": "whichbrowser/parser",
-            "version": "v2.1.8",
+            "version": "v2.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WhichBrowser/Parser-PHP.git",
-                "reference": "581d614d686bfbec3529ad60562a5213ac5d8d72"
+                "reference": "d410d4d6cfeebc828e45277f126704a93e464617"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WhichBrowser/Parser-PHP/zipball/581d614d686bfbec3529ad60562a5213ac5d8d72",
-                "reference": "581d614d686bfbec3529ad60562a5213ac5d8d72",
+                "url": "https://api.github.com/repos/WhichBrowser/Parser-PHP/zipball/d410d4d6cfeebc828e45277f126704a93e464617",
+                "reference": "d410d4d6cfeebc828e45277f126704a93e464617",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.4.0",
+                "php": ">=7.2",
                 "psr/cache": "^1.0 || ^2.0 || ^3.0"
             },
             "require-dev": {
                 "cache/array-adapter": "^1.1",
                 "icomefromthenet/reverse-regex": "0.0.6.3",
                 "php-coveralls/php-coveralls": "^2.0",
-                "phpunit/php-code-coverage": "^5.0 || ^7.0",
-                "phpunit/phpunit": "^6.0 || ^8.0",
+                "phpunit/php-code-coverage": "^7.0 || ^9.2",
+                "phpunit/phpunit": "^8.5.52 || ^9.6.33",
                 "squizlabs/php_codesniffer": "^3.5",
-                "symfony/yaml": "~3.4 || ~4.0"
+                "symfony/yaml": "^5.4.56 || ^6.4.50 || ^7.4.23 || ^8.1.11"
             },
             "suggest": {
                 "cache/array-adapter": "Allows testing of the caching functionality"
@@ -4587,9 +4587,10 @@
             ],
             "support": {
                 "issues": "https://github.com/WhichBrowser/Parser-PHP/issues",
-                "source": "https://github.com/WhichBrowser/Parser-PHP/tree/v2.1.8"
+                "source": "https://github.com/WhichBrowser/Parser-PHP/tree/v2.3.2"
             },
-            "time": "2024-04-17T12:47:41+00:00"
+            "time": "2026-12-25T17:55:15+00:00",
+            "published-time": "2026-12-25T17:57:36+00:00"
         },
         {
             "name": "yohang88/letter-avatar",

@@ -1504,6 +1504,8 @@ return array(
     'WhichBrowser\\Analyser\\Header' => $vendorDir . '/whichbrowser/parser/src/Analyser/Header.php',
     'WhichBrowser\\Analyser\\Header\\Baidu' => $vendorDir . '/whichbrowser/parser/src/Analyser/Header/Baidu.php',
     'WhichBrowser\\Analyser\\Header\\BrowserId' => $vendorDir . '/whichbrowser/parser/src/Analyser/Header/BrowserId.php',
+    'WhichBrowser\\Analyser\\Header\\ClientHints' => $vendorDir . '/whichbrowser/parser/src/Analyser/Header/ClientHints.php',
+    'WhichBrowser\\Analyser\\Header\\ClientHints\\StructuredField' => $vendorDir . '/whichbrowser/parser/src/Analyser/Header/ClientHints/StructuredField.php',
     'WhichBrowser\\Analyser\\Header\\OperaMini' => $vendorDir . '/whichbrowser/parser/src/Analyser/Header/OperaMini.php',
     'WhichBrowser\\Analyser\\Header\\Puffin' => $vendorDir . '/whichbrowser/parser/src/Analyser/Header/Puffin.php',
     'WhichBrowser\\Analyser\\Header\\UCBrowserNew' => $vendorDir . '/whichbrowser/parser/src/Analyser/Header/UCBrowserNew.php',
