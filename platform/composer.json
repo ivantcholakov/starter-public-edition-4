@@ -17,7 +17,7 @@
         "symfony/polyfill-mbstring": "1.44.1",
         "symfony/polyfill-iconv": "1.43.0",
         "symfony/polyfill-intl-grapheme": "1.44.1",
-        "symfony/polyfill-intl-idn": "1.38.1",
+        "symfony/polyfill-intl-idn": "1.43.0",
         "symfony/polyfill-intl-icu": "1.38.0",
         "symfony/polyfill-intl-messageformatter": "1.38.0",
         "symfony/polyfill-intl-normalizer": "1.38.0",
