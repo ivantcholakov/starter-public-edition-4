@@ -7,7 +7,7 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.2.0",
-        "paragonie/sodium_compat": "2.5.0",
+        "paragonie/sodium_compat": "2.6.5",
         "codeigniter/framework": "3.1.13",
         "symfony/polyfill-php83": "1.38.1",
         "symfony/polyfill-php84": "1.38.1",

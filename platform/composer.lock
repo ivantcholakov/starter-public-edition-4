@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "80b4c91c7dd65c364c82de5d0b7105a5",
+    "content-hash": "ac99ff1f916b8fcf21eb09c08a7f1bff",
     "packages": [
         {
             "name": "athlon1600/php-proxy",
@@ -95,291 +95,6 @@
                 "wiki": "https://github.com/bcit-ci/CodeIgniter/wiki"
             },
             "time": "2022-03-03T13:21:49+00:00"
-        },
-        {
-            "name": "components/highlightjs",
-            "version": "v9.16.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/components/highlightjs.git",
-                "reference": "1dea393aa70365843cfec34b1f365930d383bdfe"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/components/highlightjs/zipball/1dea393aa70365843cfec34b1f365930d383bdfe",
-                "reference": "1dea393aa70365843cfec34b1f365930d383bdfe",
-                "shasum": ""
-            },
-            "type": "component",
-            "extra": {
-                "component": {
-                    "shim": {
-                        "exports": "hljs"
-                    },
-                    "files": [
-                        "styles/*"
-                    ],
-                    "scripts": [
-                        "highlight.pack.min.js"
-                    ]
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Ivan Sagalaev",
-                    "email": "maniac@softwaremaniacs.org",
-                    "homepage": "http://softwaremaniacs.org"
-                }
-            ],
-            "description": "Highlight.js highlights syntax in code examples on blogs, forums and in fact on any web pages.",
-            "support": {
-                "issues": "https://github.com/components/highlightjs/issues",
-                "source": "https://github.com/components/highlightjs/tree/v9.16.2"
-            },
-            "time": "2019-11-05T19:09:33+00:00"
-        },
-        {
-            "name": "components/jquery",
-            "version": "v3.7.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/components/jquery.git",
-                "reference": "8edc7785239bb8c2ad2b83302b856a1d61de60e7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/components/jquery/zipball/8edc7785239bb8c2ad2b83302b856a1d61de60e7",
-                "reference": "8edc7785239bb8c2ad2b83302b856a1d61de60e7",
-                "shasum": ""
-            },
-            "type": "component",
-            "extra": {
-                "component": {
-                    "files": [
-                        "jquery.min.js",
-                        "jquery.min.map",
-                        "jquery.slim.js",
-                        "jquery.slim.min.js",
-                        "jquery.slim.min.map"
-                    ],
-                    "scripts": [
-                        "jquery.js"
-                    ]
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "JS Foundation and other contributors"
-                }
-            ],
-            "description": "jQuery JavaScript Library",
-            "homepage": "http://jquery.com",
-            "support": {
-                "forum": "http://forum.jquery.com",
-                "irc": "irc://irc.freenode.org/jquery",
-                "issues": "https://github.com/jquery/jquery/issues",
-                "source": "https://github.com/jquery/jquery",
-                "wiki": "http://docs.jquery.com/"
-            },
-            "time": "2023-09-22T01:43:46+00:00"
-        },
-        {
-            "name": "components/modernizr",
-            "version": "3.5.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/components/modernizr.git",
-                "reference": "f4fc5301da393558235c8c927937ed21a5a7c344"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/components/modernizr/zipball/f4fc5301da393558235c8c927937ed21a5a7c344",
-                "reference": "f4fc5301da393558235c8c927937ed21a5a7c344",
-                "shasum": ""
-            },
-            "type": "component",
-            "extra": {
-                "component": {
-                    "shim": {
-                        "exports": "window.Modernizr"
-                    },
-                    "scripts": [
-                        "modernizr.js"
-                    ]
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Faruk Ates"
-                },
-                {
-                    "name": "Paul Irish"
-                },
-                {
-                    "name": "Alex Sexton"
-                },
-                {
-                    "name": "Ryan Seddon"
-                },
-                {
-                    "name": "Stu Cox"
-                },
-                {
-                    "name": "Patrick Kettner"
-                },
-                {
-                    "name": "Richard Herrera"
-                }
-            ],
-            "description": "Modernizr is a JavaScript library that detects HTML5 and CSS3 features in the user's browser.",
-            "homepage": "https://modernizr.com",
-            "keywords": [
-                "CSS3",
-                "HTML5",
-                "browser",
-                "feature detection"
-            ],
-            "support": {
-                "issues": "https://github.com/components/modernizr/issues",
-                "source": "https://github.com/components/modernizr/tree/master"
-            },
-            "time": "2017-07-06T07:27:29+00:00"
-        },
-        {
-            "name": "components/webfontloader",
-            "version": "1.6.3",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/components/webfontloader.git",
-                "reference": "3fdb1367e4e413e26f4587bf03dff0149ad59804"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/components/webfontloader/zipball/3fdb1367e4e413e26f4587bf03dff0149ad59804",
-                "reference": "3fdb1367e4e413e26f4587bf03dff0149ad59804",
-                "shasum": ""
-            },
-            "type": "component",
-            "extra": {
-                "component": {
-                    "scripts": [
-                        "webfontloader.js"
-                    ]
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "Apache-2.0"
-            ],
-            "description": "Web Font Loader gives you added control when using linked fonts via @font-face.",
-            "homepage": "http://github.com/components/webfontloader/",
-            "keywords": [
-                "components",
-                "webfontloader"
-            ],
-            "support": {
-                "issues": "https://github.com/components/webfontloader/issues",
-                "source": "https://github.com/components/webfontloader/tree/master"
-            },
-            "time": "2015-06-09T19:47:15+00:00"
-        },
-        {
-            "name": "desandro/imagesloaded",
-            "version": "v4.1.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/desandro/imagesloaded.git",
-                "reference": "67c4e57453120935180c45c6820e7d3fbd2ea1f9"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/desandro/imagesloaded/zipball/67c4e57453120935180c45c6820e7d3fbd2ea1f9",
-                "reference": "67c4e57453120935180c45c6820e7d3fbd2ea1f9",
-                "shasum": ""
-            },
-            "type": "component",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "David DeSandro",
-                    "homepage": "http://desandro.com/",
-                    "role": "developer"
-                }
-            ],
-            "description": "JavaScript is all like _You images done yet or what?_",
-            "homepage": "http://imagesloaded.desandro.com",
-            "keywords": [
-                "dom",
-                "images",
-                "javascript",
-                "jquery-plugin",
-                "library",
-                "loaded",
-                "ui"
-            ],
-            "support": {
-                "issues": "https://github.com/desandro/imagesloaded/issues",
-                "source": "https://github.com/desandro/imagesloaded/tree/v4.1.4"
-            },
-            "time": "2018-01-02T16:53:35+00:00"
-        },
-        {
-            "name": "desandro/masonry",
-            "version": "v4.2.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/desandro/masonry.git",
-                "reference": "3b0883cf4a4a046896719b9cf282ea74be7ffecd"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/desandro/masonry/zipball/3b0883cf4a4a046896719b9cf282ea74be7ffecd",
-                "reference": "3b0883cf4a4a046896719b9cf282ea74be7ffecd",
-                "shasum": ""
-            },
-            "type": "component",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "David DeSandro",
-                    "homepage": "http://desandro.com/",
-                    "role": "developer"
-                }
-            ],
-            "description": "Cascading grid layout library",
-            "homepage": "https://masonry.desandro.com",
-            "keywords": [
-                "browser",
-                "dom",
-                "grid",
-                "javascript",
-                "layout",
-                "library",
-                "outlayer"
-            ],
-            "support": {
-                "issues": "https://github.com/desandro/masonry/issues",
-                "source": "https://github.com/desandro/masonry/tree/v4.2.2"
-            },
-            "time": "2018-07-04T18:01:15+00:00"
         },
         {
             "name": "erusev/parsedown",
@@ -1664,16 +1379,16 @@
         },
         {
             "name": "paragonie/sodium_compat",
-            "version": "v2.5.0",
+            "version": "v2.6.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/paragonie/sodium_compat.git",
-                "reference": "4714da6efdc782c06690bc72ce34fae7941c2d9f"
+                "reference": "06c7a9a2c9e7e00ddbb62163b295b63902e23cc9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paragonie/sodium_compat/zipball/4714da6efdc782c06690bc72ce34fae7941c2d9f",
-                "reference": "4714da6efdc782c06690bc72ce34fae7941c2d9f",
+                "url": "https://api.github.com/repos/paragonie/sodium_compat/zipball/06c7a9a2c9e7e00ddbb62163b295b63902e23cc9",
+                "reference": "06c7a9a2c9e7e00ddbb62163b295b63902e23cc9",
                 "shasum": ""
             },
             "require": {
@@ -1681,6 +1396,7 @@
                 "php-64bit": "*"
             },
             "require-dev": {
+                "c2sp/wycheproof": "dev-main",
                 "infection/infection": "^0",
                 "nikic/php-fuzzer": "^0",
                 "phpunit/phpunit": "^7|^8|^9|^10|^11",
@@ -1754,9 +1470,10 @@
             ],
             "support": {
                 "issues": "https://github.com/paragonie/sodium_compat/issues",
-                "source": "https://github.com/paragonie/sodium_compat/tree/v2.5.0"
+                "source": "https://github.com/paragonie/sodium_compat/tree/v2.6.5"
             },
-            "time": "2025-12-30T16:12:18+00:00"
+            "time": "2026-12-18T14:49:34+00:00",
+            "published-time": "2026-12-18T14:51:33+00:00"
         },
         {
             "name": "phpmailer/phpmailer",
@@ -4721,5 +4438,5 @@
         "php": ">=8.2.0"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
