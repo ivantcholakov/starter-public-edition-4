@@ -138,10 +138,19 @@ class Uri implements UriInterface, \JsonSerializable
             return false;
         }
 
-        $result = parse_url($prefix.$encodedUrl);
+        $encodedUrl = $prefix.$encodedUrl;
+
+        // Without a scheme, parse_url() reads a port out of a path such as
+        // "/x:80", so references that start with a slash borrow a scheme.
+        $placeholder = $encodedUrl[0] === '/' ? 'x:' : '';
+        $result = parse_url($placeholder.$encodedUrl);
 
         if ($result === false) {
             return false;
+        }
+
+        if ($placeholder !== '') {
+            unset($result['scheme']);
         }
 
         return array_map('urldecode', $result);
@@ -467,7 +476,7 @@ class Uri implements UriInterface, \JsonSerializable
         }
 
         if (strpos($host, '[') !== false || strpos($host, ']') !== false) {
-            if ($host[0] !== '[' || substr($host, -1) !== ']') {
+            if ($host[0] !== '[' || strpos($host, ']') !== strlen($host) - 1) {
                 throw new \InvalidArgumentException(sprintf('Invalid host: "%s"', $host));
             }
 
@@ -696,7 +705,7 @@ class Uri implements UriInterface, \JsonSerializable
             throw new \InvalidArgumentException('Scheme must be a string');
         }
 
-        $scheme = \strtr($scheme, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz');
+        $scheme = Utils::asciiToLower($scheme);
 
         if ($scheme !== '' && !preg_match('/^[a-z][a-z0-9.+-]*$/D', $scheme)) {
             \trigger_deprecation(
@@ -739,7 +748,7 @@ class Uri implements UriInterface, \JsonSerializable
             throw new \InvalidArgumentException('Host must be a string');
         }
 
-        $host = \strtr($host, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz');
+        $host = Utils::asciiToLower($host);
         self::assertValidHost($host);
 
         return $host;

@@ -33,7 +33,7 @@ final class Message
         }
 
         foreach ($message->getHeaders() as $name => $values) {
-            if (is_string($name) && strtolower($name) === 'set-cookie') {
+            if (is_string($name) && Utils::asciiToLower($name) === 'set-cookie') {
                 foreach ($values as $value) {
                     $msg .= "\r\n{$name}: ".$value;
                 }
@@ -69,10 +69,11 @@ final class Message
 
         $body->rewind();
         $summary = $body->read($truncateAt);
+        $lookahead = $size === null ? $body->read(3) : '';
 
-        if ($size > $truncateAt) {
+        if ($size > $truncateAt || $lookahead !== '') {
             if (preg_match('//u', $summary) !== 1) {
-                $summary = self::trimTrailingIncompleteUtf8Character($summary, $body->read(3));
+                $summary = self::trimTrailingIncompleteUtf8Character($summary, $lookahead !== '' ? $lookahead : $body->read(3));
             }
 
             $summary .= ' (truncated...)';
@@ -294,7 +295,7 @@ final class Message
             // Numeric array keys are converted to int by PHP.
             $k = (string) $k;
 
-            return strtolower($k) === 'host';
+            return Utils::asciiToLower($k) === 'host';
         });
 
         if (!$hostKey) {

@@ -5,6 +5,87 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.13.9 - 2026-12-26
+
+### Fixed
+
+- Fix `getProtocolVersion()` throwing a `TypeError` for numeric versions
+
+## 2.13.8 - 2026-12-15
+
+### Fixed
+
+- Fix `CachingStream` returning no data when a read only covers overwritten bytes
+- Fix `CachingStream` throwing a `TypeError` on PHP 7 when skipping overwritten bytes
+
+## 2.13.7 - 2026-12-06
+
+### Fixed
+
+- Fix `Utils::caselessRemove()` removing keys that are only numerically equal
+
+## 2.13.6 - 2026-11-21
+
+### Fixed
+
+- Fix `AppendStream` rewinding when seeking to a negative offset
+- Fix `InflateStream` returning no data after a rewind
+- Fix `Message::bodySummary()` for truncated bodies of unknown size
+
+## 2.13.5 - 2026-11-19
+
+### Fixed
+
+- Fix parsing of absolute-path references containing a colon followed by digits in a path segment
+- Fix network-path references taking a port from a colon followed by digits in a path segment
+
+## 2.13.4 - 2026-11-17
+
+### Security
+
+- Reject bracketed URI hosts that continue after their closing bracket (GHSA-jwvc-hj95-82hh)
+
+## 2.13.3 - 2026-11-12
+
+### Fixed
+
+- Fix `Header::parse()` truncating parameter values at the first equals sign
+
+## 2.13.2 - 2026-10-18
+
+### Fixed
+
+- Fix `StreamWrapper` flushes reporting failure
+- Fix `CachingStream` skipping unread bytes after repeated writes
+
+## 2.13.1 - 2026-08-24
+
+### Added
+
+- Add support for PHP 8.6
+
+### Fixed
+
+- Prefix relative paths that begin with a colon segment with `./` instead of throwing
+
+## 2.13.0 - 2026-07-16
+
+### Added
+
+- Add `Utils::` `asciiToLower`, `asciiToUpper`, `asciiUcFirst`, `caselessEquals`, `caselessContains`
+
+### Changed
+
+- Use locale-independent ASCII case folding everywhere case is normalized
+- Trigger a runtime deprecation for previously deprecated functionality in 2.3.0
+
+## 2.12.5 - 2026-07-13
+
+### Fixed
+
+- Compare header names and hosts with locale-independent ASCII lowercasing
+- Compare hosts without locale sensitivity when detecting cross-origin redirects
+
 ## 2.12.4 - 2026-07-08
 
 ### Changed
