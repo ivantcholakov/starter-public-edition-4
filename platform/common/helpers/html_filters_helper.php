@@ -19,7 +19,7 @@ if (!function_exists('html_filter_user')) {
             $config = $ci->config->item('html_filter_user');
 
             if (!is_array($config)) {
-                $config = array();
+                $config = [];
             }
 
             if (!isset($config['allowed_tags'])) {
@@ -64,7 +64,7 @@ if (!function_exists('html_filter_admin')) {
             $config = $ci->config->item('html_filter_admin');
 
             if (!is_array($config)) {
-                $config = array();
+                $config = [];
             }
 
             if (!isset($config['allowed_tags'])) {

@@ -4,7 +4,7 @@
   * Type some credits if you want
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Estonian",
     '_native' => "Eesti",
@@ -124,4 +124,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Failide laiendit ei saa muuta!",
     "Uploading file {number} of {count}... {progress}" => "Laen üles faili {number} {count}-st... {progress}",
     "Failed to upload {filename}!" => "{filename} üleslaadimine ebaõnnestus!",
-);
+];

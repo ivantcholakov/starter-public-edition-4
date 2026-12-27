@@ -2,7 +2,7 @@
 
 class KCFinderConfig {
 
-    protected static $config = array();
+    protected static $config = [];
 
     public static function get($key) {
 
@@ -20,13 +20,13 @@ class KCFinderConfig {
 
         $ci = get_instance();
 
-        $config = array();
+        $config = [];
 
         $ci->config->load('editor_filemanager_default', true, true);
         $config_default = $ci->config->item('editor_filemanager_default');
 
         if (!is_array($config_default)) {
-            $config_default = array();
+            $config_default = [];
         }
 
         if ($key != 'default') {
@@ -35,7 +35,7 @@ class KCFinderConfig {
             $config = $ci->config->item('editor_filemanager_'.$key);
 
             if (!is_array($config)) {
-                $config = array();
+                $config = [];
             }
         }
 

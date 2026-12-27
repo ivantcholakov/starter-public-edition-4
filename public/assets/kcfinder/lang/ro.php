@@ -3,7 +3,7 @@
 /** Romanian localization file for KCFinder
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Romanian",
     '_native' => "Română",
@@ -123,4 +123,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Nu puteți redenumi extensia fișierelor!",
     "Uploading file {number} of {count}... {progress}" => "Încărcare fișier {number} din {count}... {progress}",
     "Failed to upload {filename}!" => "Încărcare {filename} eșuată!",
-);
+];

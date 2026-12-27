@@ -2,7 +2,7 @@
 
 class Countries extends Core_Model {
 
-    public $protected_attributes = array('id');
+    public $protected_attributes = ['id'];
 
     protected $_table = 'countries';
     protected $return_type = 'array';

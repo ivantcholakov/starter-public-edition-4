@@ -44,13 +44,13 @@ class Scss_controller extends Playground_Base_Controller {
 
         } else {
 
-            $validation_rules = array(
-                array(
+            $validation_rules = [
+                [
                     'field' => 'input',
                     'label' => 'Input SCSS source',
                     'rules' => 'trim'
-                ),
-            );
+                ],
+            ];
 
             $this->form_validation->set_rules($validation_rules);
 

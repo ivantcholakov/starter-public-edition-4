@@ -21,12 +21,12 @@ $config['length'] = 3;
 // The foreground color as a RGB triad (RGB, 0-255).
 // Example: $config['foreground_color'] = array(0, 0, 0);
 // If this setting is empty, then a random color is picked.
-$config['foreground_color'] = array();
+$config['foreground_color'] = [];
 
 // The background color as a RGB triad (RGB, 0-255).
 // Example: $config['background_color'] = array(220, 230, 255);
 // If this setting is empty, then a random color is picked.
-$config['background_color'] = array();
+$config['background_color'] = [];
 
 // White noise within the generated captcha image.
 // 0 - no white noise.

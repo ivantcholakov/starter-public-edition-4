@@ -2,7 +2,7 @@
 
 class CKEditorConfig {
 
-    protected static $config = array();
+    protected static $config = [];
 
     public static function get($editor_config_key = null, $editor_toolbar_key = null) {
 
@@ -32,13 +32,13 @@ class CKEditorConfig {
 
         $ci = get_instance();
 
-        $config = array();
+        $config = [];
 
         $ci->config->load('editor_default', true, true);
         $config_default = $ci->config->item('editor_default');
 
         if (!is_array($config_default)) {
-            $config_default = array();
+            $config_default = [];
         }
 
         if ($editor_config_key != 'default') {
@@ -47,7 +47,7 @@ class CKEditorConfig {
             $config = $ci->config->item('editor_'.$editor_config_key);
 
             if (!is_array($config)) {
-                $config = array();
+                $config = [];
             }
         }
 
@@ -59,7 +59,7 @@ class CKEditorConfig {
                     $config['config']['contentsCss'] = (array) $config['config']['contentsCss'];
                 }
             } else {
-                $config['config']['contentsCss'] = array();
+                $config['config']['contentsCss'] = [];
             }
         }
 
@@ -71,7 +71,7 @@ class CKEditorConfig {
         $config = $ci->config->item('editor_toolbar_'.$editor_toolbar_key);
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         self::$config[$key]['config']['toolbar'] = $editor_toolbar_key;

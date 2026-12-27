@@ -4,7 +4,7 @@
   * author: Heikki Tenhunen (heikki@sivudesign.fi)
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Finnish",
     '_native' => "Suomi",
@@ -124,4 +124,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Et voi nimetä uudelleen tiedostopäätettä!",
     "Uploading file {number} of {count}... {progress}" => "Siirretään tiedostoa {number}/{count} ... {progress}",
     "Failed to upload {filename}!" => "Siirto epäonnistui {filename}!",
-);
+];

@@ -127,10 +127,10 @@ if (!function_exists('file_partial')) {
             return;
         }
 
-        echo ci()->load->_ci_load(array(
+        echo ci()->load->_ci_load([
             '_ci_path' => $file_found,
             '_ci_return' => TRUE
-        ));
+        ]);
     }
 
 }
@@ -141,7 +141,7 @@ if (!function_exists('template_breadcrumbs')) {
 
         $data =& ci()->load->_ci_cached_vars;
 
-        return isset($data['template']['breadcrumbs']) ? $data['template']['breadcrumbs'] : array();
+        return isset($data['template']['breadcrumbs']) ? $data['template']['breadcrumbs'] : [];
     }
 
 }
@@ -284,7 +284,7 @@ if (!function_exists('html_begin')) {
     function html_begin($attributes = null) {
 
         // Add language code and text direction automatically.
-        $attr = array();
+        $attr = [];
 
         $lang = ci()->lang->code();
 
@@ -507,7 +507,7 @@ if (!function_exists('js_platform')) {
         ci()->load->helper('asset');
         ci()->load->helper('user_agent');
 
-        $constants = array(
+        $constants = [
             'BASE_URL',
             'BASE_URI',
             'SERVER_URL',
@@ -546,9 +546,9 @@ if (!function_exists('js_platform')) {
             'UA_IS_ROBOT',
             'UA_IS_REFERRAL',
             'WEB_ASSET_CACHE_BUST_NUMBER',
-        );
+        ];
 
-        $constants_js = array();
+        $constants_js = [];
 
         foreach ($constants as $name) {
 

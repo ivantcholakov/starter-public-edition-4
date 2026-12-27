@@ -16,15 +16,15 @@ class Test_controller extends Core_Controller {
         ;
     }
 
-    public function _remap($method, $params = array()) {
+    public function _remap($method, $params = []) {
 
         show_404();
     }
 
-    public function index($data = array()) {
+    public function index($data = []) {
 
         if (!is_array($data)) {
-            $data = $data !== null ? array('to' => (string) $data) : array();
+            $data = $data !== null ? ['to' => (string) $data] : [];
         }
 
         $custom_text = isset($data['custom_text']) ? $data['custom_text'] : null;
@@ -36,27 +36,27 @@ class Test_controller extends Core_Controller {
 
         $body = $this->parser->parse_string(
             $body,
-            array(
+            [
                 'has_logo' => $has_logo,
                 'logo_src' => 'cid:logo_src',
                 'custom_text' => $custom_text,
                 'site_url' => default_base_url(),
                 'site_name' => $this->settings->lang('site_name'),
-            ),
+            ],
             true,
             'handlebars'
         );
 
-        $attach = array();
+        $attach = [];
 
         if ($has_logo) {
 
-            $attach[] = array(
+            $attach[] = [
                 'file' => $logo,
                 'disposition' => 'inline',
                 'embedded_image' => true,
                 'key' => 'logo_src',
-            );
+            ];
         }
 
         $this->load->library('email');

@@ -12,7 +12,7 @@
   *      @link http://kcfinder.sunhater.com
   */
 
-$lang = array(
+$lang = [
     '_lang' => "Persian",
     '_native' => "فارسى",
     '_locale' => "fa_IR.UTF-8",
@@ -264,4 +264,4 @@ $lang = array(
     "Uploading file {number} of {count}... {progress}" => "{progress} ...ارسال شد {count} فایل از {number}",
     "Failed to upload {filename}!"  => "! {filename} خطا در ارسال"
 
-);
+];

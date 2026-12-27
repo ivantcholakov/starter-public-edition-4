@@ -101,14 +101,14 @@ class MX_Router extends CI_Router
         //
         //$this->set_class($class);
         //$this->set_method($method);
-        $this->_set_request(array($class, $method));
+        $this->_set_request([$class, $method]);
         //
 
         // Assign routed segments, index starting from 1
-        $this->uri->rsegments = array(
+        $this->uri->rsegments = [
             1 => $class,
             2 => $method
-        );
+        ];
 
         log_message('debug', 'No URI present. Default controller set.');
     }
@@ -363,7 +363,7 @@ class MX_Router extends CI_Router
                 //
             ) {
             $this->directory = $segment0.'/';
-            return array($this->default_controller);
+            return [$this->default_controller];
         }
     }
 
@@ -436,7 +436,7 @@ class MX_Router extends CI_Router
         // Are query strings enabled in the config file? Normally CI doesn't utilize query strings
         // since URI segments are more search-engine friendly, but they can optionally be used.
         // If this feature is enabled, we will gather the directory/class/method a little differently
-        $segments = array();
+        $segments = [];
         if ($this->config->item('enable_query_strings') === TRUE
             && ! empty($_GET[$this->config->item('controller_trigger')])
             && is_string($_GET[$this->config->item('controller_trigger')])
@@ -576,7 +576,7 @@ class MX_Router extends CI_Router
                 //
 
                 if (empty($segments)) {
-                    $segments = array($this->default_controller, 'index');
+                    $segments = [$this->default_controller, 'index'];
                 }
             }
         }
@@ -627,7 +627,7 @@ class MX_Router extends CI_Router
             }
 
             // Convert wildcards to RegEx
-            $key = str_replace(array(':any', ':num'), array('[^/]+', '[0-9]+'), $key);
+            $key = str_replace([':any', ':num'], ['[^/]+', '[0-9]+'], $key);
 
             // Does the RegEx match?
             if (preg_match('#^'.$key.'$#', $uri, $matches))

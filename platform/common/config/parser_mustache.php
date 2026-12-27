@@ -65,7 +65,7 @@ $config['strict_callables'] = true;
 
 // "Enable pragmas across all templates, regardless of the presence
 // of pragma tags in the individual templates."
-$config['pragmas'] = array();
+$config['pragmas'] = [];
 
 // "Customize the tag delimiters used by this engine instance. Note that
 // overriding here changes the delimiters used to parse all templates and

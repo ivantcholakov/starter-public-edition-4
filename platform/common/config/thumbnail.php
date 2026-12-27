@@ -8,9 +8,9 @@
 // On which directories or single images dynamic thumbnails to be enabled.
 // Put within the array full absolute system paths.
 // It is preferable directories to have trailing slashes.
-$config['enable_dynamic_output'] = array(
+$config['enable_dynamic_output'] = [
     DEFAULTFCPATH.'assets/img/playground.jpg',  // An example.
-);
+];
 
 // The background of the hard-sized canvas, if it is needed
 // Color
@@ -25,9 +25,9 @@ $config['bg_alpha'] = 127;
 // On which directories or single images to put watermarks.
 // Put within the array full absolute system paths.
 // It is preferable directories to have trailing slashes.
-$config['enable_watermark'] = array(
+$config['enable_watermark'] = [
     DEFAULTFCPATH.'assets/img/playground.jpg',  // An example.
-);
+];
 
 // The minimal image size for watermark to be applied.
 $config['wm_enabled_min_w'] = 100;

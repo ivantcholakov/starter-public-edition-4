@@ -31,38 +31,38 @@ class Core_Config extends MX_Config {
         // Added by Ivan Tcholakov, 20-JAN-2014.
         // Load additional configuration data for languages.
 
-        $c = array();
-        $config = array();
+        $c = [];
+        $config = [];
 
         if (file_exists(COMMONPATH.'config/lang.php')) {
 
             require COMMONPATH.'config/lang.php';
             $c = array_replace_recursive($c, $config);
-            $config = array();
+            $config = [];
         }
 
         if (file_exists(COMMONPATH.'config/'.ENVIRONMENT.'/lang.php')) {
 
             require COMMONPATH.'config/'.ENVIRONMENT.'/lang.php';
             $c = array_replace_recursive($c, $config);
-            $config = array();
+            $config = [];
         }
 
         if (file_exists(APPPATH.'config/lang.php')) {
 
             require APPPATH.'config/lang.php';
             $c = array_replace_recursive($c, $config);
-            $config = array();
+            $config = [];
         }
 
         if (file_exists(APPPATH.'config/'.ENVIRONMENT.'/lang.php')) {
 
             require APPPATH.'config/'.ENVIRONMENT.'/lang.php';
             $c = array_replace_recursive($c, $config);
-            $config = array();
+            $config = [];
         }
 
-        $languages = isset($c['languages']) && is_array($c['languages']) ? $c['languages'] : array();
+        $languages = isset($c['languages']) && is_array($c['languages']) ? $c['languages'] : [];
 
         foreach ($languages as $key => $value) {
 
@@ -90,7 +90,7 @@ class Core_Config extends MX_Config {
         $this->config['language'] = $this->config['default_language'];
 
         if (!isset($this->config['enabled_languages']) && !is_array($this->config['enabled_languages'])) {
-            $this->config['enabled_languages'] = array($this->config['default_language']);
+            $this->config['enabled_languages'] = [$this->config['default_language']];
         }
 
         if (!in_array($this->config['default_language'], $this->config['enabled_languages'])) {
@@ -118,7 +118,7 @@ class Core_Config extends MX_Config {
         // replace the protocol and the port with the actual detected values.
         else
         {
-            $this->set_item('base_url', http_build_url($this->config['base_url'], array('scheme' => detect_url('server_protocol'), 'port' => detect_url('port'))));
+            $this->set_item('base_url', http_build_url($this->config['base_url'], ['scheme' => detect_url('server_protocol'), 'port' => detect_url('port')]));
         }
 
         if (!defined('BASE_URL')) {
@@ -224,7 +224,7 @@ class Core_Config extends MX_Config {
 
         $public_upload_url = $this->add_slash(
             isset($this->config['public_upload_url']) && $this->config['public_upload_url'] != ''
-                ? str_replace(array('{default_base_url}', '{base_url}'), array(DEFAULT_BASE_URL, BASE_URL), $this->config['public_upload_url'])
+                ? str_replace(['{default_base_url}', '{base_url}'], [DEFAULT_BASE_URL, BASE_URL], $this->config['public_upload_url'])
                 : DEFAULT_BASE_URL.'upload/'
         );
 
@@ -264,7 +264,7 @@ class Core_Config extends MX_Config {
 
         $public_cache_url = $this->add_slash(
             isset($this->config['public_cache_url']) && $this->config['public_cache_url'] != ''
-                ? str_replace(array('{default_base_url}', '{base_url}'), array(DEFAULT_BASE_URL, BASE_URL), $this->config['public_cache_url'])
+                ? str_replace(['{default_base_url}', '{base_url}'], [DEFAULT_BASE_URL, BASE_URL], $this->config['public_cache_url'])
                 : DEFAULT_BASE_URL.'cache/'
         );
 
@@ -278,35 +278,35 @@ class Core_Config extends MX_Config {
 
         // Assets
 
-        $c = array();
-        $config = array();
+        $c = [];
+        $config = [];
 
         if (file_exists(COMMONPATH.'config/asset.php')) {
 
             require COMMONPATH.'config/asset.php';
             $c = array_replace_recursive($c, $config);
-            $config = array();
+            $config = [];
         }
 
         if (file_exists(COMMONPATH.'config/'.ENVIRONMENT.'/asset.php')) {
 
             require COMMONPATH.'config/'.ENVIRONMENT.'/asset.php';
             $c = array_replace_recursive($c, $config);
-            $config = array();
+            $config = [];
         }
 
         if (file_exists(APPPATH.'config/asset.php')) {
 
             require APPPATH.'config/asset.php';
             $c = array_replace_recursive($c, $config);
-            $config = array();
+            $config = [];
         }
 
         if (file_exists(APPPATH.'config/'.ENVIRONMENT.'/asset.php')) {
 
             require APPPATH.'config/'.ENVIRONMENT.'/asset.php';
             $c = array_replace_recursive($c, $config);
-            $config = array();
+            $config = [];
         }
 
         if (!defined('ASSET_URL')) {
@@ -629,7 +629,7 @@ class Core_Config extends MX_Config {
 
         if ($uri != '') {
 
-            $result = array();
+            $result = [];
 
             $uri = ltrim((string) $uri);
 
@@ -672,7 +672,7 @@ class Core_Config extends MX_Config {
 
         if (array_key_exists($language, $this->config['languages'])) {
 
-            $result = array_merge(array('language' => $language), $this->config['languages'][$language]);
+            $result = array_merge(['language' => $language], $this->config['languages'][$language]);
         }
 
         return $result;
@@ -739,7 +739,7 @@ class Core_Config extends MX_Config {
     // Added by Ivan Tcholakov, 20-JAN-2014.
     public function enabled_languages_codes() {
 
-        $result = array();
+        $result = [];
 
         foreach ($this->enabled_languages() as $language) {
             $result[] = $this->language_code($language);
@@ -751,7 +751,7 @@ class Core_Config extends MX_Config {
     // Added by Ivan Tcholakov, 20-JAN-2014.
     public function enabled_languages_uri_segments() {
 
-        $result = array();
+        $result = [];
 
         foreach ($this->enabled_languages() as $language) {
             $result[] = $this->language_uri_segment($language);

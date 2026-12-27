@@ -4,7 +4,7 @@
   * author: Tim Wahrendorff <wahrendorff@users.sourceforge.net>
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "German",
     '_native' => "Deutsch",
@@ -129,4 +129,4 @@ $lang = array(
     "Next" => "Nächste",
     "Confirmation" => "Bestätigung",
     "Warning" => "Warnung"
-);
+];

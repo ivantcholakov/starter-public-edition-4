@@ -27,7 +27,7 @@ class File_type_icons_controller extends Playground_Base_Controller {
     public function index() {
 
         $file_extensions = array_keys(file_type_icon());
-        $file_extensions = array_merge(array('unknown'), $file_extensions);
+        $file_extensions = array_merge(['unknown'], $file_extensions);
 
         $this->template
             ->set('file_extensions', $file_extensions)

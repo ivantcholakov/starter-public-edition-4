@@ -44,7 +44,7 @@ if (!function_exists('doctype')) {
 
             if (empty($_doctypes) || !is_array($_doctypes)) {
 
-                $doctypes = array();
+                $doctypes = [];
                 return false;
             }
 
@@ -234,16 +234,16 @@ if (!function_exists('gmap_embed')) {
         $show_marker = !empty($show_marker);
         $marker_name = @ (string) $marker_name;
 
-        $query = array(
+        $query = [
             'll' => $latitude.','.$longitude,
             'sll' => $latitude.','.$longitude,
             'z' => $zoom,
             'output' => 'embed',
             'ie' => 'UTF8',
-        );
+        ];
 
         if ($show_marker) {
-            $query = array_merge(array('q' => $latitude.','.$longitude), $query);
+            $query = array_merge(['q' => $latitude.','.$longitude], $query);
         }
 
         return '<iframe src="'.html_attr_escape('https://maps.google.com/maps?'.http_build_query($query)).'" '.html_attr_merge('width="100%" height="250" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"', $attributes).'></iframe>';
@@ -263,7 +263,7 @@ if (!function_exists('antibot'))
      */
     function antibot($text)
     {
-        $x = array();
+        $x = [];
 
         for ($i = 0, $l = strlen($text); $i < $l; $i++)
         {

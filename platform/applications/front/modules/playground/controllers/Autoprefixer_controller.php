@@ -24,9 +24,9 @@ class Autoprefixer_controller extends Playground_Base_Controller {
 
         $input = null;
         $output = null;
-        $options = array(
-            'browsers' => array('> 1%', 'last 2 versions', 'Firefox ESR'),
-        );
+        $options = [
+            'browsers' => ['> 1%', 'last 2 versions', 'Firefox ESR'],
+        ];
 
         $clear_form = (bool) $this->input->post('test_form_clear');
         $is_example = (bool) $this->input->post('test_form_example');
@@ -40,20 +40,20 @@ class Autoprefixer_controller extends Playground_Base_Controller {
             $input = $this->load->source('test.css');
 
             try {
-                $output = $this->parser->parse_string($input, null, true, array('autoprefixer' => $options));
+                $output = $this->parser->parse_string($input, null, true, ['autoprefixer' => $options]);
             } catch(Exception $e) {
                 $output = $e->getMessage();
             }
 
         } else {
 
-            $validation_rules = array(
-                array(
+            $validation_rules = [
+                [
                     'field' => 'input',
                     'label' => 'Input CSS source',
                     'rules' => 'trim'
-                ),
-            );
+                ],
+            ];
 
             $this->form_validation->set_rules($validation_rules);
 
@@ -62,7 +62,7 @@ class Autoprefixer_controller extends Playground_Base_Controller {
                 $input = $this->input->post('input');
 
                 try {
-                    $output = $this->parser->parse_string($input, null, true, array('autoprefixer' => $options));
+                    $output = $this->parser->parse_string($input, null, true, ['autoprefixer' => $options]);
                 } catch(Exception $e) {
                     $output = $e->getMessage();
                 }

@@ -35,7 +35,7 @@ class Datatables_controller extends Playground_Base_Controller {
             $id++;
 
             $values = explode(';', $item);
-            $item = (array('id' => $id, 'code' => $values[0], 'name' => $values[1]));
+            $item = (['id' => $id, 'code' => $values[0], 'name' => $values[1]]);
         }
 
         $title = 'DataTables Simple Example';
@@ -51,7 +51,7 @@ class Datatables_controller extends Playground_Base_Controller {
 
     public function ssp() {
 
-        $readme = $this->load->view('datatables/README.md', null, true, array('markdown'));
+        $readme = $this->load->view('datatables/README.md', null, true, ['markdown']);
 
         $title = 'DataTables with Server-Side Processing';
 

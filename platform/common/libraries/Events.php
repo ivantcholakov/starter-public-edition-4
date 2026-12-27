@@ -33,13 +33,13 @@ class Events {
     /**
      * @var         array       An array of listeners
      */
-    protected static $_listeners = array();
+    protected static $_listeners = [];
 
     //------- Additional piece of code by Ivan Tcholakov, 2013-2015 ------------
 
     protected static $_initialized = false;
 
-    public function __construct($config = array())
+    public function __construct($config = [])
     {
         if (!self::$_initialized)
         {
@@ -63,7 +63,7 @@ class Events {
 
         $ci->load->helper('directory');
 
-        $module_dirs = array();
+        $module_dirs = [];
 
         $dir_map = directory_map(APPPATH.'modules', 1);
 
@@ -99,7 +99,7 @@ class Events {
 
         $ci->load->helper('directory');
 
-        $module_dirs = array();
+        $module_dirs = [];
 
         $dir_map = directory_map(COMMONPATH.'modules', 1);
 
@@ -209,7 +209,7 @@ class Events {
     {
         log_message('debug', 'Events::trigger() - Triggering event "'.$event.'"');
 
-        $calls = array();
+        $calls = [];
 
         if (self::has_listeners($event))
         {

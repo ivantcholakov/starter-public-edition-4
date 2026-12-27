@@ -10,7 +10,7 @@
   * @license http://www.opensource.org/licenses/lgpl-2.1.php LGPLv2
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Japanese",
     '_native' => "日本語",
@@ -130,4 +130,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "ファイルの拡張子を変更できませんでした",
     "Uploading file {number} of {count}... {progress}" => "ファイルをアップロード中（{number}/{count}）... {progress}",
     "Failed to upload {filename}!" => "{filename}のアップロードに失敗しました",
-);
+];

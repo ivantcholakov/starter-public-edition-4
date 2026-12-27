@@ -7,7 +7,7 @@
   * e-mail: contato@hostcataratas.com.br
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Brazilian Portuguese",
     '_native' => "Português do Brasil",
@@ -127,4 +127,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Você não pode renomear a extensão de arquivos!",
     "Uploading file {number} of {count}... {progress}" => "Enviando arquivo {number} de {count}... {progress}",
     "Failed to upload {filename}!" => "Falha no envio do arquivo {filename}!",
-);
+];

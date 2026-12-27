@@ -29,18 +29,18 @@ class Gravatar_test_controller extends Playground_Base_Controller {
 
     public function index() {
 
-        $validation_rules = array(
-            array(
+        $validation_rules = [
+            [
                 'field' => 'email',
                 'label' => 'Email',
                 'rules' => 'nohtml|trim|required|valid_email'
-            ),
-            array(
+            ],
+            [
                 'field' => 'captcha',
                 'label' => 'Captcha',
                 'rules' => 'nohtml|trim|callback__captcha'
-            ),
-        );
+            ],
+        ];
 
         $email = null;
         $gravatar = null;
@@ -67,7 +67,7 @@ class Gravatar_test_controller extends Playground_Base_Controller {
 
         $this->template
             ->set(compact('email', 'gravatar', 'profile', 'last_error', 'show_profile'))
-            ->enable_parser_body(array('twig' => array('debug' => true)))
+            ->enable_parser_body(['twig' => ['debug' => true]])
             ->build('gravatar_test');
     }
 

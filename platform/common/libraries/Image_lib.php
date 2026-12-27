@@ -75,7 +75,7 @@ class Image_lib extends CI_Image_lib
     public $dest_image;
     public $dest_folder;
 
-    public function __construct($props = array())
+    public function __construct($props = [])
     {
         $this->file_permissions = FILE_WRITE_MODE;
 
@@ -89,7 +89,7 @@ class Image_lib extends CI_Image_lib
      * @param    array
      * @return    bool
      */
-    public function initialize($props = array()) {
+    public function initialize($props = []) {
 
         $result = parent::initialize($props);
 
@@ -224,7 +224,7 @@ class Image_lib extends CI_Image_lib
         if ( $this->image_library == 'gd2' )
         {
             $transparencyIndex = imagecolortransparent($src_img);
-            $transparencyColor = array('red' => 255, 'green' => 255, 'blue' => 255);
+            $transparencyColor = ['red' => 255, 'green' => 255, 'blue' => 255];
 
             // Modified by Ivan Tcholakov, 31-AUG-2014.
             // Dealing with "Color index out of range" error.
@@ -738,18 +738,18 @@ class Image_lib extends CI_Image_lib
             return FALSE;
         }
 
-        $types = array(1 => 'gif', 2 => 'jpeg', 3 => 'png');
+        $types = [1 => 'gif', 2 => 'jpeg', 3 => 'png'];
         $mime = isset($types[$vals[2]]) ? 'image/'.$types[$vals[2]] : 'image/jpg';
 
         if ($return === TRUE)
         {
-            return array(
+            return [
                 'width'      => $vals[0],
                 'height'     => $vals[1],
                 'image_type' => $vals[2],
                 'size_str'   => $vals[3],
                 'mime_type'  => $mime
-            );
+            ];
         }
 
         $this->orig_width  = $vals[0];
@@ -791,7 +791,7 @@ class Image_lib extends CI_Image_lib
             case 1:
                 if ( ! function_exists('imagecreatefromgif'))
                 {
-                    $this->set_error(array('imglib_unsupported_imagecreate', 'imglib_gif_not_supported'));
+                    $this->set_error(['imglib_unsupported_imagecreate', 'imglib_gif_not_supported']);
                     return FALSE;
                 }
 
@@ -802,7 +802,7 @@ class Image_lib extends CI_Image_lib
             case 2 :
                 if ( ! function_exists('imagecreatefromjpeg'))
                 {
-                    $this->set_error(array('imglib_unsupported_imagecreate', 'imglib_jpg_not_supported'));
+                    $this->set_error(['imglib_unsupported_imagecreate', 'imglib_jpg_not_supported']);
                     return FALSE;
                 }
 
@@ -813,7 +813,7 @@ class Image_lib extends CI_Image_lib
             case 3 :
                 if ( ! function_exists('imagecreatefrompng'))
                 {
-                    $this->set_error(array('imglib_unsupported_imagecreate', 'imglib_png_not_supported'));
+                    $this->set_error(['imglib_unsupported_imagecreate', 'imglib_png_not_supported']);
                     return FALSE;
                 }
 
@@ -822,7 +822,7 @@ class Image_lib extends CI_Image_lib
                 return @ imagecreatefrompng($path);
                 //
             default:
-                $this->set_error(array('imglib_unsupported_imagecreate'));
+                $this->set_error(['imglib_unsupported_imagecreate']);
                 return FALSE;
         }
     }

@@ -8,7 +8,7 @@ $config['config']['defaultLanguage'] = 'en';
 $config['config']['contentsLanguage'] = language_ckeditor();
 $config['config']['contentsLangDirection'] = get_instance()->lang->direction();
 
-$config['config']['contentsCss'] = array();
+$config['config']['contentsCss'] = [];
 $config['config']['contentsCss'][] = DEFAULT_BASE_URL.'assets/css/lib/open-sans/open-sans.min.css?v='.WEB_ASSET_CACHE_BUST_NUMBER;
 $config['config']['contentsCss'][] = DEFAULT_BASE_URL.'assets/css/lib/open-sans-condensed/open-sans-condensed.min.css?v='.WEB_ASSET_CACHE_BUST_NUMBER;
 $config['config']['contentsCss'][] = DEFAULT_BASE_URL.'assets/css/lib/semantic-icons-default/icons.css?v='.WEB_ASSET_CACHE_BUST_NUMBER;
@@ -17,7 +17,7 @@ $config['config']['contentsCss'][] = DEFAULT_BASE_URL.'assets/css/lib/editor/edi
 $config['config']['width'] = '';
 $config['config']['height'] = '100';
 $config['config']['resize_enabled'] = false;
-$config['textareaAttributes'] = array('rows' => 8, 'cols' => 60);
+$config['textareaAttributes'] = ['rows' => 8, 'cols' => 60];
 
 $config['config']['entities_latin'] = false;
 $config['config']['entities_greek'] = false;

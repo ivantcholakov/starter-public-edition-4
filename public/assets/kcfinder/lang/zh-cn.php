@@ -7,7 +7,7 @@
   * URL: yutuo.net
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Chinese Simplified",
     '_native' => "中国简体",
@@ -127,4 +127,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "禁止修改文件后缀",
     "Uploading file {number} of {count}... {progress}" => "正在上传文件{number} / {count}... {progress}",
     "Failed to upload {filename}!" => "上传失败{filename}！",
-);
+];

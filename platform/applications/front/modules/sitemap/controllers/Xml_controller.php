@@ -25,7 +25,7 @@ class Xml_controller extends Base_Controller {
         $this->load->helper('directory');
         $this->load->helper('file');
 
-        $module_dirs = array();
+        $module_dirs = [];
         $dir_map = directory_map(APPPATH.'modules', 1);
 
         foreach ($dir_map as $key => $name)

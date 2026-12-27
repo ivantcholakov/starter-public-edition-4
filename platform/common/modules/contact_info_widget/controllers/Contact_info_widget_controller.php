@@ -23,12 +23,12 @@ class Contact_info_widget_controller extends Core_Controller {
         ;
     }
 
-    public function _remap($method, $params = array()) {
+    public function _remap($method, $params = []) {
 
         show_404();
     }
 
-    public function index($contacts = array()) {
+    public function index($contacts = []) {
 
         $contacts = $this->parse_contacts($contacts);
 
@@ -42,12 +42,12 @@ class Contact_info_widget_controller extends Core_Controller {
     public function parse_contacts($contacts) {
 
         if (!is_array($contacts)) {
-            $contacts = array();
+            $contacts = [];
         }
 
         if (empty($contacts)) {
 
-            $contacts[] = $this->settings->lang(array(
+            $contacts[] = $this->settings->lang([
                 'contact_organization',
                 'contact_address',
                 'contact_phone',
@@ -61,7 +61,7 @@ class Contact_info_widget_controller extends Core_Controller {
                 'contact_google_plus',
                 'contact_linkedin',
                 'contact_github',
-            ));
+            ]);
         }
 
         return $this->_prettify_contacts($contacts);
@@ -70,10 +70,10 @@ class Contact_info_widget_controller extends Core_Controller {
     protected function _prettify_contacts($contacts) {
 
         if (!is_array($contacts)) {
-            $contacts = array();
+            $contacts = [];
         }
 
-        $result = array();
+        $result = [];
 
         $i = 0;
 

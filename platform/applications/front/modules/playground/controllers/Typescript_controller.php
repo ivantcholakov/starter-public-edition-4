@@ -44,20 +44,20 @@ class Typescript_controller extends Playground_Base_Controller {
             }
 
             try {
-                $output_min = $this->parser->parse_string($input, null, true, array('ts', 'jsmin' => ['implementation' => 'minifyjs']));
+                $output_min = $this->parser->parse_string($input, null, true, ['ts', 'jsmin' => ['implementation' => 'minifyjs']]);
             } catch(Exception $e) {
                 $output_min = $e->getMessage();
             }
 
         } else {
 
-            $validation_rules = array(
-                array(
+            $validation_rules = [
+                [
                     'field' => 'input',
                     'label' => 'Input TypeScript source',
                     'rules' => 'trim'
-                ),
-            );
+                ],
+            ];
 
             $this->form_validation->set_rules($validation_rules);
 
@@ -72,7 +72,7 @@ class Typescript_controller extends Playground_Base_Controller {
                 }
 
                 try {
-                    $output_min = $this->parser->parse_string($input, null, true, array('ts', 'jsmin'));
+                    $output_min = $this->parser->parse_string($input, null, true, ['ts', 'jsmin']);
                 } catch(Exception $e) {
                     $output_min = $e->getMessage();
                 }

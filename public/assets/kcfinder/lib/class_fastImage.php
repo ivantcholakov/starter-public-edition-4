@@ -40,9 +40,9 @@ class fastImage
       $uri,
       'r',
       false,
-      stream_context_create(array(
-        'http'=> array('timeout' => 0.5),
-      ))
+      stream_context_create([
+        'http'=> ['timeout' => 0.5],
+      ])
     );
   }
 
@@ -193,7 +193,7 @@ class fastImage
       case 'readsize':
         $c = $this->getChars(7);
 
-        return array($this->readInt(substr($c, 5, 2)), $this->readInt(substr($c, 3, 2)));
+        return [$this->readInt(substr($c, 5, 2)), $this->readInt(substr($c, 3, 2))];
       }
     }
   }

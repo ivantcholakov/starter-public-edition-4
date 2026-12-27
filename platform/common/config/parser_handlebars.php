@@ -17,7 +17,7 @@ $config['partials_loader'] = null;
 
 // An array of alliases of partial names: [['initial_name' => 'alias'], ...]
 // The loader for partials would try to locate them by aliases only, if defined.
-$config['partials_alias'] = array();
+$config['partials_alias'] = [];
 
 // An array of helper functions. Normally a function like
 // function ($sender, $name, $arguments), $arguments is unscaped arguments and
@@ -28,7 +28,7 @@ $config['helpers'] = null;
 $config['escape'] = 'htmlspecialchars';
 
 // Parametes to pass to the escape function.
-$config['escapeArgs'] = array(ENT_QUOTES, 'UTF-8');
+$config['escapeArgs'] = [ENT_QUOTES, 'UTF-8'];
 
 // Enables @data variables (boolean, default: false).
 $config['enableDataVariables'] = false;

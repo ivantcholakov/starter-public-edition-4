@@ -4,7 +4,7 @@
   * Tran Van Quyet - HQV ltd
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Vietnamese",
     '_native' => "Việt",
@@ -129,4 +129,4 @@ $lang = array(
     "Next" => "Sau",
     "Confirmation" => "Xác nhận",
     "Warning" => "Cảnh báo",
-);
+];

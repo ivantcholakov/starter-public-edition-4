@@ -19,7 +19,7 @@ require dirname(__FILE__).'/create.php';
  *  Call the requested controller's method
  * ------------------------------------------------------
  */
-call_user_func_array(array(&$CI, $method), $params);
+call_user_func_array([&$CI, $method], $params);
 
 /*
  * ------------------------------------------------------

@@ -14,7 +14,7 @@ if (!function_exists('set_email_settings')) {
         ;
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         if (array_key_exists('useragent', $config)) {
@@ -116,7 +116,7 @@ if (!function_exists('set_email_settings')) {
             $config['smtp_conn_options'] = get_object_vars_recursive($config['smtp_conn_options']);
 
             if (empty($config['smtp_conn_options'])) {
-                $config['smtp_conn_options'] = array();
+                $config['smtp_conn_options'] = [];
             }
 
             $ci->settings->set('email_smtp_conn_options', $config['smtp_conn_options']);
@@ -213,16 +213,16 @@ if (!function_exists('get_email_settings')) {
         $config = $ci->config->load('email', true, true);
 
         if (empty($config)) {
-            $config = array();
+            $config = [];
         }
 
-        $config = $config + array(
+        $config = $config + [
             'mailer_enabled' => config_item('mailer_enabled'),
             'site_email' => config_item('site_email'),
             'notification_email' => config_item('notification_email'),
             'cc_email' => config_item('cc_email'),
             'bcc_email' => config_item('bcc_email'),
-        );
+        ];
 
         // Ensure default values presence.
 
@@ -250,7 +250,7 @@ if (!function_exists('get_email_settings')) {
         $config['encoding'] = array_key_exists('encoding', $config) ? $config['encoding'] : '8bit';
 
         $config['smtp_auto_tls'] = array_key_exists('smtp_auto_tls', $config) ? $config['smtp_auto_tls'] : true;
-        $config['smtp_conn_options'] = array_key_exists('smtp_conn_options', $config) ? $config['smtp_conn_options'] : array();
+        $config['smtp_conn_options'] = array_key_exists('smtp_conn_options', $config) ? $config['smtp_conn_options'] : [];
 
         $config['oauth_type'] = array_key_exists('oauth_type', $config) ? $config['oauth_type'] : '';
         $config['oauth_instance'] = array_key_exists('oauth_instance', $config) ? $config['oauth_instance'] : null;
@@ -274,7 +274,7 @@ if (!function_exists('get_email_settings')) {
 
         // Read values from database stored settings, if there are any.
 
-        $settings = $ci->settings->get(array(
+        $settings = $ci->settings->get([
             'email_useragent',
             'email_protocol',
             'email_mailpath',
@@ -319,7 +319,7 @@ if (!function_exists('get_email_settings')) {
             'notification_email',
             'cc_email',
             'bcc_email',
-        ));
+        ]);
 
         $config['useragent'] = isset($settings['email_useragent']) ? (string) $settings['email_useragent'] : $config['useragent'];
         $config['protocol'] = isset($settings['email_protocol']) ? (string) $settings['email_protocol'] : $config['protocol'];
@@ -348,7 +348,7 @@ if (!function_exists('get_email_settings')) {
         $config['smtp_conn_options'] = isset($settings['email_smtp_conn_options']) ? $settings['email_smtp_conn_options'] : $config['smtp_conn_options'];
 
         if (empty($config['smtp_conn_options'])) {
-            $config['smtp_conn_options'] = array();
+            $config['smtp_conn_options'] = [];
         }
 
         $config['oauth_type'] = isset($settings['email_oauth_type']) ? (string) $settings['email_oauth_type'] : $config['oauth_type'];

@@ -18,15 +18,15 @@ class Send_confirmation_controller extends Core_Controller {
         ;
     }
 
-    public function _remap($method, $params = array()) {
+    public function _remap($method, $params = []) {
 
         show_404();
     }
 
-    public function index($data = array()) {
+    public function index($data = []) {
 
         if (!is_array($data)) {
-            $data = array();
+            $data = [];
         }
 
         if (isset($data['contact_form_name']) && isset($data['contact_form_email'])) {

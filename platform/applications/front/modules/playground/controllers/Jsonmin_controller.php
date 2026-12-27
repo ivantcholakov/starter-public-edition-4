@@ -44,13 +44,13 @@ class Jsonmin_controller extends Playground_Base_Controller {
 
         } else {
 
-            $validation_rules = array(
-                array(
+            $validation_rules = [
+                [
                     'field' => 'input',
                     'label' => 'Input JSON source',
                     'rules' => 'trim'
-                ),
-            );
+                ],
+            ];
 
             $this->form_validation->set_rules($validation_rules);
 

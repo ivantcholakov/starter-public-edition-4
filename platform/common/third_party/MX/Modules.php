@@ -3,12 +3,12 @@
 global $CFG;
 
 /* get module locations from config settings or use the default module location and offset */
-is_array(Modules::$locations = $CFG->item('modules_locations')) OR Modules::$locations = array(
+is_array(Modules::$locations = $CFG->item('modules_locations')) OR Modules::$locations = [
     APPPATH.'modules/' => '../modules/',
     // Added by Ivan Tcholakov, FEB-2016.
     COMMONPATH.'modules/' => '../../common/modules/',
     //
-);
+];
 
 /* PHP5 spl_autoload */
 // Removed by Ivan Tcholakov, 11-OCT-2013.
@@ -76,7 +76,7 @@ class Modules
 
                 ob_start();
                 $args = func_get_args();
-                $output = call_user_func_array(array($class, $method), array_slice($args, 1));
+                $output = call_user_func_array([$class, $method], array_slice($args, 1));
                 $buffer = ob_get_clean();
 
                 // Added by Ivan Tcholakov, 25-JUN-2014.
@@ -100,7 +100,7 @@ class Modules
         // Modified by Ivan Tcholakov, 21-JAN-2017.
         //(is_array($module)) ? list($module, $params) = each($module) : $params = NULL;
         if (is_array($module)) {
-            list($params, $module) = array(reset($module), key($module));
+            list($params, $module) = [reset($module), key($module)];
         } else {
             $params = NULL;
         }
@@ -279,7 +279,7 @@ class Modules
         $file_ext = (pathinfo($file, PATHINFO_EXTENSION)) ? $file : $file.'.php';
 
         $path = ltrim(implode('/', $segments).'/', '/');
-        $module ? $modules[$module] = $path : $modules = array();
+        $module ? $modules[$module] = $path : $modules = [];
 
         if ( ! empty($segments)) {
             $modules[array_shift($segments)] = ltrim(implode('/', $segments).'/','/');
@@ -292,18 +292,18 @@ class Modules
                 $fullpath = $location.$module.'/'.$base.$subpath;
 
                 if ($base == 'libraries/' AND is_file($fullpath.ucfirst($file_ext))) {
-                    return array($fullpath, ucfirst($file));
+                    return [$fullpath, ucfirst($file)];
                 }
 
                 // Added by Ivan Tcholakov, 17-FEB-2017.
                 if ($base == 'models/' AND is_file($fullpath.ucfirst($file_ext))) {
-                    return array($fullpath, ucfirst($file));
+                    return [$fullpath, ucfirst($file)];
                 }
                 //
 
                 // Added by Ivan Tcholakov, 31-JAN-2015.
                 if ($base == 'helpers/' && is_file($fullpath.config_item('subclass_prefix').$file_ext)) {
-                    return array($fullpath, config_item('subclass_prefix').$file);
+                    return [$fullpath, config_item('subclass_prefix').$file];
                 }
                 //
 
@@ -311,13 +311,13 @@ class Modules
                 if ($base == 'views/') {
 
                     if (($file_found = CI::$APP->parser->find_file($fullpath.$file)) !== null) {
-                        return array($fullpath, pathinfo($file_found, PATHINFO_BASENAME));
+                        return [$fullpath, pathinfo($file_found, PATHINFO_BASENAME)];
                     }
                 }
                 //
 
                 if (is_file($fullpath.$file_ext)) {
-                    return array($fullpath, $file);
+                    return [$fullpath, $file];
                 }
             }
         }
@@ -327,28 +327,28 @@ class Modules
 
             // Added by Ivan Tcholakov, 16-JAN-2016.
             if (($file_found = CI::$APP->parser->find_file(APPPATH.$base.$path.$file)) !== null) {
-                return array(APPPATH.$base.$path, pathinfo($file_found, PATHINFO_BASENAME));
+                return [APPPATH.$base.$path, pathinfo($file_found, PATHINFO_BASENAME)];
             }
             //
 
             if (is_file(APPPATH.$base.$path.$file_ext)) {
-                return array(APPPATH.$base.$path, $file);
+                return [APPPATH.$base.$path, $file];
             }
 
             // Added by Ivan Tcholakov, 16-JAN-2016.
             if (($file_found = CI::$APP->parser->find_file(COMMONPATH.$base.$path.$file)) !== null) {
-                return array(COMMONPATH.$base.$path, pathinfo($file_found, PATHINFO_BASENAME));
+                return [COMMONPATH.$base.$path, pathinfo($file_found, PATHINFO_BASENAME)];
             }
             //
 
             // Added by Ivan Tcholakov, 25-JUN-2014.
             if (is_file(COMMONPATH.$base.$path.$file_ext)) {
-                return array(COMMONPATH.$base.$path, $file);
+                return [COMMONPATH.$base.$path, $file];
             }
             //
 
             if ($fail_gracefully) {
-                return array(FALSE, $file);
+                return [FALSE, $file];
             }
 
             show_error("Unable to locate the {$base} file: {$path}{$file_ext}");
@@ -356,7 +356,7 @@ class Modules
 
         log_message('debug', "Unable to locate the {$base} file: {$path}{$file_ext}");
 
-        return array(FALSE, $file);
+        return [FALSE, $file];
     }
 
     /** Parse module routes **/
@@ -379,7 +379,7 @@ class Modules
 
             // Modified by Ivan Tcholakov, 31-OCT-2012.
             //$key = str_replace(array(':any', ':num'), array('.+', '[0-9]+'), $key);
-            $key = str_replace(array(':any', ':num'), array('[^/]+', '[0-9]+'), $key);
+            $key = str_replace([':any', ':num'], ['[^/]+', '[0-9]+'], $key);
             //
 
             if (preg_match('#^'.$key.'$#', $uri)) {

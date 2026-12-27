@@ -5,7 +5,7 @@
   * country: Catalunya
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Catalan",
     '_native' => "Català",
@@ -125,4 +125,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "No està permès canviar la extensió al fitxer.",
     "Uploading file {number} of {count}... {progress}" => "Carregant arxiu {number} de {count}... {progress}",
     "Failed to upload {filename}!" => "Error al carregar {filename}",
-);
+];

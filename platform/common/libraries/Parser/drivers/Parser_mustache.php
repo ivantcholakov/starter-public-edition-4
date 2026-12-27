@@ -16,11 +16,11 @@ class CI_Parser_mustache extends CI_Parser_driver {
 
         // Default configuration options.
 
-        $this->config = array(
+        $this->config = [
             'cache' => MUSTACHE_CACHE,
             'cache_file_mode' => FILE_WRITE_MODE,
             'full_path' => FALSE,
-        );
+        ];
 
         if ($this->ci->config->load('parser_mustache', TRUE, TRUE))
         {
@@ -42,11 +42,11 @@ class CI_Parser_mustache extends CI_Parser_driver {
         log_message('info', 'CI_Parser_mustache Class Initialized');
     }
 
-    public function parse($template, $data = array(), $return = FALSE, $options = array())
+    public function parse($template, $data = [], $return = FALSE, $options = [])
     {
         if (!is_array($options))
         {
-            $options = array();
+            $options = [];
         }
 
         $options = array_merge($this->config, $options);
@@ -58,7 +58,7 @@ class CI_Parser_mustache extends CI_Parser_driver {
 
         if (!is_array($data))
         {
-            $data = array();
+            $data = [];
         }
 
         $ci = $this->ci;
@@ -96,7 +96,7 @@ class CI_Parser_mustache extends CI_Parser_driver {
         }
 
         if (empty($options['loader'])) {
-            $options['loader'] = new \Mustache_Loader_FilesystemLoader($base_dir, array('extension' => '.'.$extension));
+            $options['loader'] = new \Mustache_Loader_FilesystemLoader($base_dir, ['extension' => '.'.$extension]);
         }
 
         if (array_key_exists('partials_loader', $options) && !is_object($options['partials_loader'])) {
@@ -104,7 +104,7 @@ class CI_Parser_mustache extends CI_Parser_driver {
         }
 
         if (empty($options['partials_loader'])) {
-            $options['partials_loader'] = new \Mustache_Loader_FilesystemLoader($base_dir, array('extension' => '.'.$extension));
+            $options['partials_loader'] = new \Mustache_Loader_FilesystemLoader($base_dir, ['extension' => '.'.$extension]);
         }
 
         $parser = new \Mustache_Engine($options);
@@ -114,11 +114,11 @@ class CI_Parser_mustache extends CI_Parser_driver {
         return $this->output($template, $return, $ci, $is_mx);
     }
 
-    public function parse_string($template, $data = array(), $return = FALSE, $options = array())
+    public function parse_string($template, $data = [], $return = FALSE, $options = [])
     {
         if (!is_array($options))
         {
-            $options = array();
+            $options = [];
         }
 
         $options = array_merge($this->config, $options);
@@ -130,7 +130,7 @@ class CI_Parser_mustache extends CI_Parser_driver {
 
         if (!is_array($data))
         {
-            $data = array();
+            $data = [];
         }
 
         $ci = $this->ci;

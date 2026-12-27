@@ -22,15 +22,15 @@ class Rest_client
 {
     protected $_ci;
 
-    protected $supported_formats = array(
+    protected $supported_formats = [
         'xml'               => 'application/xml',
         'json'              => 'application/json',
         'serialize'         => 'application/vnd.php.serialized',
         'php'               => 'text/plain',
         'csv'               => 'text/csv'
-    );
+    ];
 
-    protected $auto_detect_formats = array(
+    protected $auto_detect_formats = [
         'application/xml'   => 'xml',
         'text/xml'          => 'xml',
         'application/json'  => 'json',
@@ -38,7 +38,7 @@ class Rest_client
         'text/csv'          => 'csv',
         'application/csv'   => 'csv',
         'application/vnd.php.serialized' => 'serialize'
-    );
+    ];
 
     protected $rest_server;
     protected $format;
@@ -57,7 +57,7 @@ class Rest_client
     protected $send_cookies = null;
     protected $response_string;
 
-    function __construct($config = array())
+    function __construct($config = [])
     {
         $this->_ci =& get_instance();
         log_message('info', 'REST Class Initialized');
@@ -118,7 +118,7 @@ class Rest_client
      * @author      Phil Sturgeon
      * @version     1.0
      */
-    public function get($uri, $params = array(), $format = NULL)
+    public function get($uri, $params = [], $format = NULL)
     {
         if ($params)
         {
@@ -135,7 +135,7 @@ class Rest_client
      * @author      Phil Sturgeon
      * @version     1.0
      */
-    public function post($uri, $params = array(), $format = NULL)
+    public function post($uri, $params = [], $format = NULL)
     {
         return $this->_call('post', $uri, $params, $format);
     }
@@ -147,7 +147,7 @@ class Rest_client
      * @author      Phil Sturgeon
      * @version     1.0
      */
-    public function put($uri, $params = array(), $format = NULL)
+    public function put($uri, $params = [], $format = NULL)
     {
         return $this->_call('put', $uri, $params, $format);
     }
@@ -159,7 +159,7 @@ class Rest_client
      * @author      Dmitry Serzhenko
      * @version     1.0
      */
-    public function patch($uri, $params = array(), $format = NULL)
+    public function patch($uri, $params = [], $format = NULL)
     {
         return $this->_call('patch', $uri, $params, $format);
     }
@@ -171,7 +171,7 @@ class Rest_client
      * @author      Phil Sturgeon
      * @version     1.0
      */
-    public function delete($uri, $params = array(), $format = NULL)
+    public function delete($uri, $params = [], $format = NULL)
     {
         return $this->_call('delete', $uri, $params, $format);
     }
@@ -233,7 +233,7 @@ class Rest_client
      * @author      Phil Sturgeon
      * @version     1.0
      */
-    protected function _call($method, $uri, $params = array(), $format = NULL)
+    protected function _call($method, $uri, $params = [], $format = NULL)
     {
         if ($format !== NULL)
         {
@@ -419,10 +419,10 @@ class Rest_client
     public function http_header($header, $content = NULL)
     {
         // Did they use a single argument or two?
-        $params = $content ? array($header, $content) : array($header);
+        $params = $content ? [$header, $content] : [$header];
 
         // Pass these attributes on to the curl library
-        call_user_func_array(array($this->_ci->curl, 'http_header'), $params);
+        call_user_func_array([$this->_ci->curl, 'http_header'], $params);
 
         return $this;
     }
@@ -475,7 +475,7 @@ class Rest_client
      */
     protected function _xml($string)
     {
-        return $string ? (array) simplexml_load_string($string, 'SimpleXMLElement', LIBXML_NOCDATA) : array();
+        return $string ? (array) simplexml_load_string($string, 'SimpleXMLElement', LIBXML_NOCDATA) : [];
     }
 
     /**
@@ -490,7 +490,7 @@ class Rest_client
      */
     protected function _csv($string)
     {
-        $data = array();
+        $data = [];
 
         // Splits
         $rows = explode("\n", trim($string));
@@ -550,7 +550,7 @@ class Rest_client
     protected function _php($string)
     {
         $string = trim($string);
-        $populated = array();
+        $populated = [];
         eval("\$populated = \"$string\";");
         return $populated;
     }

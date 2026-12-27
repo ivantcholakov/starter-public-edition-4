@@ -52,7 +52,7 @@ class Core_Tree_Model extends Core_Model {
 
     public function clear_cache() {
 
-        $this->cache = array();
+        $this->cache = [];
     }
 
     public function get_parent($id) {
@@ -67,7 +67,7 @@ class Core_Tree_Model extends Core_Model {
 
         } else {
 
-            $this->cache[$id] = array();
+            $this->cache[$id] = [];
         }
 
         $db = clone $this;
@@ -83,7 +83,7 @@ class Core_Tree_Model extends Core_Model {
 
         $id = (int) $id;
 
-        $result = array();
+        $result = [];
 
         while (!empty($id)) {
 
@@ -109,7 +109,7 @@ class Core_Tree_Model extends Core_Model {
 
         } else {
 
-            $this->cache[$id] = array();
+            $this->cache[$id] = [];
         }
 
         if (!isset($this->cache[$id]['level'])) {
@@ -154,7 +154,7 @@ class Core_Tree_Model extends Core_Model {
         $id = (int) $id;
 
         if (!is_array($children_ids)) {
-            $children_ids = array($children_ids);
+            $children_ids = [$children_ids];
         }
 
         foreach ($children_ids as $child_id) {
@@ -172,7 +172,7 @@ class Core_Tree_Model extends Core_Model {
         $id = (int) $id;
 
         if (!is_array($children_ids)) {
-            $children_ids = array($children_ids);
+            $children_ids = [$children_ids];
         }
 
         foreach ($children_ids as $child_id) {
@@ -197,7 +197,7 @@ class Core_Tree_Model extends Core_Model {
 
         } else {
 
-            $this->cache[$id] = array();
+            $this->cache[$id] = [];
         }
 
         $db = clone $this;
@@ -221,7 +221,7 @@ class Core_Tree_Model extends Core_Model {
 
         } else {
 
-            $this->cache[$id] = array();
+            $this->cache[$id] = [];
         }
 
         $db = clone $this;
@@ -233,7 +233,7 @@ class Core_Tree_Model extends Core_Model {
         return $children_count;
     }
 
-    public function get_children($id = null, $select = '', $where = array(), $order_by = array(), $depth = null) {
+    public function get_children($id = null, $select = '', $where = [], $order_by = [], $depth = null) {
 
         $id = (int) $id;
 
@@ -264,15 +264,15 @@ class Core_Tree_Model extends Core_Model {
 
         } elseif (empty($select)) {
 
-            $select = array($this->_table.'.*');
+            $select = [$this->_table.'.*'];
         }
 
         $select = array_merge(
-            array(
+            [
                 $this->_table.'.'.$this->primary_key,
                 $this->_table.'.'.$this->parent_id_key,
                 "$level AS {$this->level_index}"
-            ),
+            ],
             $select
         );
 
@@ -398,7 +398,7 @@ class Core_Tree_Model extends Core_Model {
             ->find();
     }
 
-    public function get_tree($id = null, $select = '', $where = array(), $order_by = array(), $depth = null) {
+    public function get_tree($id = null, $select = '', $where = [], $order_by = [], $depth = null) {
 
         $id = (int) $id;
 
@@ -435,7 +435,7 @@ class Core_Tree_Model extends Core_Model {
         return null;
     }
 
-    public function get_tree_list($id = null, $select = '', $where = array(), $order_by = array(), $depth = null) {
+    public function get_tree_list($id = null, $select = '', $where = [], $order_by = [], $depth = null) {
 
         // This code is not effective way for large results.
 
@@ -471,14 +471,14 @@ class Core_Tree_Model extends Core_Model {
     /**
      * @deprecated
      */
-    public function get_list($id = null, $select = '', $where = array(), $order_by = array(), $depth = null) {
+    public function get_list($id = null, $select = '', $where = [], $order_by = [], $depth = null) {
 
         return $this->get_tree_list($id, $select, $where, $order_by, $depth);
     }
 
     protected function _tree_to_list(& $tree, $display_level = 0) {
 
-        $result = array();
+        $result = [];
 
         if (!empty($tree)) {
 
@@ -518,7 +518,7 @@ class Core_Tree_Model extends Core_Model {
 
     public function get_path($id, $select = '') {
 
-        $result = array();
+        $result = [];
 
         $id = (int) $id;
 
@@ -534,14 +534,14 @@ class Core_Tree_Model extends Core_Model {
 
         } elseif (empty($select)) {
 
-            $select = array($this->_table.'.*');
+            $select = [$this->_table.'.*'];
         }
 
         $select = array_merge(
-            array(
+            [
                 $this->primary_key,
                 $this->parent_id_key,
-            ),
+            ],
             $select
         );
 

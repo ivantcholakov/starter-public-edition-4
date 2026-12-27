@@ -43,7 +43,7 @@ class MX_Config extends CI_Config
      */
     // Modified by Ivan Tcholakov, 24-DEC-2014.
     //public $_config_paths = array(APPPATH);
-    public $_config_paths = array(COMMONPATH, APPPATH);
+    public $_config_paths = [COMMONPATH, APPPATH];
     //
 
     public function load($file = 'config', $use_sections = FALSE, $fail_gracefully = FALSE, $_module = '') {
@@ -94,7 +94,7 @@ class MX_Config extends CI_Config
 
         foreach ($this->_config_paths as $path)
         {
-            foreach (array($file, ENVIRONMENT.DIRECTORY_SEPARATOR.$file) as $location)
+            foreach ([$file, ENVIRONMENT.DIRECTORY_SEPARATOR.$file] as $location)
             {
                 $file_path = $path.'config/'.$location.'.php';
                 if (in_array($file_path, $this->is_loaded, TRUE))

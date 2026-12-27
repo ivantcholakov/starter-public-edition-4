@@ -20,7 +20,7 @@
 class Settings_model extends Core_Model {
 
     protected $check_for_existing_fields = true;
-    public $protected_attributes = array('id');
+    public $protected_attributes = ['id'];
 
     protected $_table = 'settings';
     protected $return_type = 'array';

@@ -19,7 +19,7 @@ class CILogViewer {
     protected $CI;
 
     protected $LOG_LINE_START_PATTERN = '/((INFO)|(ERROR)|(DEBUG)|(ALL))[\s\-\d:\.\/]+(\-\->)/';
-    protected $LOG_DATE_PATTERN = array('/^((ERROR)|(INFO)|(DEBUG)|(ALL))\s\-\s/', '/\s(\-\->)/');
+    protected $LOG_DATE_PATTERN = ['/^((ERROR)|(INFO)|(DEBUG)|(ALL))\s\-\s/', '/\s(\-\->)/'];
     protected $LOG_LEVEL_PATTERN = '/^((ERROR)|(INFO)|(DEBUG)|(ALL))/';
 
     // This is the path (folder) on the system where the log files are stored
@@ -83,10 +83,10 @@ class CILogViewer {
 
             header('Content-Type: application/json');
 
-            return json_encode(array(
+            return json_encode([
                 'success' => true,
                 'feedback_message' => $fileName == 'all' ? 'All log files have been deleted.' : 'The file '.$fileName.' has been deleted.',
-            ));
+            ]);
         }
 
         // Process download of log file command
@@ -132,13 +132,13 @@ class CILogViewer {
 
                 // Download the current file instead.
 
-                $logs = array(
-                    array(
+                $logs = [
+                    [
                         'level' => 'INFO',
                         'date' => date('Y-m-d h:i:s'),
                         'content' => 'The requested file is too large, prease, download it and view it locally.',
-                    ),
-                );
+                    ],
+                ];
 
             } else {
 
@@ -147,11 +147,11 @@ class CILogViewer {
 
         } else {
 
-            $logs = array();
+            $logs = [];
         }
 
         $data['logs'] = $logs;
-        $data['files'] = !empty($files) ? $files : array();
+        $data['files'] = !empty($files) ? $files : [];
         $data['currentFile'] = $currentFile != '' ? basename($currentFile) : '';
 
         header('Content-Type: application/json');
@@ -262,7 +262,7 @@ class CILogViewer {
             return null;
         }
 
-        $superLog = array();
+        $superLog = [];
 
         foreach ($logs as $log) {
 
@@ -274,10 +274,10 @@ class CILogViewer {
                 // This is actually the start of a new log and not just another line from previous log
                 $level = $this->getLogLevel($logLineStart);
 
-                $data = array(
+                $data = [
                     'level' => $level,
                     'date' => $this->getLogDate($logLineStart),
-                );
+                ];
 
                 $logMessage = preg_replace($this->LOG_LINE_START_PATTERN, '', $log);
 
@@ -454,12 +454,12 @@ class CILogViewer {
         $files = array_reverse($files);
         $files = array_filter($files, 'is_file');
 
-        $finalFiles = array();
+        $finalFiles = [];
 
         // If we're to return the base name of the files
         // let's do that here
         foreach ($files as $file) {
-            array_push($finalFiles, array('file_b64' => base64_encode(basename($file)), 'file_name' => basename($file)));
+            array_push($finalFiles, ['file_b64' => base64_encode(basename($file)), 'file_name' => basename($file)]);
         }
 
         return $finalFiles;

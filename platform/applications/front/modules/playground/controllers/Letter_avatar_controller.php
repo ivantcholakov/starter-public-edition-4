@@ -24,19 +24,19 @@ class Letter_avatar_controller extends Playground_Base_Controller {
 
         $this->load->library('letter_avatar');
 
-        $actors = array(
-            array('name' => 'Charles Bronson'),
-            array('name' => 'Humphrey Bogart'),
-            array('name' => 'Marlon Brando'),
-            array('name' => 'Paul Newman'),
-            array('name' => 'Robert Mitchum'),
-            array('name' => 'Roy Scheider'),
-            array('name' => 'Steve McQueen'),
-            array('name' => 'Toshiro Mifune'),
-            array('name' => 'Yul Brynner'),
-            array('name' => 'Николай Волев'),
-            array('name' => 'Теди Москов'),
-        );
+        $actors = [
+            ['name' => 'Charles Bronson'],
+            ['name' => 'Humphrey Bogart'],
+            ['name' => 'Marlon Brando'],
+            ['name' => 'Paul Newman'],
+            ['name' => 'Robert Mitchum'],
+            ['name' => 'Roy Scheider'],
+            ['name' => 'Steve McQueen'],
+            ['name' => 'Toshiro Mifune'],
+            ['name' => 'Yul Brynner'],
+            ['name' => 'Николай Волев'],
+            ['name' => 'Теди Москов'],
+        ];
 
         $this->template
             ->set('actors', $actors)

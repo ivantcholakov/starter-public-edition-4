@@ -15,18 +15,18 @@ class CI_Parser_scss extends CI_Parser_driver {
     {
         $this->ci = get_instance();
 
-        $this->allowed_formatters = array(
+        $this->allowed_formatters = [
             'expanded',
             'compressed',
-        );
+        ];
 
         // Default configuration options.
 
-        $this->config = array(
-            'import_paths' => array(''),
+        $this->config = [
+            'import_paths' => [''],
             'formatter' => 'expanded',
             'full_path' => FALSE,
-        );
+        ];
 
         if ($this->ci->config->load('parser_scss', TRUE, TRUE))
         {
@@ -55,11 +55,11 @@ class CI_Parser_scss extends CI_Parser_driver {
         log_message('info', 'CI_Parser_scss Class Initialized');
     }
 
-    public function parse($template, $data = array(), $return = FALSE, $options = array())
+    public function parse($template, $data = [], $return = FALSE, $options = [])
     {
         if (!is_array($options))
         {
-            $options = array();
+            $options = [];
         }
 
         $options = array_merge($this->config, $options);
@@ -99,11 +99,11 @@ class CI_Parser_scss extends CI_Parser_driver {
         return $this->output($template, $return, $ci, $is_mx);
     }
 
-    public function parse_string($template, $data = array(), $return = FALSE, $options = array())
+    public function parse_string($template, $data = [], $return = FALSE, $options = [])
     {
         if (!is_array($options))
         {
-            $options = array();
+            $options = [];
         }
 
         $options = array_merge($this->config, $options);

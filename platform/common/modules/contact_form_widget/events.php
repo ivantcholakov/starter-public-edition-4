@@ -14,11 +14,11 @@ class Common_Events_Contact_Form_Widget {
 
         if ($this->settings->get('mailer_enabled')) {
 
-            Events::register('contact_form_submitted', array($this, 'contact_form_submitted_send_confirmation'));
+            Events::register('contact_form_submitted', [$this, 'contact_form_submitted_send_confirmation']);
         }
     }
 
-    public function contact_form_submitted_send_confirmation($data = array()) {
+    public function contact_form_submitted_send_confirmation($data = []) {
 
         return Modules::run('contact_form_widget/send_confirmation/index', $data);
     }

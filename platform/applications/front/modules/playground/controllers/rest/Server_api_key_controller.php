@@ -15,12 +15,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  */
 class Restserver_api_key_controller extends REST_Controller {
 
-    protected $methods = array(
-            'index_put' => array('level' => 10, 'limit' => 10),
-            'index_delete' => array('level' => 10),
-            'level_post' => array('level' => 10),
-            'regenerate_post' => array('level' => 10),
-        );
+    protected $methods = [
+            'index_put' => ['level' => 10, 'limit' => 10],
+            'index_delete' => ['level' => 10],
+            'level_post' => ['level' => 10],
+            'regenerate_post' => ['level' => 10],
+        ];
 
     /**
      * Insert a key into the database
@@ -38,21 +38,21 @@ class Restserver_api_key_controller extends REST_Controller {
         $ignore_limits = ctype_digit($this->put('ignore_limits')) ? (int) $this->put('ignore_limits') : 1;
 
         // Insert the new key
-        if ($this->_insert_key($key, array('level' => $level, 'ignore_limits' => $ignore_limits)))
+        if ($this->_insert_key($key, ['level' => $level, 'ignore_limits' => $ignore_limits]))
         {
-            $this->response(array(
+            $this->response([
                 'status' => TRUE,
                 'key' => $key
-            ), REST_Controller::HTTP_CREATED); // CREATED (201) being the HTTP response code
+            ], REST_Controller::HTTP_CREATED); // CREATED (201) being the HTTP response code
 
             return;
         }
         else
         {
-            $this->response(array(
+            $this->response([
                 'status' => FALSE,
                 'message' => 'Could not save the key'
-            ), REST_Controller::HTTP_INTERNAL_SERVER_ERROR); // INTERNAL_SERVER_ERROR (500) being the HTTP response code
+            ], REST_Controller::HTTP_INTERNAL_SERVER_ERROR); // INTERNAL_SERVER_ERROR (500) being the HTTP response code
 
             return;
         }
@@ -72,10 +72,10 @@ class Restserver_api_key_controller extends REST_Controller {
         if (!$this->_key_exists($key))
         {
             // It doesn't appear the key exists
-            $this->response(array(
+            $this->response([
                 'status' => FALSE,
                 'message' => 'Invalid API key'
-            ), REST_Controller::HTTP_BAD_REQUEST); // BAD_REQUEST (400) being the HTTP response code
+            ], REST_Controller::HTTP_BAD_REQUEST); // BAD_REQUEST (400) being the HTTP response code
 
             return;
         }
@@ -84,10 +84,10 @@ class Restserver_api_key_controller extends REST_Controller {
         $this->_delete_key($key);
 
         // Respond that the key was destroyed
-        $this->response(array(
+        $this->response([
             'status' => TRUE,
             'message' => 'API key was deleted'
-            ), REST_Controller::HTTP_NO_CONTENT); // NO_CONTENT (204) being the HTTP response code
+            ], REST_Controller::HTTP_NO_CONTENT); // NO_CONTENT (204) being the HTTP response code
 
             return;
     }
@@ -107,30 +107,30 @@ class Restserver_api_key_controller extends REST_Controller {
         if (!$this->_key_exists($key))
         {
             // It doesn't appear the key exists
-            $this->response(array(
+            $this->response([
                 'status' => FALSE,
                 'message' => 'Invalid API key'
-            ), REST_Controller::HTTP_BAD_REQUEST); // BAD_REQUEST (400) being the HTTP response code
+            ], REST_Controller::HTTP_BAD_REQUEST); // BAD_REQUEST (400) being the HTTP response code
 
             return;
         }
 
         // Update the key level
-        if ($this->_update_key($key, array('level' => $new_level)))
+        if ($this->_update_key($key, ['level' => $new_level]))
         {
-            $this->response(array(
+            $this->response([
                 'status' => TRUE,
                 'message' => 'API key was updated'
-            ), REST_Controller::HTTP_OK); // OK (200) being the HTTP response code
+            ], REST_Controller::HTTP_OK); // OK (200) being the HTTP response code
 
             return;
         }
         else
         {
-            $this->response(array(
+            $this->response([
                 'status' => FALSE,
                 'message' => 'Could not update the key level'
-            ), REST_Controller::HTTP_INTERNAL_SERVER_ERROR); // INTERNAL_SERVER_ERROR (500) being the HTTP response code
+            ], REST_Controller::HTTP_INTERNAL_SERVER_ERROR); // INTERNAL_SERVER_ERROR (500) being the HTTP response code
 
             return;
         }
@@ -150,30 +150,30 @@ class Restserver_api_key_controller extends REST_Controller {
         if (!$this->_key_exists($key))
         {
             // It doesn't appear the key exists
-            $this->response(array(
+            $this->response([
                 'status' => FALSE,
                 'message' => 'Invalid API key'
-            ), REST_Controller::HTTP_BAD_REQUEST); // BAD_REQUEST (400) being the HTTP response code
+            ], REST_Controller::HTTP_BAD_REQUEST); // BAD_REQUEST (400) being the HTTP response code
 
             return;
         }
 
         // Update the key level
-        if ($this->_update_key($key, array('level' => 0)))
+        if ($this->_update_key($key, ['level' => 0]))
         {
-            $this->response(array(
+            $this->response([
                 'status' => TRUE,
                 'message' => 'Key was suspended'
-            ), REST_Controller::HTTP_OK); // OK (200) being the HTTP response code
+            ], REST_Controller::HTTP_OK); // OK (200) being the HTTP response code
 
             return;
         }
         else
         {
-            $this->response(array(
+            $this->response([
                 'status' => FALSE,
                 'message' => 'Could not suspend the user'
-            ), REST_Controller::HTTP_INTERNAL_SERVER_ERROR); // INTERNAL_SERVER_ERROR (500) being the HTTP response code
+            ], REST_Controller::HTTP_INTERNAL_SERVER_ERROR); // INTERNAL_SERVER_ERROR (500) being the HTTP response code
 
             return;
         }
@@ -194,10 +194,10 @@ class Restserver_api_key_controller extends REST_Controller {
         if (!$key_details)
         {
             // It doesn't appear the key exists
-            $this->response(array(
+            $this->response([
                 'status' => FALSE,
                 'message' => 'Invalid API key'
-            ), REST_Controller::HTTP_BAD_REQUEST); // BAD_REQUEST (400) being the HTTP response code
+            ], REST_Controller::HTTP_BAD_REQUEST); // BAD_REQUEST (400) being the HTTP response code
 
             return;
         }
@@ -206,24 +206,24 @@ class Restserver_api_key_controller extends REST_Controller {
         $new_key = $this->_generate_key();
 
         // Insert the new key
-        if ($this->_insert_key($new_key, array('level' => $key_details->level, 'ignore_limits' => $key_details->ignore_limits)))
+        if ($this->_insert_key($new_key, ['level' => $key_details->level, 'ignore_limits' => $key_details->ignore_limits]))
         {
             // Suspend old key
-            $this->_update_key($old_key, array('level' => 0));
+            $this->_update_key($old_key, ['level' => 0]);
 
-            $this->response(array(
+            $this->response([
                 'status' => TRUE,
                 'key' => $new_key
-            ), REST_Controller::HTTP_CREATED); // CREATED (201) being the HTTP response code
+            ], REST_Controller::HTTP_CREATED); // CREATED (201) being the HTTP response code
 
             return;
         }
         else
         {
-            $this->response(array(
+            $this->response([
                 'status' => FALSE,
                 'message' => 'Could not save the key'
-            ), REST_Controller::HTTP_INTERNAL_SERVER_ERROR); // INTERNAL_SERVER_ERROR (500) being the HTTP response code
+            ], REST_Controller::HTTP_INTERNAL_SERVER_ERROR); // INTERNAL_SERVER_ERROR (500) being the HTTP response code
 
             return;
         }

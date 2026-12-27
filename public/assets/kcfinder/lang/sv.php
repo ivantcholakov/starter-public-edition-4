@@ -4,7 +4,7 @@
   * Bobby Grossmann
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Swedish",
     '_native' => "Svensk",
@@ -124,4 +124,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Du kan inte byta namn på en förlängning av filer!",
     "Uploading file {number} of {count}... {progress}" => "Ladda upp fil {number} av {count} ... {progress}",
     "Failed to upload {filename}!" => "Uppladdning misslyckad {filename}!",
-);
+];

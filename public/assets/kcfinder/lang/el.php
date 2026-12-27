@@ -4,7 +4,7 @@
   * author: Spiros Kabasakalis
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Greek",
     '_native' => "Ελληνικά",
@@ -129,4 +129,4 @@ $lang = array(
     "Next" => "Επόμενη",
     "Confirmation" => "Επιβεβαίωση",
     "Warning" => "Προειδοποίηση",
-);
+];

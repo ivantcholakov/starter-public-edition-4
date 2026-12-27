@@ -24,7 +24,7 @@ if ( ! function_exists('timespan'))
 
         $seconds = ($time <= $seconds) ? 1 : $time - $seconds;
 
-        $str = array();
+        $str = [];
         $years = floor($seconds / 31557600);
 
         if ($years > 0)

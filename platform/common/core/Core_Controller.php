@@ -160,11 +160,11 @@ class Core_Controller extends MX_Controller {
     public function __call($name, array $arguments) {
 
         if (!empty($this->common_module_extender) && method_exists($this->common_module_extender, $name)) {
-            return call_user_func_array(array($this->common_module_extender, $name), $arguments);
+            return call_user_func_array([$this->common_module_extender, $name], $arguments);
         }
 
         if (method_exists(CI::$APP, $name)) {
-            return call_user_func_array(array(CI::$APP, $name), $arguments);
+            return call_user_func_array([CI::$APP, $name], $arguments);
         }
 
         throw new Exception('Core_Controller: There is no such method: ' . $name);
@@ -177,14 +177,14 @@ class Core_Controller extends MX_Controller {
      * @param type $params
      * @return type
      */
-    public function _remap($method, $params = array())
+    public function _remap($method, $params = [])
     {
         if (method_exists($this, $method)) {
-            return call_user_func_array(array($this, $method), $params);
+            return call_user_func_array([$this, $method], $params);
         }
 
         if (!empty($this->common_module_extender) && method_exists($this->common_module_extender, $method)) {
-            return call_user_func_array(array($this->common_module_extender, $method), $params);
+            return call_user_func_array([$this->common_module_extender, $method], $params);
         }
 
         show_404();

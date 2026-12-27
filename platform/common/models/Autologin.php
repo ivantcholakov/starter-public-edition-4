@@ -185,7 +185,7 @@ class Autologin extends Core_Model {
             $this->set_private_token($user_id, $series_id, $private);
         }
 
-        $this->write_cookie(array('user_id' => $user_id, 'series_id' => $series_id, 'token' => $public));
+        $this->write_cookie(['user_id' => $user_id, 'series_id' => $series_id, 'token' => $public]);
     }
 
     /**
@@ -211,7 +211,7 @@ class Autologin extends Core_Model {
 
             $this->delete_series($cookie['user_id'], $cookie['series_id']);
 
-            $this->input->set_cookie(array('name' => $this->cookie_name, 'value' => '', 'expire' => ''));
+            $this->input->set_cookie(['name' => $this->cookie_name, 'value' => '', 'expire' => '']);
         }
     }
 
@@ -243,7 +243,7 @@ class Autologin extends Core_Model {
      */
     protected function set_private_token($user_id, $series_id, $token) {
 
-        return $this->where('user_id', (int) $user_id)->where('series_id', $series_id)->update_by(array('token' => $token));
+        return $this->where('user_id', (int) $user_id)->where('series_id', $series_id)->update_by(['token' => $token]);
     }
 
     /**
@@ -251,7 +251,7 @@ class Autologin extends Core_Model {
      */
     protected function create_series($user_id, $series_id, $token) {
 
-        return $this->insert(array('user_id' => (int) $user_id, 'series_id' => $series_id, 'token' => $token));
+        return $this->insert(['user_id' => (int) $user_id, 'series_id' => $series_id, 'token' => $token]);
     }
 
     /**
@@ -274,7 +274,7 @@ class Autologin extends Core_Model {
         $public = hash($this->hash_algorithm, uniqid(mt_rand()));
         $private = hash_hmac($this->hash_algorithm, $public, $this->encryption_key);
 
-        return array($public, $private);
+        return [$public, $private];
     }
 
     /**
@@ -296,15 +296,15 @@ class Autologin extends Core_Model {
      *
      * @param array $data
      */
-    protected function write_cookie($data = array()) {
+    protected function write_cookie($data = []) {
 
         $this->load->library('gibberish');
 
-        return $this->input->set_cookie(array(
+        return $this->input->set_cookie([
             'name' => $this->cookie_name,
             'value' => (string) $this->gibberish->encrypt(serialize($data), $this->encryption_key),
             'expire' => $this->expiration_time
-        ));
+        ]);
     }
 
     /**

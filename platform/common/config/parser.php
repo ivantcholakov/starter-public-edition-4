@@ -13,7 +13,7 @@
 $config['parser_driver'] = 'parser';
 
 // Additional valid drivers that may be loaded.
-$config['parser_valid_drivers'] = array(
+$config['parser_valid_drivers'] = [
     'twig',
     'handlebars',
     'mustache',
@@ -31,25 +31,25 @@ $config['parser_valid_drivers'] = array(
     'ts',
     'jsonmin',
     'autoprefixer',
-);
+];
 
 // File extensions associated with parsers that are to be applied
 // to views, partials, layouts.
 // Don't add leading dots on specifying file extensions.
-$config['parser_file_extensions'] = array(
-    'twig' => array('twig', 'html.twig'),
-    'handlebars' => array('handlebars', 'hbs'),
-    'mustache' => array('mustache.html', 'mustache'),
-    'parser' => array('parser.php'),
-    'markdown' => array('md', 'markdown', 'fbmd'),
+$config['parser_file_extensions'] = [
+    'twig' => ['twig', 'html.twig'],
+    'handlebars' => ['handlebars', 'hbs'],
+    'mustache' => ['mustache.html', 'mustache'],
+    'parser' => ['parser.php'],
+    'markdown' => ['md', 'markdown', 'fbmd'],
     'textile' => 'textile',
-);
+];
 
 // A blacklist of configuration settings that a parser should not access
 // when a parsed template contains a directive for that.
 // Matching is done by a regular expression, setting keys that contain
 // at least one of the enumerated strings below are disabled.
-$config['parser_config_settings_balcklist'] = array(
+$config['parser_config_settings_balcklist'] = [
 
     // Common
     'password',
@@ -99,24 +99,24 @@ $config['parser_config_settings_balcklist'] = array(
     'modules_locations',
     'public_upload_path',
     'platform_upload_path',
-);
+];
 
 // A blacklist of session variables that a parser should not read or write
 // when a parsed template contains a directive for that.
 // Matching of keys is done exactly.
-$config['parser_session_balcklist'] = array(
+$config['parser_session_balcklist'] = [
     'session_id',
     'ip_address',
-);
+];
 
 // A list of session variables that a parser should not write
 // when a parsed template contains a directive for that.
 // Matching of keys is done exactly.
-$config['parser_session_read_only'] = array(
+$config['parser_session_read_only'] = [
     'id',
     'user_id',
     'group_id',
     'group',
     'username',
     'email',
-);
+];

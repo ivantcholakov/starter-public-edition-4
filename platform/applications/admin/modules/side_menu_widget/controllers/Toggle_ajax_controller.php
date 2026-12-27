@@ -25,7 +25,7 @@ class Toggle_ajax_controller extends Base_Authenticated_Ajax_Controller {
             $this->session->set_userdata('side_menu_state', $state);
         }
 
-        $this->output->set_output(json_encode(array('state' => $state)));
+        $this->output->set_output(json_encode(['state' => $state]));
     }
 
 }

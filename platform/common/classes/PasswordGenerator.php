@@ -132,7 +132,7 @@ class PasswordGenerator
     // Returns an array of $numInts random integers between 0 and PHP_INT_MAX
     public static function getRandomInts($numInts)
     {
-        $ints = array();
+        $ints = [];
         if ($numInts <= 0) {
             return $ints;
         }

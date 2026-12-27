@@ -21,11 +21,11 @@ class CI_Parser_smileys extends CI_Parser_driver {
 
         // Default configuration options.
 
-        $this->config = array(
+        $this->config = [
             'image_url' => null,
             'smileys' => null,
             'full_path' => FALSE,
-        );
+        ];
 
         if ($this->ci->config->load('parser_smileys', TRUE, TRUE))
         {
@@ -51,11 +51,11 @@ class CI_Parser_smileys extends CI_Parser_driver {
         log_message('info', 'CI_Parser_auto_link Class Initialized');
     }
 
-    public function parse($template, $data = array(), $return = FALSE, $options = array())
+    public function parse($template, $data = [], $return = FALSE, $options = [])
     {
         if (!is_array($options))
         {
-            $options = array();
+            $options = [];
         }
 
         $options = array_merge($this->config, $options);
@@ -83,11 +83,11 @@ class CI_Parser_smileys extends CI_Parser_driver {
         return $this->output($template, $return, $ci, $is_mx);
     }
 
-    public function parse_string($template, $data = array(), $return = FALSE, $options = array())
+    public function parse_string($template, $data = [], $return = FALSE, $options = [])
     {
         if (!is_array($options))
         {
-            $options = array();
+            $options = [];
         }
 
         $options = array_merge($this->config, $options);

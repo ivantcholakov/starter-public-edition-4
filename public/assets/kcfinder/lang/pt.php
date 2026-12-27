@@ -6,7 +6,7 @@
   * company website: www.framework.pt
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Portuguese",
     '_native' => "Português",
@@ -240,4 +240,4 @@ $lang = array(
     "Type" => "Tipo",
     "Select Thumbnails" => "Seleccionar miniaturas",
     "Download files" => "Sacar ficheiros",
-);
+];

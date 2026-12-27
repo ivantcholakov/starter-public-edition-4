@@ -52,9 +52,9 @@ abstract class Hit_counter extends CI_Model {
     // Don't count the hit if the browser sends the DNT: 1 header.
     protected $honor_do_not_track = false;
 
-    protected $ip_ignore_list = array(
+    protected $ip_ignore_list = [
         '127.0.0.1',
-    );
+    ];
 
     /**
      * This model's default database table. Automatically
@@ -189,7 +189,7 @@ abstract class Hit_counter extends CI_Model {
 
         if (empty($row)) {
             $this->_database
-                    ->insert($this->_table, array('pageid' => $page_id, 'isunique' => 0, 'hitcount' => 0));
+                    ->insert($this->_table, ['pageid' => $page_id, 'isunique' => 0, 'hitcount' => 0]);
         }
 
         // Unique
@@ -205,7 +205,7 @@ abstract class Hit_counter extends CI_Model {
 
         if (empty($row)) {
             $this->_database
-                    ->insert($this->_table, array('pageid' => $page_id, 'isunique' => 1, 'hitcount' => 0));
+                    ->insert($this->_table, ['pageid' => $page_id, 'isunique' => 1, 'hitcount' => 0]);
         }
     }
 

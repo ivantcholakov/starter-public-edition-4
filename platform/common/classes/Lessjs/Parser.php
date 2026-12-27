@@ -104,7 +104,7 @@ class Lessjs_Parser {
 
     protected function resetOptions() {
 
-        $this->options = array();
+        $this->options = [];
 
         // See http://lesscss.org/usage/#command-line-usage
 
@@ -156,7 +156,7 @@ class Lessjs_Parser {
 
     protected function parseOptions() {
 
-        $result = array();
+        $result = [];
 
         foreach ($this->options as $key => $value) {
 

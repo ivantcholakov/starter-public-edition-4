@@ -11,7 +11,7 @@ class Parser_Twig_Loader_Filesystem extends \Twig\Loader\FilesystemLoader {
 
     const MAIN_NAMESPACE = '__main__';
 
-    public function __construct($paths = array()) {
+    public function __construct($paths = []) {
 
         parent::__construct($paths);
     }

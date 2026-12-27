@@ -80,7 +80,7 @@ function CheckAuthentication($drupal_path) {
             // if user has access permission...
             if (user_access('access kcfinder')) {
                 if (!isset($_SESSION['KCFINDER'])) {
-                    $_SESSION['KCFINDER'] = array();
+                    $_SESSION['KCFINDER'] = [];
                     $_SESSION['KCFINDER']['disabled'] = false;
                 }
 
@@ -90,8 +90,8 @@ function CheckAuthentication($drupal_path) {
                 }
 
                 global $user;
-                $_SESSION['KCFINDER']['uploadURL'] = strtr(variable_get('kcfinder_upload_url', 'sites/default/files/kcfinder'), array('%u' => $user->uid, '%n' => $user->name));
-                $_SESSION['KCFINDER']['uploadDir'] = strtr(variable_get('kcfinder_upload_dir', ''), array('%u' => $user->uid, '%n' => $user->name));
+                $_SESSION['KCFINDER']['uploadURL'] = strtr(variable_get('kcfinder_upload_url', 'sites/default/files/kcfinder'), ['%u' => $user->uid, '%n' => $user->name]);
+                $_SESSION['KCFINDER']['uploadDir'] = strtr(variable_get('kcfinder_upload_dir', ''), ['%u' => $user->uid, '%n' => $user->name]);
                 $_SESSION['KCFINDER']['theme'] = variable_get('kcfinder_theme', 'default');
 
                 //echo '<br />uploadURL: ' . $_SESSION['KCFINDER']['uploadURL']<br />;

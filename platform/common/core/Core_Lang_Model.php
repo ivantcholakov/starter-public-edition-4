@@ -157,10 +157,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Core_Lang_Model extends Core_Model {
 
     protected $check_for_existing_fields = true;
-    public $protected_attributes = array('id');
+    public $protected_attributes = ['id'];
     protected $external_key_field = 'item_id';
     protected $lang_field = 'lang';
-    public $translations = array();     // A list of the translated fields, a public property,
+    public $translations = [];     // A list of the translated fields, a public property,
                                         // if list autodetection fails, set it manually at the extender class.
 
     public function __construct() {
@@ -171,11 +171,11 @@ class Core_Lang_Model extends Core_Model {
 
             // Autodetect fields containing translations.
 
-            $this->translations = array_keys(array_except(array_flip($this->fields()), array(
+            $this->translations = array_keys(array_except(array_flip($this->fields()), [
                 $this->primary_key,
                 $this->external_key_field,
                 $this->lang_field,
-            )));
+            ]));
         }
     }
 
@@ -209,7 +209,7 @@ class Core_Lang_Model extends Core_Model {
 
         if (is_array($field)) {
 
-            $result = array();
+            $result = [];
 
             foreach ($field as $f) {
                 $result[$f] = $this->lang($id, $f, $language, $with_translation_fallback, $fall_back_template);
@@ -287,7 +287,7 @@ class Core_Lang_Model extends Core_Model {
         if (is_array($field)) {
             $data = array_only($field, $this->translations);
         } else {
-            $data = array_only(array($field => $value), $this->translations);
+            $data = array_only([$field => $value], $this->translations);
         }
 
         if (empty($data)) {
@@ -317,7 +317,7 @@ class Core_Lang_Model extends Core_Model {
                 return $this;
             }
 
-            $data = array_merge(array($this->external_key_field => $id, $this->lang_field => $lang), $data);
+            $data = array_merge([$this->external_key_field => $id, $this->lang_field => $lang], $data);
 
             $this->insert($data);
 

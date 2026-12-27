@@ -6,7 +6,7 @@
  */
 
 // Import Paths
-$config['import_paths'] = array('');
+$config['import_paths'] = [''];
 
 // Output Formatting
 $config['formatter'] = 'expanded';  // 'expanded' or 'compressed'

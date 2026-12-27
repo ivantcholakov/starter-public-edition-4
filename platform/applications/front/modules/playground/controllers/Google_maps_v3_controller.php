@@ -30,8 +30,8 @@ class Google_maps_v3_controller extends Playground_Base_Controller {
 
     public function index() {
 
-        $country_codes = array();
-        $country_names = array();
+        $country_codes = [];
+        $country_names = [];
 
         if ($this->driver_ok) {
 

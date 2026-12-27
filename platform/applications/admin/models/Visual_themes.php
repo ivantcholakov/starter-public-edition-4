@@ -19,28 +19,28 @@ class Visual_themes extends CI_Model {
 
         $this->session_key = 'admin_visual_theme';
 
-        $this->items = array(
-            array(
+        $this->items = [
+            [
                 'key' => 'admin_default_18',
                 'name' => 'Font 18px',
-            ),
-            array(
+            ],
+            [
                 'key' => 'admin_default_17',
                 'name' => 'Font 17px',
-            ),
-            array(
+            ],
+            [
                 'key' => 'admin_default',
                 'name' => 'Font 16px',
-            ),
-            array(
+            ],
+            [
                 'key' => 'admin_default_15',
                 'name' => 'Font 15px',
-            ),
-            array(
+            ],
+            [
                 'key' => 'admin_default_14',
                 'name' => 'Font 14px',
-            ),
-        );
+            ],
+        ];
     }
 
     public function get_default() {
@@ -84,7 +84,7 @@ class Visual_themes extends CI_Model {
 
     public function get_all() {
 
-        return empty($this->items) ? array() : $this->items;
+        return empty($this->items) ? [] : $this->items;
     }
 
     public function get_all_keys() {
@@ -92,7 +92,7 @@ class Visual_themes extends CI_Model {
         $items = $this->get_all();
 
         if (empty($items)) {
-            return array();
+            return [];
         }
 
         return array_column($items, 'key');

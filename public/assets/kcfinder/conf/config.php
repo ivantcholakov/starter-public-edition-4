@@ -18,7 +18,7 @@
 
 // Modified by Ivan Tcholakov, 20-DEC-2016.
 //return array(
-$_CONFIG = array(
+$_CONFIG = [
 //
 
 
@@ -29,7 +29,7 @@ $_CONFIG = array(
     'uploadDir' => "",
     'theme' => "default",
 
-    'types' => array(
+    'types' => [
 
     // (F)CKEditor types
         'files'   =>  "",
@@ -40,7 +40,7 @@ $_CONFIG = array(
         'file'    =>  "",
         'media'   =>  "swf flv avi mpg mpeg qt mov wmv asf rm",
         'image'   =>  "*img",
-    ),
+    ],
 
 
 // IMAGE SETTINGS
@@ -73,37 +73,37 @@ $_CONFIG = array(
     'dirPerms' => 0755,
     'filePerms' => 0644,
 
-    'access' => array(
+    'access' => [
 
-        'files' => array(
+        'files' => [
             'upload' => true,
             'delete' => true,
             'copy'   => true,
             'move'   => true,
             'rename' => true
-        ),
+        ],
 
-        'dirs' => array(
+        'dirs' => [
             'create' => true,
             'delete' => true,
             'rename' => true
-        )
-    ),
+        ]
+    ],
 
     'deniedExts' => "exe com msi bat cgi pl php phps phtml php3 php4 php5 php6 py pyc pyo pcgi pcgi3 pcgi4 pcgi5 pchi6",
 
 
 // MISC SETTINGS
 
-    'filenameChangeChars' => array(/*
+    'filenameChangeChars' => [/*
         ' ' => "_",
         ':' => "."
-    */),
+    */],
 
-    'dirnameChangeChars' => array(/*
+    'dirnameChangeChars' => [/*
         ' ' => "_",
         ':' => "."
-    */),
+    */],
 
     'mime_magic' => "",
 
@@ -121,7 +121,7 @@ $_CONFIG = array(
     //'_tinyMCEPath' => "/tiny_mce",
     //'_cssMinCmd' => "java -jar /path/to/yuicompressor.jar --type css {file}",
     //'_jsMinCmd' => "java -jar /path/to/yuicompressor.jar --type js {file}",
-);
+];
 
 // Added by Ivan Tcholakov, 12-JUN-2011.
 $cfg = isset($_GET['cfg']) ? $_GET['cfg'] : null;

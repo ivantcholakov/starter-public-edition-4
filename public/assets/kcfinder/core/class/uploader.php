@@ -21,7 +21,7 @@ class uploader {
 
 /** Config session-overrided settings
   * @var array */
-    protected $config = array();
+    protected $config = [];
 
 /** Default image driver
   * @var string */
@@ -29,7 +29,7 @@ class uploader {
 
 /** Opener applocation properties
   * @var array */
-    protected $opener = array();
+    protected $opener = [];
 
 /** Got from $_GET['type'] or first one $config['types'] array key, if inexistant
   * @var string */
@@ -47,11 +47,11 @@ class uploader {
 
 /** Linked to $config['types']
   * @var array */
-    protected $types = array();
+    protected $types = [];
 
 /** Settings which can override default settings if exists as keys in $config['types'][$type] array
   * @var array */
-    protected $typeSettings = array('disabled', 'theme', 'dirPerms', 'filePerms', 'denyZipDownload', 'maxImageWidth', 'maxImageHeight', 'thumbWidth', 'thumbHeight', 'jpegQuality', 'access', 'filenameChangeChars', 'dirnameChangeChars', 'denyExtensionRename', 'deniedExts', 'watermark');
+    protected $typeSettings = ['disabled', 'theme', 'dirPerms', 'filePerms', 'denyZipDownload', 'maxImageWidth', 'maxImageHeight', 'thumbWidth', 'thumbHeight', 'jpegQuality', 'access', 'filenameChangeChars', 'dirnameChangeChars', 'denyExtensionRename', 'deniedExts', 'watermark'];
 
 /** Got from language file
   * @var string */
@@ -63,7 +63,7 @@ class uploader {
 
 /** Possible language $_GET keys
   * @var array */
-    protected $langInputNames = array('lang', 'langCode', 'lng', 'language', 'lang_code');
+    protected $langInputNames = ['lang', 'langCode', 'lng', 'language', 'lang_code'];
 
 /** Uploaded file(s) info. Linked to first $_FILES element
   * @var array */
@@ -77,7 +77,7 @@ class uploader {
 
 /** Contain Specified language labels
   * @var array */
-    protected $labels = array();
+    protected $labels = [];
 
 /** Session array. Please use this property instead of $_SESSION
   * @var array */
@@ -121,13 +121,13 @@ class uploader {
                 $this->imageDriver = $driver;
         }
         if ((!isset($driver) || ($driver === false)) &&
-            (image::getDriver(array($this->imageDriver)) === false)
+            (image::getDriver([$this->imageDriver]) === false)
         )
             $this->backMsg("Cannot find any of the supported PHP image extensions!");
 
         // WATERMARK INIT
         if (isset($this->config['watermark']) && is_string($this->config['watermark']))
-            $this->config['watermark'] = array('file' => $this->config['watermark']);
+            $this->config['watermark'] = ['file' => $this->config['watermark']];
 
         // GET TYPE DIRECTORY
         $this->types = &$this->config['types'];
@@ -150,7 +150,7 @@ class uploader {
 
         // COOKIES INIT
         $ip = '(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)';
-        $ip = '/^' . implode('\.', array($ip, $ip, $ip, $ip)) . '$/';
+        $ip = '/^' . implode('\.', [$ip, $ip, $ip, $ip]) . '$/';
         if (preg_match($ip, $_SERVER['HTTP_HOST']) ||
             preg_match('/^[^\.]+$/', $_SERVER['HTTP_HOST'])
         )
@@ -198,7 +198,7 @@ class uploader {
         // HOST APPLICATIONS INIT
         if (isset($_GET['CKEditorFuncNum'])) {
             $this->opener['name'] = "ckeditor";
-            $this->opener['CKEditor'] = array('funcNum' => $_GET['CKEditorFuncNum']);
+            $this->opener['CKEditor'] = ['funcNum' => $_GET['CKEditorFuncNum']];
 
         } elseif (isset($_GET['opener'])) {
             $this->opener['name'] = $_GET['opener'];
@@ -211,7 +211,7 @@ class uploader {
                 if (!isset($_GET['field']))
                     $this->opener['name'] = false;
                 else
-                    $this->opener['TinyMCE'] = array('field' => $_GET['field']);
+                    $this->opener['TinyMCE'] = ['field' => $_GET['field']];
             }
 
         } else
@@ -255,7 +255,7 @@ class uploader {
             // CHECK & CREATE UPLOAD FOLDER
             if (!is_dir($this->typeDir)) {
                 if (!mkdir($this->typeDir, $this->config['dirPerms']))
-                    $this->backMsg("Cannot create {dir} folder.", array('dir' => $this->type));
+                    $this->backMsg("Cannot create {dir} folder.", ['dir' => $this->type]);
             } elseif (!is_readable($this->typeDir))
                 $this->backMsg("Cannot read upload folder.");
         }
@@ -384,11 +384,11 @@ class uploader {
 
         if (is_array($file['name'])) {
             foreach ($file['name'] as $i => $name) {
-                $return = $this->checkUploadedFile(array(
+                $return = $this->checkUploadedFile([
                     'name' => $name,
                     'tmp_name' => $file['tmp_name'][$i],
                     'error' => $file['error'][$i]
-                ));
+                ]);
                 if ($return !== true)
                     return "$name: $return";
             }
@@ -403,10 +403,10 @@ class uploader {
             return
                 ($file['error'] == UPLOAD_ERR_INI_SIZE) ?
                     $this->label("The uploaded file exceeds {size} bytes.",
-                        array('size' => ini_get('upload_max_filesize'))) : (
+                        ['size' => ini_get('upload_max_filesize')]) : (
                 ($file['error'] == UPLOAD_ERR_FORM_SIZE) ?
                     $this->label("The uploaded file exceeds {size} bytes.",
-                        array('size' => $_GET['MAX_FILE_SIZE'])) : (
+                        ['size' => $_GET['MAX_FILE_SIZE']]) : (
                 ($file['error'] == UPLOAD_ERR_PARTIAL) ?
                     $this->label("The uploaded file was only partially uploaded.") : (
                 ($file['error'] == UPLOAD_ERR_NO_FILE) ?
@@ -603,10 +603,10 @@ class uploader {
         }
 
         // WRITE TO FILE
-        return $img->output("jpeg", array(
+        return $img->output("jpeg", [
             'file' => $file,
             'quality' => $this->config['jpegQuality']
-        ));
+        ]);
     }
 
     protected function makeThumb($file, $overwrite=true) {
@@ -638,7 +638,7 @@ class uploader {
             ($img->height <= $this->config['thumbHeight'])
         ) {
             // Drop only browsable types
-            if (in_array($type, array("gif", "jpeg", "png")))
+            if (in_array($type, ["gif", "jpeg", "png"]))
                 return true;
 
         // Resize image
@@ -646,7 +646,7 @@ class uploader {
             return false;
 
         // Save thumbnail
-        $options = array('file' => $thumb);
+        $options = ['file' => $thumb];
         if ($type == "gif")
             $type = "jpeg";
         if ($type == "jpeg")

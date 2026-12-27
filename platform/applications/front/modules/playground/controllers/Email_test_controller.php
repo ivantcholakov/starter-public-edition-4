@@ -31,13 +31,13 @@ class Email_test_controller extends Playground_Base_Controller {
 
         $this->load->parser();
 
-        $validation_rules = array(
-            array(
+        $validation_rules = [
+            [
                 'field' => 'email_test_form_captcha',
                 'label' => 'Captcha',
                 'rules' => 'nohtml|trim|callback__captcha'
-            ),
-        );
+            ],
+        ];
 
         $success = false;
         $custom_html = '';
@@ -47,9 +47,9 @@ class Email_test_controller extends Playground_Base_Controller {
         if ($this->form_validation->run()) {
 
             $custom_text = $this->input->post('custom_text');
-            $custom_html = trim($custom_text) != '' ? $this->parser->parse_string($custom_text, null, true, array('textile' => array('restricted_mode' => true))) : '';
+            $custom_html = trim($custom_text) != '' ? $this->parser->parse_string($custom_text, null, true, ['textile' => ['restricted_mode' => true]]) : '';
 
-            $success = (bool) Events::trigger('email_test', array('custom_text' => $custom_html));
+            $success = (bool) Events::trigger('email_test', ['custom_text' => $custom_html]);
 
             if ($success) {
 
@@ -76,13 +76,13 @@ class Email_test_controller extends Playground_Base_Controller {
 
         $body = $this->parser->parse_string(
             $body,
-            array(
+            [
                 'has_logo' => $has_logo,
                 'logo_src' => default_base_url('apple-touch-icon-precomposed.png'),
                 'custom_text' => $custom_html,
                 'site_url' => default_base_url(),
                 'site_name' => $this->settings->lang('site_name'),
-            ),
+            ],
             true,
             'handlebars'
         );

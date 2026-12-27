@@ -19,10 +19,10 @@ class minifier {
     protected $config;
     protected $type = "js";
     protected $minCmd = "";
-    protected $mime = array(
+    protected $mime = [
         'js' => "text/javascript",
         'css' => "text/css"
-    );
+    ];
 
     public function __construct($type=null) {
         $this->config = require("conf/config.php");
@@ -38,17 +38,17 @@ class minifier {
             $dir = dirname($_SERVER['SCRIPT_FILENAME']);
 
         // MODIFICATION TIME FILES
-        $mtFiles = array(
+        $mtFiles = [
             __FILE__,
             $_SERVER['SCRIPT_FILENAME'],
             "conf/config.php"
-        );
+        ];
 
         // GET SOURCE CODE FILES
-        $files = dir::content($dir, array(
+        $files = dir::content($dir, [
             'types' => "file",
             'pattern' => '/^.*\.' . $this->type . '$/'
-        ));
+        ]);
 
         // GET NEWEST MODIFICATION TIME
         $mtime = 0;

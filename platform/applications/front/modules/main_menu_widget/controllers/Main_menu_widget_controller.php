@@ -18,14 +18,14 @@ class Main_menu_widget_controller extends Base_Widget_Controller {
 
     public function index() {
 
-        $nav = array();
+        $nav = [];
         $active = $this->registry->get('nav');
 
         // The main menu items.
-        $nav['home'] = array('label' => $this->lang->line('ui_home'), 'icon' => 'home icon', 'location' => site_url());
-        $nav['readme'] = array('label' => 'README', 'icon' => 'info circle icon', 'location' => 'readme');
-        $nav['contact-page-test'] = array('label' => 'Contact Page Test', 'icon' => 'mail icon', 'location' => 'contact-page-test');
-        $nav['playground'] = array('label' => 'The Playground', 'icon' => 'sun icon', 'location' => 'playground');
+        $nav['home'] = ['label' => $this->lang->line('ui_home'), 'icon' => 'home icon', 'location' => site_url()];
+        $nav['readme'] = ['label' => 'README', 'icon' => 'info circle icon', 'location' => 'readme'];
+        $nav['contact-page-test'] = ['label' => 'Contact Page Test', 'icon' => 'mail icon', 'location' => 'contact-page-test'];
+        $nav['playground'] = ['label' => 'The Playground', 'icon' => 'sun icon', 'location' => 'playground'];
 
         /*
         // Sub-menu demostration.

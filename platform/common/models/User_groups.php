@@ -13,20 +13,20 @@ class User_groups extends CI_Model {
 
         $this->lang = get_instance()->lang;
 
-        $this->items= array(
-            array(
+        $this->items= [
+            [
                 'id' => 1,
                 'name' => $this->lang->line('ui_administrators'),
-            ),
-            array(
+            ],
+            [
                 'id' => 2,
                 'name' => $this->lang->line('ui_operators'),
-            ),
+            ],
             //array(
             //    'id' => 3,
             //    'name' => $this->lang->line('ui_users'),
             //),
-        );
+        ];
 
         foreach ($this->items as $item) {
 
@@ -42,7 +42,7 @@ class User_groups extends CI_Model {
             return $this->cache[$id];
         }
 
-        return array();
+        return [];
     }
 
     public function get_name($id) {

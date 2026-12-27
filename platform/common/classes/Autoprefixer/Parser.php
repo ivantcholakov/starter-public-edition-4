@@ -117,11 +117,11 @@ class Autoprefixer_Parser {
 
     protected function resetOptions() {
 
-        $this->options = array();
+        $this->options = [];
 
         $this->options['postcss_path'] = 'postcss';
         $this->options['tmp_dir'] = sys_get_temp_dir();
-        $this->options['browsers'] = array('> 1%', 'last 2 versions', 'Firefox ESR');
+        $this->options['browsers'] = ['> 1%', 'last 2 versions', 'Firefox ESR'];
     }
 
     protected function setOption($key, $value) {
@@ -139,11 +139,11 @@ class Autoprefixer_Parser {
             case 'browsers':
                 $this->options[$key] =
                     empty($value)
-                        ? array('> 1%', 'last 2 versions', 'Firefox ESR')
+                        ? ['> 1%', 'last 2 versions', 'Firefox ESR']
                         : (
                             is_array($value)
                             ? $value
-                            : array( @ (string) $value)
+                            : [ @ (string) $value]
                         );
                 break;
 
@@ -155,7 +155,7 @@ class Autoprefixer_Parser {
 
     protected function parseOptions() {
 
-        $result = array();
+        $result = [];
 
         $config_file = tempnam($this->options['tmp_dir'], 'Autoprefixer_config_');
         @chmod($config_file, FILE_WRITE_MODE);

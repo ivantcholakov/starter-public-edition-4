@@ -117,7 +117,7 @@ class Cssnano_Parser {
 
     protected function resetOptions() {
 
-        $this->options = array();
+        $this->options = [];
 
         $this->options['postcss_path'] = 'postcss';
         $this->options['tmp_dir'] = sys_get_temp_dir();
@@ -148,7 +148,7 @@ class Cssnano_Parser {
 
     protected function parseOptions() {
 
-        $result = array();
+        $result = [];
 
         $config_file = tempnam($this->options['tmp_dir'], 'Cssnano_config_');
         @chmod($config_file, FILE_WRITE_MODE);

@@ -5,7 +5,7 @@
   * update: Samuel Jobard
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "French",
     '_native' => "Français",
@@ -130,4 +130,4 @@ $lang = array(
     "Next" => "Suivant",
     "Confirmation" => "Confirmation",
     "Warning" => "Avertissement",
-);
+];

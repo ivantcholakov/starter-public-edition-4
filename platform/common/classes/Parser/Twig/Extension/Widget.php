@@ -13,7 +13,7 @@ class Parser_Twig_Extension_Widget {
 
         ob_start();
 
-        echo call_user_func_array(array('Modules', 'run'), $args);
+        echo call_user_func_array(['Modules', 'run'], $args);
 
         $result = ob_get_contents();
         ob_end_clean();
@@ -26,7 +26,7 @@ class Parser_Twig_Extension_Widget {
         $args = func_get_args();
 
         // Return data directly.
-        return call_user_func_array(array('Modules', 'run'), $args);
+        return call_user_func_array(['Modules', 'run'], $args);
     }
 
 }

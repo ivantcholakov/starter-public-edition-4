@@ -42,7 +42,7 @@ class MX_Controller
     public $path;
     //
 
-    public $autoload = array();
+    public $autoload = [];
 
     public function __construct()
     {

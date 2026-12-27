@@ -29,7 +29,7 @@ class Parser_test_controller extends Playground_Base_Controller {
 
         $parsed_result_2 = $this->parser->parse_string($parsed_template, $data, true);
         $parsed_result_3 = $this->parser->parse($parsed_template_view_name, $data, true);
-        $parsed_result_4 = $this->parser->parse($parsed_template_path, $data, true, array('parser' => array('full_path' => true)));
+        $parsed_result_4 = $this->parser->parse($parsed_template_path, $data, true, ['parser' => ['full_path' => true]]);
 
         $this->template
             ->set('BASE_URI', BASE_URI)
@@ -49,13 +49,13 @@ class Parser_test_controller extends Playground_Base_Controller {
         foreach ($items as & $item) {
 
             $values = explode(';', $item);
-            $item = array('code' => $values[0], 'name' => $values[1], 'BASE_URI' => BASE_URI);
+            $item = ['code' => $values[0], 'name' => $values[1], 'BASE_URI' => BASE_URI];
         }
 
-        $data = array(
+        $data = [
             'BASE_URI' => BASE_URI,
             'data' => $items
-        );
+        ];
 
         return $data;
     }

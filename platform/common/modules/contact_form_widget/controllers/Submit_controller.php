@@ -35,14 +35,14 @@ class Submit_controller extends Core_Controller {
         $this->output->set_header('Content-Type: application/json; charset=utf-8');
 
         $success = false;
-        $messages = array();
+        $messages = [];
 
-        $settings = $this->settings->get(array(
+        $settings = $this->settings->get([
             'contact_form_has_phone',
             'contact_form_phone_required',
             'contact_form_has_organization',
             'contact_form_organization_required',
-        ));
+        ]);
 
         extract($settings);
 
@@ -60,57 +60,57 @@ class Submit_controller extends Core_Controller {
 
             if ($this->settings->get('mailer_enabled')) {
 
-                $validation_rules = array(
+                $validation_rules = [
 
-                    array(
+                    [
                         'field' => 'contact_form_first_name',
                         'label' => 'lang:contact_first_name',
                         'rules' => 'nohtml|trim|required'
-                    ),
+                    ],
 
-                    array(
+                    [
                         'field' => 'contact_form_last_name',
                         'label' => 'lang:contact_last_name',
                         'rules' => 'nohtml|trim|required'
-                    ),
+                    ],
 
-                    array(
+                    [
                         'field' => 'contact_form_email',
                         'label' => 'lang:contact_email',
                         'rules' => 'nohtml|trim|required|valid_email'
-                    ),
+                    ],
 
-                    array(
+                    [
                         'field' => 'contact_form_phone',
                         'label' => 'lang:contact_phone',
                         'rules' => 'nohtml|trim'.($contact_form_phone_required ? '|required' : '')
-                    ),
+                    ],
 
-                    array(
+                    [
                         'field' => 'contact_form_organization',
                         'label' => 'lang:contact_organization',
                         'rules' => 'nohtml|trim'.($contact_form_organization_required ? '|required' : '')
-                    ),
+                    ],
 
-                    array(
+                    [
                         'field' => 'contact_form_subject',
                         'label' => 'lang:contact_subject',
                         'rules' => 'nohtml|trim|required'
-                    ),
+                    ],
 
-                    array(
+                    [
                         'field' => 'contact_form_message',
                         'label' => 'lang:contact_message',
                         'rules' => 'nohtml|trim|required|min_length[15]'
-                    ),
+                    ],
 
-                    array(
+                    [
                         'field' => 'contact_form_captcha',
                         'label' => 'Captcha',
                         'rules' => 'nohtml|trim|callback__captcha'
-                    ),
+                    ],
 
-                );
+                ];
 
                 $this->form_validation->set_rules($validation_rules);
 
@@ -156,7 +156,7 @@ class Submit_controller extends Core_Controller {
     protected function _prepare_data($data) {
 
         $data = array_only(array_filter($data, 'strlen'),
-            array(
+            [
                 'contact_form_first_name',
                 'contact_form_last_name',
                 'contact_form_email',
@@ -164,13 +164,13 @@ class Submit_controller extends Core_Controller {
                 'contact_form_organization',
                 'contact_form_subject',
                 'contact_form_message',
-            )
+            ]
         );
 
         $data['site_name'] = $this->settings->lang('site_name');
         $data['site_url'] = $this->settings->get('contact_web_site');
         $data['contact_form_name'] = "{$data['contact_form_first_name']} {$data['contact_form_last_name']}";
-        $data['contact_form_message'] = $this->parser->parse_string($data['contact_form_message'], null, true, array('textile' => array('restricted_mode' => true)));
+        $data['contact_form_message'] = $this->parser->parse_string($data['contact_form_message'], null, true, ['textile' => ['restricted_mode' => true]]);
 
         return $data;
     }

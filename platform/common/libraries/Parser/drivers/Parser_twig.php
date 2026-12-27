@@ -18,7 +18,7 @@ class CI_Parser_twig extends CI_Parser_driver {
 
         // Default configuration options.
 
-        $this->environment_options = array(
+        $this->environment_options = [
             'debug' => false,
             'charset' => 'UTF-8',
             'strict_variables' => false,
@@ -26,14 +26,14 @@ class CI_Parser_twig extends CI_Parser_driver {
             'cache' => false,
             'auto_reload' => null,
             'optimizations' => -1,
-        );
+        ];
 
-        $this->config = array(
+        $this->config = [
             'debug' => false,
             'charset' => null,
             'cache' => false,
             'full_path' => false,
-        );
+        ];
 
         $this->config = array_merge($this->environment_options, $this->config);
 
@@ -59,11 +59,11 @@ class CI_Parser_twig extends CI_Parser_driver {
         log_message('info', 'CI_Parser_twig Class Initialized');
     }
 
-    public function parse($template, $data = array(), $return = FALSE, $options = array())
+    public function parse($template, $data = [], $return = FALSE, $options = [])
     {
         if (!is_array($options))
         {
-            $options = array();
+            $options = [];
         }
 
         $options = array_merge($this->config, $options);
@@ -84,7 +84,7 @@ class CI_Parser_twig extends CI_Parser_driver {
         {
             if (empty($data))
             {
-                $data = array();
+                $data = [];
             }
             else
             {
@@ -138,11 +138,11 @@ class CI_Parser_twig extends CI_Parser_driver {
         return $this->output($result, $return, $ci, $is_mx);
     }
 
-    public function parse_string($template, $data = array(), $return = FALSE, $options = array())
+    public function parse_string($template, $data = [], $return = FALSE, $options = [])
     {
         if (!is_array($options))
         {
-            $options = array();
+            $options = [];
         }
 
         $options = array_merge($this->config, $options);
@@ -163,7 +163,7 @@ class CI_Parser_twig extends CI_Parser_driver {
         {
             if (empty($data))
             {
-                $data = array();
+                $data = [];
             }
             else
             {
@@ -349,7 +349,7 @@ class CI_Parser_twig extends CI_Parser_driver {
         foreach ($functions as $item) {
 
             if (!is_array($item)) {
-                $item = array((string) $item);
+                $item = [(string) $item];
             }
 
             $count = count($item);
@@ -412,7 +412,7 @@ class CI_Parser_twig extends CI_Parser_driver {
         foreach ($filters as $item) {
 
             if (!is_array($item)) {
-                $item = array((string) $item);
+                $item = [(string) $item];
             }
 
             $count = count($item);
@@ -464,7 +464,7 @@ class CI_Parser_twig extends CI_Parser_driver {
         foreach ($tests as $item) {
 
             if (!is_array($item)) {
-                $item = array((string) $item);
+                $item = [(string) $item];
             }
 
             $count = count($item);
@@ -557,7 +557,7 @@ class CI_Parser_twig extends CI_Parser_driver {
             unset($item);
         }
 
-        $loaded_extensions = array();
+        $loaded_extensions = [];
 
         if (!empty($options['extensions']) && is_array($options['extensions']))
         {
@@ -565,7 +565,7 @@ class CI_Parser_twig extends CI_Parser_driver {
             {
                 if (!is_array($item))
                 {
-                    $item = array((string) $item);
+                    $item = [(string) $item];
                 }
 
                 switch (count($item))
@@ -599,7 +599,7 @@ class CI_Parser_twig extends CI_Parser_driver {
             }
         }
 
-        $loaded_functions = array();
+        $loaded_functions = [];
 
         if (!empty($options['functions']) && is_array($options['functions']))
         {
@@ -607,7 +607,7 @@ class CI_Parser_twig extends CI_Parser_driver {
             {
                 if (!is_array($item))
                 {
-                    $item = array((string) $item);
+                    $item = [(string) $item];
                 }
 
                 switch (count($item))
@@ -649,17 +649,17 @@ class CI_Parser_twig extends CI_Parser_driver {
         {
             if (!in_array('print_d', $loaded_functions))
             {
-                $parser->addFunction(new Twig_SimpleFunction('print_d', 'print_d', array('is_safe' => array('html'))));
+                $parser->addFunction(new Twig_SimpleFunction('print_d', 'print_d', ['is_safe' => ['html']]));
             }
 
             if (!in_array('print_r', $loaded_functions))
             {
-                $parser->addFunction(new Twig_SimpleFunction('print_r', array('Parser_Twig_Extension_Debug', 'print_r'), array('is_safe' => array('html'))));
+                $parser->addFunction(new Twig_SimpleFunction('print_r', ['Parser_Twig_Extension_Debug', 'print_r'], ['is_safe' => ['html']]));
             }
 
             if (!in_array('var_export', $loaded_functions))
             {
-                $parser->addFunction(new Twig_SimpleFunction('var_export', array('Parser_Twig_Extension_Debug', 'var_export'), array('is_safe' => array('html'))));
+                $parser->addFunction(new Twig_SimpleFunction('var_export', ['Parser_Twig_Extension_Debug', 'var_export'], ['is_safe' => ['html']]));
             }
         }
 
@@ -669,7 +669,7 @@ class CI_Parser_twig extends CI_Parser_driver {
             {
                 if (!is_array($item))
                 {
-                    $item = array((string) $item);
+                    $item = [(string) $item];
                 }
 
                 switch (count($item))
@@ -709,7 +709,7 @@ class CI_Parser_twig extends CI_Parser_driver {
             {
                 if (!is_array($item))
                 {
-                    $item = array((string) $item);
+                    $item = [(string) $item];
                 }
 
                 switch (count($item))
@@ -744,11 +744,11 @@ class CI_Parser_twig extends CI_Parser_driver {
         }
 
         $parser->addExtension(new Twig_Extension_Sandbox(new Twig_Sandbox_SecurityPolicy(
-            !empty($options['sandbox_tags']) && is_array($options['sandbox_tags']) ? $options['sandbox_tags'] : array(),
-            !empty($options['sandbox_filters']) && is_array($options['sandbox_filters']) ? $options['sandbox_filters'] : array(),
-            !empty($options['sandbox_methods']) && is_array($options['sandbox_methods']) ? $options['sandbox_methods'] : array(),
-            !empty($options['sandbox_properties']) && is_array($options['sandbox_properties']) ? $options['sandbox_properties'] : array(),
-            !empty($options['sandbox_functions']) && is_array($options['sandbox_functions']) ? $options['sandbox_functions'] : array()
+            !empty($options['sandbox_tags']) && is_array($options['sandbox_tags']) ? $options['sandbox_tags'] : [],
+            !empty($options['sandbox_filters']) && is_array($options['sandbox_filters']) ? $options['sandbox_filters'] : [],
+            !empty($options['sandbox_methods']) && is_array($options['sandbox_methods']) ? $options['sandbox_methods'] : [],
+            !empty($options['sandbox_properties']) && is_array($options['sandbox_properties']) ? $options['sandbox_properties'] : [],
+            !empty($options['sandbox_functions']) && is_array($options['sandbox_functions']) ? $options['sandbox_functions'] : []
         )));
     }
 

@@ -44,13 +44,13 @@ class Jsmin_controller extends Playground_Base_Controller {
 
         } else {
 
-            $validation_rules = array(
-                array(
+            $validation_rules = [
+                [
                     'field' => 'input',
                     'label' => 'Input JavaScript source',
                     'rules' => 'trim'
-                ),
-            );
+                ],
+            ];
 
             $this->form_validation->set_rules($validation_rules);
 

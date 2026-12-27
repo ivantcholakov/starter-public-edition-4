@@ -4,7 +4,7 @@
   * author: Krzysztof Lorenc
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Polish",
     '_native' => "Polski",
@@ -124,4 +124,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Nie możesz zmienić rozszerzeń plików!",
     "Uploading file {number} of {count}... {progress}" => "Wysyłanie pliku nr {number} spośród {count} ... {progress}",
     "Failed to upload {filename}!" => "Wysyłanie pliku {filename} nie powiodło się!",
-);
+];

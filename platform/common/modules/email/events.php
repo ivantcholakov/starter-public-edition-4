@@ -19,17 +19,17 @@ class Common_Events_Email {
 
         if ($this->settings->get('mailer_enabled')) {
 
-            Events::register('email', array($this, 'email'));
-            Events::register('email_test', array($this, 'email_test'));
+            Events::register('email', [$this, 'email']);
+            Events::register('email_test', [$this, 'email_test']);
         }
     }
 
-    public function email($data = array()) {
+    public function email($data = []) {
 
         return Modules::run('email/index', $data);
     }
 
-    public function email_test($data = array()) {
+    public function email_test($data = []) {
 
         return Modules::run('email/test/index', $data);
     }

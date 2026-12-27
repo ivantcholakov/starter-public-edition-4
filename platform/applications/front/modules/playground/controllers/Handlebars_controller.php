@@ -47,13 +47,13 @@ class Handlebars_controller extends Playground_Base_Controller {
         foreach ($items as & $item) {
 
             $values = explode(';', $item);
-            $item = (array('code' => $values[0], 'name' => $values[1]));
+            $item = (['code' => $values[0], 'name' => $values[1]]);
         }
 
-        $data = array(
+        $data = [
             'BASE_URI' => BASE_URI,
             'data' => $items
-        );
+        ];
 
         return $data;
     }

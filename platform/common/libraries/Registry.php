@@ -85,7 +85,7 @@
 
 class Registry {
 
-    protected static $data = array();
+    protected static $data = [];
 
     public function __construct() {
 
@@ -103,7 +103,7 @@ class Registry {
 
         if (is_array($key)) {
 
-            $result = array();
+            $result = [];
 
             foreach ($key as $k) {
                 $result[$k] = $this->get($k);
@@ -172,7 +172,7 @@ class Registry {
     // Use this method for testing purposes only!
     public function destroy() {
 
-        self::$data = array();
+        self::$data = [];
 
         return $this;
     }

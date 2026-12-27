@@ -41,7 +41,7 @@ class Asset {
     // Added by Ivan Tcholakov, 03-JAN-2016.
     public function css_inline($content)
     {
-        return html_tag('style', array('type' => 'text/css'), PHP_EOL.$content.PHP_EOL).PHP_EOL;
+        return html_tag('style', ['type' => 'text/css'], PHP_EOL.$content.PHP_EOL).PHP_EOL;
     }
 
     /**
@@ -55,7 +55,7 @@ class Asset {
      * @param       string    optional, extra attributes
      * @return      string    HTML code for JavaScript asset
      */
-    public function css($asset_name, $module_name = NULL, $attributes = array(), $location_type = '')
+    public function css($asset_name, $module_name = NULL, $attributes = [], $location_type = '')
     {
         $attributes = html_attr($attributes);
 
@@ -63,7 +63,7 @@ class Asset {
             $attributes = html_attr_set($attributes, 'rel', 'stylesheet');
         }
 
-        $location_type = 'css_' . (in_array($location_type, array('url', 'path')) ? $location_type : 'path');
+        $location_type = 'css_' . (in_array($location_type, ['url', 'path']) ? $location_type : 'path');
 
         return '
     <link href="'.$this->{$location_type}($asset_name, $module_name).'" type="text/css"'.$attributes.' />';
@@ -116,7 +116,7 @@ class Asset {
      * @param       string    optional, extra attributes
      * @return      string    HTML code for image asset
      */
-    public function image($asset_name, $module_name = '', $attributes = array(), $location_type = '')
+    public function image($asset_name, $module_name = '', $attributes = [], $location_type = '')
     {
         $asset_name = @ (string) $asset_name;
         $attributes = html_attr($attributes);
@@ -132,7 +132,7 @@ class Asset {
         }
 
         $optional = $location_type && (substr($location_type, -1) === '?') AND (($location_type = substr($location_type, 0, -1)) === 'path');
-        $location_type = 'image_' . (($optional OR in_array($location_type, array('url', 'path'))) ? $location_type : 'path');
+        $location_type = 'image_' . (($optional OR in_array($location_type, ['url', 'path'])) ? $location_type : 'path');
         $location = $this->{$location_type}($asset_name, $module_name);
 
         if ($optional && ! is_file(FCPATH . ltrim($location, '/')))
@@ -182,7 +182,7 @@ class Asset {
     // Added by Ivan Tcholakov, 03-JAN-2016.
     public function js_inline($content)
     {
-        return html_tag('script', array('type' => 'text/javascript'), PHP_EOL.'//<![CDATA['.PHP_EOL.$content.PHP_EOL.'//]]>'.PHP_EOL).PHP_EOL;
+        return html_tag('script', ['type' => 'text/javascript'], PHP_EOL.'//<![CDATA['.PHP_EOL.$content.PHP_EOL.'//]]>'.PHP_EOL).PHP_EOL;
     }
 
     /**
@@ -195,10 +195,10 @@ class Asset {
      * @param       string    optional, module name
      * @return      string    HTML code for JavaScript asset
      */
-    public function js($asset_name, $module_name = NULL, $attributes = array(), $location_type = '')
+    public function js($asset_name, $module_name = NULL, $attributes = [], $location_type = '')
     {
         $attributes = html_attr($attributes);
-        $location_type = 'js_' . (in_array($location_type, array('url', 'path')) ? $location_type : 'path');
+        $location_type = 'js_' . (in_array($location_type, ['url', 'path']) ? $location_type : 'path');
 
         return '
     <script type="text/javascript" src="'.$this->{$location_type}($asset_name, $module_name).'"'.$attributes.'></script>';

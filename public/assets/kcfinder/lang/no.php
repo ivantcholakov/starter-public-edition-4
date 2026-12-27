@@ -5,7 +5,7 @@
   * country: Norway
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Norwegian",
     '_native' => "Norsk",
@@ -239,4 +239,4 @@ $lang = array(
     "Type" => "Type",
     "Select Thumbnails" => "Velg miniatyrbilde",
     "Download files" => "Last ned filer",
-);
+];

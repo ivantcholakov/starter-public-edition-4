@@ -42,7 +42,7 @@ if (!function_exists('redirect'))
                 break;
             default:
                 // Added by Ivan Tcholakov, 03-OCT-2015.
-                if (in_array($code, array(302, 303, 307)))
+                if (in_array($code, [302, 303, 307]))
                 {
                     header('Expires: Sat, 01 Jan 2000 00:00:01 GMT', true);
                     header('Cache-Control: no-store, no-cache, must-revalidate', true);
@@ -114,7 +114,7 @@ if (!function_exists('to_https')) {
     // Builds and returns the https version (SSL) of the input URL.
     function to_https($url, $port = null) {
 
-        return http_build_url($url, array('scheme' => 'https', 'port' => $port == '' ? 443 : (int) $port));
+        return http_build_url($url, ['scheme' => 'https', 'port' => $port == '' ? 443 : (int) $port]);
     }
 
 }
@@ -125,7 +125,7 @@ if (!function_exists('to_http')) {
     // Builds and returns the http version (non-SSL) of the input URL.
     function to_http($url, $port = null) {
 
-        return http_build_url($url, array('scheme' => 'http', 'port' => $port == '' ? 80 : (int) $port));
+        return http_build_url($url, ['scheme' => 'http', 'port' => $port == '' ? 80 : (int) $port]);
     }
 
 }
@@ -174,7 +174,7 @@ if (!function_exists('url_add_params')) {
 
     // See http://www.bin-co.com/php/scripts/misc/getlink/
     // Deprecated function. Use http_build_url() instead.
-    function url_add_params($url, $params = array(), $xml_compliant = false, $skip_empty_params = true) {
+    function url_add_params($url, $params = [], $xml_compliant = false, $skip_empty_params = true) {
 
         $param_separator = $xml_compliant ? '&amp;' : '&';
 
@@ -191,7 +191,7 @@ if (!function_exists('url_add_params')) {
             $param_starter = $param_separator;
         }
 
-        $params_arr = array();
+        $params_arr = [];
 
         foreach ($params as $key => $value) {
 
@@ -388,12 +388,12 @@ if (!function_exists('url_title') && IS_UTF8_CHARSET) {
 
         if (PCRE_UTF8_INSTALLED) {
 
-            $trans = array(
+            $trans = [
                     '&.+?;'                 => '',
                     '[^\p{L}0-9 _-]'        => '',
                     '\s+'                   => $separator,
                     '('.$q_separator.')+'   => $separator
-                );
+                ];
 
             foreach ($trans as $key => $val) {
                 $str = preg_replace('#'.$key.'#u', $val, $str);
@@ -401,12 +401,12 @@ if (!function_exists('url_title') && IS_UTF8_CHARSET) {
 
         } else {
 
-            $trans = array(
+            $trans = [
                     '&.+?;'                 => '',
                     '[^a-z0-9 _-]'          => '',
                     '\s+'                   => $separator,
                     '('.$q_separator.')+'   => $separator
-                );
+                ];
 
             foreach ($trans as $key => $val) {
                 $str = preg_replace('#'.$key.'#i', $val, $str);

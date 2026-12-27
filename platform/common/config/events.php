@@ -64,7 +64,7 @@ files are procesed automatically, they needn't be included within
 $config['event_registration_classes'] array.
 
 */
-$config['event_registration_classes'] = array(
+$config['event_registration_classes'] = [
     APPPATH.'events.php',
     COMMONPATH.'events.php',
-);
+];

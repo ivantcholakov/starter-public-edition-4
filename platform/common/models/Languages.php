@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS `languages` (
 class Languages extends Core_Model {
 
     protected $check_for_existing_fields = true;
-    public $protected_attributes = array('id');
+    public $protected_attributes = ['id'];
 
     protected $_table = 'languages';
     protected $return_type = 'array';
@@ -48,7 +48,7 @@ class Languages extends Core_Model {
             return $this->languages;
         }
 
-        $this->languages = array();
+        $this->languages = [];
         $enabled_languages = $this->lang->enabled();
 
         $default_language_exists = false;
@@ -81,10 +81,10 @@ class Languages extends Core_Model {
             if ($this->table_exists()) {
                 $db_items = $this->order_by('display_order', 'asc')->find();
             } else {
-                $db_items = array();
+                $db_items = [];
             }
 
-            $sorted_languages = array();
+            $sorted_languages = [];
 
             foreach ($db_items as $item) {
 
@@ -164,7 +164,7 @@ class Languages extends Core_Model {
             return $this->active_languages;
         }
 
-        $this->active_languages = array();
+        $this->active_languages = [];
 
         $languages = & $this->all();
 

@@ -29,11 +29,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 $config['restrictAccessToTrustedHostsOnly'] = true;
 
-$config['trustedHosts'] = array(
+$config['trustedHosts'] = [
     'localhost',
     '::1',
     '127.0.0.1',
-);
+];
 
 /*
 |--------------------------------------------------------------------------
@@ -510,7 +510,7 @@ $config['csrf_token_name']      = 'csrf_protection_token';
 $config['csrf_cookie_name']     = 'csrf_protection_cookie';
 $config['csrf_expire']          = 4 * 60 * 60;  // 4 hours
 $config['csrf_regenerate']      = FALSE;
-$config['csrf_exclude_uris']    = array();
+$config['csrf_exclude_uris']    = [];
 
 /*
 |--------------------------------------------------------------------------
@@ -623,10 +623,10 @@ $config['controller_suffix'] = '_controller';
 | Modular Extensions: Where are modules located?
 |
 */
-$config['modules_locations'] = array(
+$config['modules_locations'] = [
     APPPATH.'modules/' => '../modules/',
     COMMONPATH.'modules/' => '../../common/modules/',
-);
+];
 
 /*
 |--------------------------------------------------------------------------

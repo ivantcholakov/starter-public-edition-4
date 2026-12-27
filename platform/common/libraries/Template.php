@@ -25,11 +25,11 @@ class Template
     // but can be set to views/foo/layouts with a subdirectory
 
     private $_title = '';
-    private $_metadata = array();
+    private $_metadata = [];
 
-    private $_partials = array();
+    private $_partials = [];
 
-    private $_breadcrumbs = array();
+    private $_breadcrumbs = [];
 
     private $_title_separator = ' | ';
 
@@ -39,18 +39,18 @@ class Template
     //
 
     // Added by Ivan Tcholakov, 27-DEC-2013.
-    private $_parsers = array();
-    private $_parsers_body = array();
+    private $_parsers = [];
+    private $_parsers_body = [];
     //
 
     // Added by Ivan Tcholakov, 18-JAN-2016..
-    private $_parsers_config = array();
-    private $_parsers_body_config = array();
+    private $_parsers_config = [];
+    private $_parsers_body_config = [];
     //
 
     private $_minify_enabled = false;
 
-    private $_theme_locations = array();
+    private $_theme_locations = [];
 
     private $_is_mobile = false;
 
@@ -59,7 +59,7 @@ class Template
 
     private $_ci;
 
-    private $_data = array();
+    private $_data = [];
 
     /**
      * Override Values
@@ -73,8 +73,8 @@ class Template
      * the site is rendered.
      */
     private $_override_title;
-    private $_override_meta = array();
-    private $_override_breadcrumbs = array();
+    private $_override_meta = [];
+    private $_override_breadcrumbs = [];
 
     // Added by Ivan Tcholakov, 20-JAN-2016.
     protected $template_body_placeholder;
@@ -85,7 +85,7 @@ class Template
      *
      * The constructor can be passed an array of config values
      */
-    public function __construct($config = array())
+    public function __construct($config = [])
     {
         $this->_ci =& get_instance();
 
@@ -125,15 +125,15 @@ class Template
      * @param       array       $config
      * @return      void
      */
-    public function initialize($config = array())
+    public function initialize($config = [])
     {
         // Added by Ivan Tcholakov, 18-JAN-2016.
         if (isset($config['parser_enabled'])) {
-            $this->_parsers_config = empty($config['parser_enabled']) ? array() : $config['parser_enabled'];
+            $this->_parsers_config = empty($config['parser_enabled']) ? [] : $config['parser_enabled'];
         }
 
         if (isset($config['parser_body_enabled'])) {
-            $this->_parsers_body_config = empty($config['parser_body_enabled']) ? array() : $config['parser_body_enabled'];
+            $this->_parsers_body_config = empty($config['parser_body_enabled']) ? [] : $config['parser_body_enabled'];
         }
         //
 
@@ -149,9 +149,9 @@ class Template
         }
 
         // No locations set in config?
-        if ($this->_theme_locations === array()) {
+        if ($this->_theme_locations === []) {
             // Let's use this obvious default
-            $this->_theme_locations = array(APPPATH . 'themes/');
+            $this->_theme_locations = [APPPATH . 'themes/'];
         }
 
         // Added by Ivan Tcholakov, 09-MAR-2016.
@@ -284,7 +284,7 @@ class Template
             $template['metadata'] = "\n    ".$template['metadata'];
         }
 
-        $template['partials'] = array();
+        $template['partials'] = [];
 
         // Added by Ivan Tcholakov, 15-MAR-2016.
         $template['module'] = $this->_module;
@@ -294,7 +294,7 @@ class Template
 
         // Load this into our cached vars so plugins
         // can use it.
-        $this->_ci->load->vars(array('template' => $template));
+        $this->_ci->load->vars(['template' => $template]);
 
         return $template;
     }
@@ -311,7 +311,7 @@ class Template
      * @param       bool        $pre_parsed_view    Did we already parse our view?
      * @return      string
      */
-    public function build($view, $data = array(), $return = false, $IE_cache = true, $pre_parsed_view = false, $template = array())
+    public function build($view, $data = [], $return = false, $IE_cache = true, $pre_parsed_view = false, $template = [])
     {
         // Added by Ivan Tcholakov, 20-JAN-2016.
         $this->_parsers = $this->build_parser_options($this->_parsers, $this->_parsers_config);
@@ -405,7 +405,7 @@ class Template
             // Modified by Ivan Tcholakov, 28-DEC-2013.
             //$this->_body = $this->_find_view($view, array(), $this->_parser_body_enabled);
             //$this->_body = $this->_find_view($view, array(), $this->_parsers_body);
-            $template_body = $this->_find_view($view, array(), $this->_parsers_body);
+            $template_body = $this->_find_view($view, [], $this->_parsers_body);
             //
         }
 
@@ -440,12 +440,12 @@ class Template
 
             if ($file !== null) {
 
-                $this->_body = $this->_ci->load->_ci_load(array(
+                $this->_body = $this->_ci->load->_ci_load([
                     '_ci_path' => $file,
                     '_ci_vars' => $this->_data,
                     '_ci_return' => true,
                     '_ci_parsers' => $this->_parsers,
-                ));
+                ]);
 
             } else {
 
@@ -479,7 +479,7 @@ class Template
      * @param       array       $data
      * @return      void
      */
-    public function build_json($data = array())
+    public function build_json($data = [])
     {
         $this->_ci->output->set_header('Content-Type: application/json; charset=utf-8', true);
         $this->_ci->output->set_output(json_encode((object) $data));
@@ -521,7 +521,7 @@ class Template
         // we need to declare all new key's in _metadata as an
         // array for the unshift function to work
         if ( ! isset($this->_metadata[$place])) {
-            $this->_metadata[$place] = array();
+            $this->_metadata[$place] = [];
         }
 
         array_unshift($this->_metadata[$place], $line);
@@ -696,9 +696,9 @@ class Template
      * @param       array       $data
      * @return      object      $this
      */
-    public function set_partial($name, $view, $data = array())
+    public function set_partial($name, $view, $data = [])
     {
-        $this->_partials[$name] = array('view' => $view, 'data' => $data);
+        $this->_partials[$name] = ['view' => $view, 'data' => $data];
         return $this;
     }
 
@@ -710,9 +710,9 @@ class Template
      * @param       array       $data
      * @return      object      $this
      */
-    public function inject_partial($name, $string, $data = array())
+    public function inject_partial($name, $string, $data = [])
     {
-        $this->_partials[$name] = array('string' => $string, 'data' => $data);
+        $this->_partials[$name] = ['string' => $string, 'data' => $data];
         return $this;
     }
 
@@ -729,17 +729,17 @@ class Template
         // perhaps they want to start over
         if ($reset) {
 
-            $this->_breadcrumbs = array();
+            $this->_breadcrumbs = [];
 
             if ($override) {
-                $this->_override_breadcrumbs = array();
+                $this->_override_breadcrumbs = [];
             }
         }
 
         if ($override) {
-            $this->_override_breadcrumbs[] = array('name' => $name, 'uri' => $uri);
+            $this->_override_breadcrumbs[] = ['name' => $name, 'uri' => $uri];
         } else {
-            $this->_breadcrumbs[] = array('name' => $name, 'uri' => $uri);
+            $this->_breadcrumbs[] = ['name' => $name, 'uri' => $uri];
         }
 
         return $this;
@@ -860,7 +860,7 @@ class Template
      */
     public function get_layouts()
     {
-        $layouts = array();
+        $layouts = [];
         $path = $this->_find_view_folder().'layouts/';
 
         foreach (glob($path.'*.*') as $layout) {
@@ -887,7 +887,7 @@ class Template
         // does not exist in the right format, since we are going to
         // see if any overrides are in place that we can use as well.
         if ( ! isset($this->_metadata[$place]) or ! is_array($this->_metadata[$place])) {
-            $this->_metadata[$place] = array();
+            $this->_metadata[$place] = [];
         }
 
         // Go through any 'header' place overrides
@@ -922,7 +922,7 @@ class Template
     {
         $theme OR $theme = $this->_theme;
 
-        $layouts = array();
+        $layouts = [];
 
         foreach ($this->_theme_locations as $location) {
 
@@ -1091,7 +1091,7 @@ class Template
     // A module view file can be overriden in a theme
     // Modified by Ivan Tcholakov, 28-DEC-2013.
     //private function _find_view($view, array $data, $parse_view = true)
-    private function _find_view($view, array $data, $parsers = array())
+    private function _find_view($view, array $data, $parsers = [])
     //
     {
         // Only bother looking in themes if there is a theme
@@ -1099,23 +1099,23 @@ class Template
 
             $location = $this->get_theme_path();
 
-            $theme_views = array(
+            $theme_views = [
                 $this->get_views_path(true) . 'modules/' . $this->_module . '/' . $view,
                 // This allows build('pages/page') to still overload same as build('page')
                 $this->get_views_path(true) . 'modules/' . $view,
                 $this->get_views_path(true) . $view
-            );
+            ];
 
             foreach ($theme_views as $theme_view) {
 
                 if (($file = $this->_ci->parser->find_file($location.$theme_view)) !== null) {
 
-                    return $this->_ci->load->_ci_load(array(
+                    return $this->_ci->load->_ci_load([
                         '_ci_path' => $file,
                         '_ci_vars' => $this->_data + $data,
                         '_ci_return' => true,
                         '_ci_parsers' => $parsers,
-                    ));
+                    ]);
                 }
             }
         }
@@ -1129,7 +1129,7 @@ class Template
         $this->_ci->load->helper('inflector');
 
         // Obviously no title, lets get making one
-        $title_parts = array();
+        $title_parts = [];
 
         // If the method is something other than index, use that
         if ($this->_method != 'index') {
@@ -1158,25 +1158,25 @@ class Template
 
     protected function build_parser_options($explicit, $config) {
 
-        $raw_options = array_merge($explicit, array($config));
-        $refined_options = array();
-        $disabled_options = array();
+        $raw_options = array_merge($explicit, [$config]);
+        $refined_options = [];
+        $disabled_options = [];
 
         foreach ($raw_options as $options) {
 
             if ($options === true) {
 
-                $refined_options[] = array($this->_ci->parser->get_default_driver_name() => array());
+                $refined_options[] = [$this->_ci->parser->get_default_driver_name() => []];
                 continue;
             }
 
             if ($options === false) {
-                return array();
+                return [];
             }
 
             if (!is_array($options)) {
 
-                $refined_options[] = array((string) $options => array());
+                $refined_options[] = [(string) $options => []];
                 continue;
             }
 
@@ -1188,29 +1188,29 @@ class Template
                         $disabled_options[] = $parser_name;
                     }
 
-                    $refined_options[] = array($parser_name => $parser_options);
+                    $refined_options[] = [$parser_name => $parser_options];
                     continue;
 
                 } else {
 
                     if ($parser_options === true) {
 
-                        $refined_options[] = array($this->_ci->parser->get_default_driver_name() => array());
+                        $refined_options[] = [$this->_ci->parser->get_default_driver_name() => []];
                         continue;
                     }
 
                     if ($parser_options === false) {
-                        return array();
+                        return [];
                     }
 
-                    $refined_options[] = array((string) $parser_options => array());
+                    $refined_options[] = [(string) $parser_options => []];
                     continue;
                 }
             }
         }
 
-        $final_options = array();
-        $occupied_options = array();
+        $final_options = [];
+        $occupied_options = [];
 
         foreach ($refined_options as $options) {
 
@@ -1308,7 +1308,7 @@ class Template
 
         $tag = strtolower($tag);
 
-        if (!in_array($tag, array('body', 'html'))) {
+        if (!in_array($tag, ['body', 'html'])) {
             return '';
         }
 
@@ -1319,13 +1319,13 @@ class Template
         return '';
     }
 
-    public function set_attributes($tag = 'body', $attributes = array()) {
+    public function set_attributes($tag = 'body', $attributes = []) {
 
         // $attributes: string or array
 
         $tag = strtolower($tag);
 
-        if (!in_array($tag, array('body', 'html'))) {
+        if (!in_array($tag, ['body', 'html'])) {
             return;
         }
 

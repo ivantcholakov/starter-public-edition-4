@@ -105,7 +105,7 @@ register_shutdown_function('_shutdown_handler');
  */
 if ( ! empty($assign_to_config['subclass_prefix']))
 {
-    get_config(array('subclass_prefix' => $assign_to_config['subclass_prefix']));
+    get_config(['subclass_prefix' => $assign_to_config['subclass_prefix']]);
 }
 
 /*
@@ -179,7 +179,7 @@ file_exists(CACHE_DB_PATH) OR @mkdir(CACHE_DB_PATH, DIR_WRITE_MODE, TRUE);
 // Corrected by Ivan Tcholakov, 29-JUN-2016.
 function & get_db_instance($connection_group = null)
 {
-    static $connections = array();
+    static $connections = [];
 
     $connection_group = (string) $connection_group;
 
@@ -259,7 +259,7 @@ if (!empty($restrictAccessToTrustedHostsOnly) && !IS_CLI)
 
     if (empty($trustedHosts) || !is_array($trustedHosts))
     {
-        $trustedHosts = array('localhost');
+        $trustedHosts = ['localhost'];
     }
 
     $trustedHostFound = false;
@@ -671,7 +671,7 @@ if (NORMAL_MVC_EXECUTION) {
         }
         elseif (method_exists($class, '_remap'))
         {
-            $params = array($method, array_slice($URI->rsegments, 2));
+            $params = [$method, array_slice($URI->rsegments, 2)];
             $method = '_remap';
         }
         elseif ( ! method_exists($class, $method))
@@ -741,10 +741,10 @@ if (NORMAL_MVC_EXECUTION) {
             $class = $error_class;
             $method = $error_method;
 
-            $URI->rsegments = array(
+            $URI->rsegments = [
                 1 => $class,
                 2 => $method
-            );
+            ];
         }
         else
         {

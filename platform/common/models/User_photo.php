@@ -30,9 +30,9 @@ class User_photo extends CI_Model {
             $user = (string) $user;
 
             if (ctype_digit($user)) {
-                $user = array('id' => (int) $user);
+                $user = ['id' => (int) $user];
             } elseif (valid_email($user)) {
-                $user = array('email' => $user);
+                $user = ['email' => $user];
             } else {
                 $user = null;
             }

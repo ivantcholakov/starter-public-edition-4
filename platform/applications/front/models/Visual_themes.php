@@ -19,16 +19,16 @@ class Visual_themes extends CI_Model {
 
         $this->session_key = 'visual_theme';
 
-        $this->items = array(
-            array(
+        $this->items = [
+            [
                 'key' => 'front_default',
                 'name' => 'Front Default',
-            ),
-            array(
+            ],
+            [
                 'key' => 'front_semantic_ui_flat',
                 'name' => 'Semantic UI Flat',
-            ),
-        );
+            ],
+        ];
     }
 
     public function get_default() {
@@ -65,7 +65,7 @@ class Visual_themes extends CI_Model {
 
     public function get_all() {
 
-        return empty($this->items) ? array() : $this->items;
+        return empty($this->items) ? [] : $this->items;
     }
 
     public function get_all_keys() {
@@ -73,7 +73,7 @@ class Visual_themes extends CI_Model {
         $items = $this->get_all();
 
         if (empty($items)) {
-            return array();
+            return [];
         }
 
         return array_column($items, 'key');

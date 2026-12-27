@@ -65,7 +65,7 @@ class GibberishAES {
     protected static $key_size = 256;
 
     // The allowed key sizes in bits.
-    protected static $valid_key_sizes = array(128, 192, 256);
+    protected static $valid_key_sizes = [128, 192, 256];
 
     protected static $random_bytes_exists = null;
     protected static $openssl_encrypt_exists = null;
@@ -148,7 +148,7 @@ class GibberishAES {
         }
 
         $data00 = $pass.$salt;
-        $md5_hash = array();
+        $md5_hash = [];
         $md5_hash[0] = md5($data00, true);
         $result = $md5_hash[0];
 

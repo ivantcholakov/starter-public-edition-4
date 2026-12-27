@@ -49,7 +49,7 @@ class Parser_Twig_Extension_Platform {
         return;
     }
 
-    public static function view($view, $data = array(), $options = array()) {
+    public static function view($view, $data = [], $options = []) {
 
         if (is_object($options)) {
             $options = get_object_vars($options);

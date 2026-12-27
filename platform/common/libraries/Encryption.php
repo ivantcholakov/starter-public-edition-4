@@ -5,7 +5,7 @@ defined('BASEPATH') OR exit('No direct script access allowed.');
 class Encryption extends CI_Encryption {
 
 
-    public function __construct(array $params = array())
+    public function __construct(array $params = [])
     {
         // Modified by Ivan Tcholakov, 27-FEB-2021.
         //isset(self::$func_overload) OR self::$func_overload = (extension_loaded('mbstring') && ini_get('mbstring.func_overload'));

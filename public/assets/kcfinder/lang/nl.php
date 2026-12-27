@@ -5,7 +5,7 @@
   * update: Richard Leurs
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Dutch",
     '_native' => "Nederlands",
@@ -130,4 +130,4 @@ $lang = array(
     "Next" => "Volgende",
     "Confirmation" => "Bevestiging",
     "Warning" => "Waarschuwing",
-);
+];

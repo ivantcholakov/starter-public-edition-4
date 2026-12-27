@@ -64,11 +64,11 @@ if (!function_exists('http_build_url')) {
      * @param   array       $new_url    If set, it will be filled with the parts of the composed url like parse_url() would return.
      * @return  string                  Returns the new URL as string on success or FALSE on failure.
      */
-    function http_build_url($url = array(), $parts = array(), $flags = HTTP_URL_REPLACE, &$new_url = null) {
+    function http_build_url($url = [], $parts = [], $flags = HTTP_URL_REPLACE, &$new_url = null) {
 
         // Initialization
 
-        static $all_keys = array('scheme', 'user', 'pass', 'host', 'port', 'path', 'query', 'fragment');
+        static $all_keys = ['scheme', 'user', 'pass', 'host', 'port', 'path', 'query', 'fragment'];
         static $all_keys_flipped;
 
         static $server_https;
@@ -326,18 +326,18 @@ if (!function_exists('http_build_url')) {
                 $u_query = http_build_str($u_query);
                 $p_query = http_build_str($p_query);
 
-                $u_query = str_replace(array('[', '%5B'), '{{{', $u_query);
-                $u_query = str_replace(array(']', '%5D'), '}}}', $u_query);
+                $u_query = str_replace(['[', '%5B'], '{{{', $u_query);
+                $u_query = str_replace([']', '%5D'], '}}}', $u_query);
 
-                $p_query = str_replace(array('[', '%5B'), '{{{', $p_query);
-                $p_query = str_replace(array(']', '%5D'), '}}}', $p_query);
+                $p_query = str_replace(['[', '%5B'], '{{{', $p_query);
+                $p_query = str_replace([']', '%5D'], '}}}', $p_query);
 
                 parse_str($u_query, $u_query);
                 parse_str($p_query, $p_query);
 
                 $query = http_build_str(array_merge($u_query, $p_query));
-                $query = str_replace(array('{{{', '%7B%7B%7B'), '%5B', $query);
-                $query = str_replace(array('}}}', '%7D%7D%7D'), '%5D', $query);
+                $query = str_replace(['{{{', '%7B%7B%7B'], '%5B', $query);
+                $query = str_replace(['}}}', '%7D%7D%7D'], '%5D', $query);
 
                 parse_str($query, $query);
 
@@ -449,7 +449,7 @@ if (!function_exists('http_build_url')) {
 
             $path = explode('/', $url['path']);
 
-            $k_stack = array();
+            $k_stack = [];
 
             foreach ($path as $k => $v) {
 
@@ -530,7 +530,7 @@ if (!function_exists('http_build_str')) {
             $arg_separator = ini_get('arg_separator.output');
         }
 
-        $result = array();
+        $result = [];
 
         foreach ($query as $k => $v) {
 

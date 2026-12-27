@@ -40,13 +40,13 @@ class Gravatar {
     protected $curl_exists;
     protected $allow_url_fopen;
 
-    public function __construct($config = array()) {
+    public function __construct($config = []) {
 
         // Added by Ivan Tcholakov, 09-JAN-2015.
         get_instance()->load->helper('email');
         //
 
-        $this->defaults = array(
+        $this->defaults = [
             'gravatar_base_url' => 'http://www.gravatar.com/',
             'gravatar_secure_base_url' => 'https://secure.gravatar.com/',
             'gravatar_image_extension' => '.png',
@@ -55,26 +55,26 @@ class Gravatar {
             'gravatar_force_default_image' => false,
             'gravatar_rating' => '',
             'gravatar_useragent' => 'PHP Gravatar Library',
-        );
+        ];
 
         $this->is_https = $this->is_https();
         $this->curl_exists = function_exists('curl_init');
         $allow_url_fopen = @ini_get('allow_url_fopen');
-        $allow_url_fopen = $allow_url_fopen === false || in_array(strtolower((string) $allow_url_fopen), array('on', 'true', '1'));
+        $allow_url_fopen = $allow_url_fopen === false || in_array(strtolower((string) $allow_url_fopen), ['on', 'true', '1']);
         $this->allow_url_fopen = $allow_url_fopen;
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         $this->defaults = array_merge($this->defaults, $config);
         $this->initialize($this->defaults);
     }
 
-    public function initialize($config = array()) {
+    public function initialize($config = []) {
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         foreach ($config as $key => $value) {
@@ -129,7 +129,7 @@ class Gravatar {
 
         $url = ($this->is_https ? $this->gravatar_secure_base_url : $this->gravatar_base_url).'avatar/'.$this->create_hash($email).$this->gravatar_image_extension;
 
-        $query = array();
+        $query = [];
 
         $size = (int) $size;
 
@@ -265,13 +265,13 @@ class Gravatar {
 
             $ch = curl_init();
 
-            $options = array(
+            $options = [
                 CURLOPT_USERAGENT => $this->gravatar_useragent,
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_URL => $url,
                 CURLOPT_TIMEOUT => 5,
                 CURLOPT_SSL_VERIFYPEER => false,
-            );
+            ];
 
             if (!ini_get('safe_mode') && !ini_get('open_basedir')) {
                 $options[CURLOPT_FOLLOWLOCATION] = true;
@@ -294,12 +294,12 @@ class Gravatar {
 
         } elseif ($this->allow_url_fopen) {
 
-            $options = array(
-                'http' => array(
+            $options = [
+                'http' => [
                     'method' => 'GET',
                     'useragent' => $this->gravatar_useragent,
-                ),
-            );
+                ],
+            ];
 
             $context = stream_context_create($options);
 

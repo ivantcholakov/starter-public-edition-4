@@ -194,10 +194,10 @@ if (!function_exists('file_type_icon')) {
             }
 
             if (empty($icons) OR !is_array($icons)) {
-                $icons = array();
+                $icons = [];
             }
 
-            $_icons = array();
+            $_icons = [];
 
             if (!empty($icons)) {
 

@@ -14,7 +14,7 @@ class Side_menu_widget_controller extends Base_Widget_Controller {
 
     public function index() {
 
-        $data = array();
+        $data = [];
 
         $data['nav'] = $this->menu->render($this->nav->data(), $this->registry->get('nav'), NULL, 'data');
         $this->menu->reset();

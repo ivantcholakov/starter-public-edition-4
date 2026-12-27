@@ -29,7 +29,7 @@ class Core_Input extends CI_Input {
         // Is $_GET data allowed? If not we'll set the $_GET to an empty array
         if ($this->_allow_get_array === FALSE)
         {
-            $_GET = array();
+            $_GET = [];
         }
         elseif (is_array($_GET))
         {

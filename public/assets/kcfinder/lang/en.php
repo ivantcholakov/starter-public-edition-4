@@ -12,7 +12,7 @@
   *      @link http://kcfinder.sunhater.com
   */
 
-$lang = array(
+$lang = [
     '_lang' => "English",
     '_native' => "English",
     '_locale' => "en_US.UTF-8",
@@ -22,4 +22,4 @@ $lang = array(
     '_dateTimeFull' => "%A, %B %e, %Y %I:%M %p",
     '_dateTimeMid' => "%a %b %e %Y %I:%M %p",
     '_dateTimeSmall' => "%m/%d/%Y %I:%M %p",
-);
+];

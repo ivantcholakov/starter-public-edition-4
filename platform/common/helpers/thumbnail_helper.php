@@ -23,16 +23,16 @@ if (!function_exists('thumbnail')) {
 
             $uri = 'thumbnail';
 
-            return http_build_url(default_base_url($uri), array(
-                    'query' => http_build_query(array(
+            return http_build_url(default_base_url($uri), [
+                    'query' => http_build_query([
                         'src' => $src,
                         'w' => $width,
                         'h' => $height,
                         'no_crop' => $no_crop,
                         'keep_canvas_size' => $keep_canvas_size
-                    )
+                    ]
                 )
-             ), HTTP_URL_JOIN_QUERY);
+             ], HTTP_URL_JOIN_QUERY);
         }
 
         $ci = & get_instance();

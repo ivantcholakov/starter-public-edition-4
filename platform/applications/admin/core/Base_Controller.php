@@ -27,7 +27,7 @@ class Base_Controller extends Core_Controller {
 
             parse_str(parse_url(CURRENT_URL, PHP_URL_QUERY), $query);
             unset($query['theme']);
-            redirect(http_build_url(current_url(), array('query' => http_build_query($query))));
+            redirect(http_build_url(current_url(), ['query' => http_build_query($query)]));
         }
 
         $this->template->set_theme($this->visual_themes->get_current());
@@ -129,7 +129,7 @@ class Base_Controller extends Core_Controller {
                 redirect('login');
             }
 
-            redirect(http_build_url(site_url('login'), array('query' => http_build_query(array('continue' => base64_encode(CURRENT_URL))))));
+            redirect(http_build_url(site_url('login'), ['query' => http_build_query(['continue' => base64_encode(CURRENT_URL)])]));
         }
 
         return true;

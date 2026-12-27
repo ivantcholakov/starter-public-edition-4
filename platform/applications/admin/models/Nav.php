@@ -9,59 +9,59 @@ class Nav extends CI_Model {
 
     public function data() {
 
-        $nav = array();
+        $nav = [];
 
-        $nav['home'] = array('label' => $this->lang->line('ui_home'), 'icon' => 'dashboard icon', 'location' => site_url());
-
-        //----------------------------------------------------------------------
-
-        $nav['pages'] = array('label' => 'Pages', 'icon' => 'file outline icon', 'location' => '#');
-
-        $nav['news'] = array('label' => 'News', 'icon' => 'bell outline icon', 'location' => '#');
-
-        $nav['galleries'] = array('label' => 'Galleries', 'icon' => 'picture outline icon', 'location' => '#');
-
-        $nav['slideshow'] = array('label' => 'Slideshow', 'icon' => 'film icon', 'location' => '#');
-
-        $nav['categories'] = array('label' => 'Product Categories', 'icon' => $this->registry->get('nav') == 'categories' ? 'folder open outline icon' : 'folder outline icon', 'location' => '#');
-        $nav['products'] = array('label' => 'Products', 'icon' => 'gift icon', 'location' => '#');
-
+        $nav['home'] = ['label' => $this->lang->line('ui_home'), 'icon' => 'dashboard icon', 'location' => site_url()];
 
         //----------------------------------------------------------------------
 
-        $nav['nomenclatures'] = array('label' => 'Nomenclatures', 'icon' => 'archive icon', 'location' => '#');
+        $nav['pages'] = ['label' => 'Pages', 'icon' => 'file outline icon', 'location' => '#'];
 
-        $nav['nomenclatures/social_networks'] = array('label' => 'Social Networks', 'icon' => 'thumbs up outline icon', 'location' => '#', 'parent_id' => 'nomenclatures');
+        $nav['news'] = ['label' => 'News', 'icon' => 'bell outline icon', 'location' => '#'];
+
+        $nav['galleries'] = ['label' => 'Galleries', 'icon' => 'picture outline icon', 'location' => '#'];
+
+        $nav['slideshow'] = ['label' => 'Slideshow', 'icon' => 'film icon', 'location' => '#'];
+
+        $nav['categories'] = ['label' => 'Product Categories', 'icon' => $this->registry->get('nav') == 'categories' ? 'folder open outline icon' : 'folder outline icon', 'location' => '#'];
+        $nav['products'] = ['label' => 'Products', 'icon' => 'gift icon', 'location' => '#'];
+
 
         //----------------------------------------------------------------------
 
-        $nav['settings'] = array('label' => $this->lang->line('ui_settings'), 'icon' => 'wrench icon', 'location' => '#');
+        $nav['nomenclatures'] = ['label' => 'Nomenclatures', 'icon' => 'archive icon', 'location' => '#'];
 
-        $nav['settings/languages'] = array('label' => $this->lang->line('ui_languages'), 'icon' => 'translate icon', 'location' => '#', 'parent_id' => 'settings');
+        $nav['nomenclatures/social_networks'] = ['label' => 'Social Networks', 'icon' => 'thumbs up outline icon', 'location' => '#', 'parent_id' => 'nomenclatures'];
 
-        $nav['settings/site'] = array('label' => $this->lang->line('ui_site'), 'icon' => 'home icon', 'location' => '#', 'parent_id' => 'settings');
-        $nav['settings/logos'] = array('label' => 'Brand', 'icon' => 'shield icon', 'location' => '#', 'parent_id' => 'settings');
-        $nav['settings/metadata'] = array('label' => $this->lang->line('ui_metadata'), 'icon' => 'tag icon', 'location' => '#', 'parent_id' => 'settings');
-        $nav['settings/google_analytics'] = array('label' => 'Google Analytics', 'icon' => 'google icon', 'location' => '#', 'parent_id' => 'settings');
-        $nav['settings/email_settings'] = array('label' => 'Email Settings', 'icon' => 'mail outline icon',  'location' => '#', 'parent_id' => 'settings');
+        //----------------------------------------------------------------------
+
+        $nav['settings'] = ['label' => $this->lang->line('ui_settings'), 'icon' => 'wrench icon', 'location' => '#'];
+
+        $nav['settings/languages'] = ['label' => $this->lang->line('ui_languages'), 'icon' => 'translate icon', 'location' => '#', 'parent_id' => 'settings'];
+
+        $nav['settings/site'] = ['label' => $this->lang->line('ui_site'), 'icon' => 'home icon', 'location' => '#', 'parent_id' => 'settings'];
+        $nav['settings/logos'] = ['label' => 'Brand', 'icon' => 'shield icon', 'location' => '#', 'parent_id' => 'settings'];
+        $nav['settings/metadata'] = ['label' => $this->lang->line('ui_metadata'), 'icon' => 'tag icon', 'location' => '#', 'parent_id' => 'settings'];
+        $nav['settings/google_analytics'] = ['label' => 'Google Analytics', 'icon' => 'google icon', 'location' => '#', 'parent_id' => 'settings'];
+        $nav['settings/email_settings'] = ['label' => 'Email Settings', 'icon' => 'mail outline icon',  'location' => '#', 'parent_id' => 'settings'];
 
         if ($this->settings->get('mailer_enabled')) {
-            $nav['settings/email_test'] = array('label' => 'Email Test', 'icon' => 'mail outline icon', 'location' => '#', 'parent_id' => 'settings');
+            $nav['settings/email_test'] = ['label' => 'Email Test', 'icon' => 'mail outline icon', 'location' => '#', 'parent_id' => 'settings'];
         }
 
-        $nav['settings/contact_page'] = array('label' => 'Contact Page', 'icon' => 'phone icon', 'location' => '#', 'parent_id' => 'settings');
-        $nav['settings/modules'] = array('label' => 'Modules and Components', 'icon' => 'cubes icon', 'location' => '#', 'parent_id' => 'settings');
+        $nav['settings/contact_page'] = ['label' => 'Contact Page', 'icon' => 'phone icon', 'location' => '#', 'parent_id' => 'settings'];
+        $nav['settings/modules'] = ['label' => 'Modules and Components', 'icon' => 'cubes icon', 'location' => '#', 'parent_id' => 'settings'];
 
         if (function_exists('phpinfo') && $this->config->item('phpinfo_allow')) {
-            $nav['settings/phpinfo'] = array('label' => 'phpinfo()', 'icon' => 'info circle icon', 'location' => site_url('phpinfo'), 'parent_id' => 'settings');
+            $nav['settings/phpinfo'] = ['label' => 'phpinfo()', 'icon' => 'info circle icon', 'location' => site_url('phpinfo'), 'parent_id' => 'settings'];
         }
 
-        $nav['twig'] = array('label' => 'Twig', 'icon' => 'file code outline icon',  'location' => site_url('twig'), 'parent_id' => 'settings');
-        $nav['error_logs'] = array('label' => 'Error Logs', 'icon' => 'exclamation triangle icon',  'location' => site_url('error-logs'), 'parent_id' => 'settings');
+        $nav['twig'] = ['label' => 'Twig', 'icon' => 'file code outline icon',  'location' => site_url('twig'), 'parent_id' => 'settings'];
+        $nav['error_logs'] = ['label' => 'Error Logs', 'icon' => 'exclamation triangle icon',  'location' => site_url('error-logs'), 'parent_id' => 'settings'];
 
         //----------------------------------------------------------------------
 
-        $nav['logout'] = array('label' => $this->lang->line('ui_logout'), 'icon' => 'sign out alternate icon', 'location' => site_url('logout'));
+        $nav['logout'] = ['label' => $this->lang->line('ui_logout'), 'icon' => 'sign out alternate icon', 'location' => site_url('logout')];
 
         //----------------------------------------------------------------------
 

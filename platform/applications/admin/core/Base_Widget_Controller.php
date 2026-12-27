@@ -11,7 +11,7 @@ class Base_Widget_Controller extends Core_Controller {
         ;
     }
 
-    public function _remap($method, $params = array()) {
+    public function _remap($method, $params = []) {
 
         show_404();
     }

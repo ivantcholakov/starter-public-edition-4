@@ -24,7 +24,7 @@ class Base_Controller extends Core_Controller {
 
             parse_str(parse_url(CURRENT_URL, PHP_URL_QUERY), $query);
             unset($query['theme']);
-            redirect(http_build_url(current_url(), array('query' => http_build_query($query))));
+            redirect(http_build_url(current_url(), ['query' => http_build_query($query)]));
         }
 
         $this->template->set_theme($this->visual_themes->get_current());

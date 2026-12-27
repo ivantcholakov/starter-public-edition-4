@@ -12,7 +12,7 @@ class Parser_Twig_Extension_Php {
         $args = func_get_args();
 
         return IS_UTF8_CHARSET
-            ? call_user_func_array(array('UTF8', 'ltrim'), $args)
+            ? call_user_func_array(['UTF8', 'ltrim'], $args)
             : call_user_func_array('ltrim', $args);
     }
 
@@ -21,7 +21,7 @@ class Parser_Twig_Extension_Php {
         $args = func_get_args();
 
         return IS_UTF8_CHARSET
-            ? call_user_func_array(array('UTF8', 'rtrim'), $args)
+            ? call_user_func_array(['UTF8', 'rtrim'], $args)
             : call_user_func_array('rtrim', $args);
     }
 
@@ -30,7 +30,7 @@ class Parser_Twig_Extension_Php {
         $args = func_get_args();
 
         return IS_UTF8_CHARSET
-            ? call_user_func_array(array('UTF8', 'stripos'), $args)
+            ? call_user_func_array(['UTF8', 'stripos'], $args)
             : call_user_func_array('stripos', $args);
     }
 
@@ -39,7 +39,7 @@ class Parser_Twig_Extension_Php {
         $args = func_get_args();
 
         return IS_UTF8_CHARSET
-            ? call_user_func_array(array('UTF8', 'strpos'), $args)
+            ? call_user_func_array(['UTF8', 'strpos'], $args)
             : call_user_func_array('strpos', $args);
     }
 
@@ -48,7 +48,7 @@ class Parser_Twig_Extension_Php {
         $args = func_get_args();
 
         return IS_UTF8_CHARSET
-            ? call_user_func_array(array('UTF8', 'wordwrap'), $args)
+            ? call_user_func_array(['UTF8', 'wordwrap'], $args)
             : call_user_func_array('wordwrap', $args);
     }
 

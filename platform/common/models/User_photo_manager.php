@@ -13,8 +13,8 @@ class User_photo_manager extends CI_Model {
     protected $max_width = 500;     // px
     protected $max_height = 500;    // px
 
-    protected $data = array();
-    protected $errors = array();
+    protected $data = [];
+    protected $errors = [];
 
     protected $upload;
 
@@ -63,8 +63,8 @@ class User_photo_manager extends CI_Model {
 
         $this->load->helper('file');
 
-        $this->data = array();
-        $this->errors = array();
+        $this->data = [];
+        $this->errors = [];
 
         $this->load->library('upload');
         $this->upload = $this->ci->upload;
@@ -107,7 +107,7 @@ class User_photo_manager extends CI_Model {
             return $this;
         }
 
-        $this->users->update($user_id, array('photo' => $this->data['file_name']));
+        $this->users->update($user_id, ['photo' => $this->data['file_name']]);
 
         return $this;
     }
@@ -116,8 +116,8 @@ class User_photo_manager extends CI_Model {
 
         $user_id = (int) $user_id;
 
-        $this->data = array();
-        $this->errors = array();
+        $this->data = [];
+        $this->errors = [];
 
         $this->data['file_name'] = $this->current($user_id);
 
@@ -137,7 +137,7 @@ class User_photo_manager extends CI_Model {
         }
 
         @unlink($this->upload_path.$file_name);
-        $this->users->update($user_id, array('photo' => null));
+        $this->users->update($user_id, ['photo' => null]);
     }
 
     public function current($user_id) {
@@ -195,7 +195,7 @@ class User_photo_manager extends CI_Model {
 
     public function display_allowed_sizes() {
 
-        $result = array();
+        $result = [];
 
         if (!empty($this->max_size)) {
 

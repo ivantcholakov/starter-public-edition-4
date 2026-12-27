@@ -39,7 +39,7 @@ class Menu {
 
     public $active_class = 'active'; // the active css class
     public $active = ''; // the active menu item
-    public $styles = array(); // css class styles to apply to menu items... can be a nested array
+    public $styles = []; // css class styles to apply to menu items... can be a nested array
     public $first_class = 'first'; // the css class for the first menu item
     public $last_class = 'last';  // the css class for the last menu item
     public $depth = NULL; // the depth of the menu to render at
@@ -70,9 +70,9 @@ class Menu {
     public $order = 'asc'; // the order to display... for page_title ONLY
 
 
-    protected $_items = array(); // the items in the menu
-    protected $_active_items = array(); // the active menu items
-    protected $_reset_params = array(); // reset params
+    protected $_items = []; // the items in the menu
+    protected $_active_items = []; // the active menu items
+    protected $_reset_params = []; // reset params
 
 
     // --------------------------------------------------------------------
@@ -86,12 +86,12 @@ class Menu {
      * @param    array    config preferences
      * @return    void
      */
-    public function __construct($params = array())
+    public function __construct($params = [])
     {
         $CI =& get_instance();
         $CI->load->helper('url');
 
-        $ignore = array('_reset_params');
+        $ignore = ['_reset_params'];
         $class_vars = get_class_vars(get_class($this));
         foreach($class_vars as $key => $val)
         {
@@ -109,7 +109,7 @@ class Menu {
      * @param       array
      * @return      void
      */
-    public function initialize($params = array())
+    public function initialize($params = [])
     {
         $this->reset();
         $this->set_params($params);
@@ -128,7 +128,7 @@ class Menu {
     {
         if (is_array($params) AND count($params) > 0)
         {
-            $valid_null = array('root_value', 'depth');
+            $valid_null = ['root_value', 'depth'];
             foreach ($params as $key => $val)
             {
                 if (isset($this->$key) OR in_array($key, $valid_null))
@@ -180,11 +180,11 @@ class Menu {
      */
     public function normalize_items($items)
     {
-        $return = array();
+        $return = [];
         if (is_array($items))
         {
             $active = $this->active;
-            $selected = array();
+            $selected = [];
 
             $auto_nav_key = FALSE;
             if (is_string($this->use_nav_key) AND strtoupper($this->use_nav_key) == 'AUTO')
@@ -199,11 +199,11 @@ class Menu {
                 // Modified by Ivan Tcholakov, 04-JAN-2014.
                 // Adding support for font-based icons.
                 //$defaults = array('id' => $id, 'label' => '', 'location' => $key, 'attributes' => array(), 'active' => NULL, 'parent_id' => $this->root_value, 'hidden' => FALSE);
-                $defaults = array('id' => $id, 'label' => '', 'location' => $key, 'attributes' => array(), 'active' => NULL, 'parent_id' => $this->root_value, 'hidden' => FALSE, 'blank' => FALSE, 'icon' => '');
+                $defaults = ['id' => $id, 'label' => '', 'location' => $key, 'attributes' => [], 'active' => NULL, 'parent_id' => $this->root_value, 'hidden' => FALSE, 'blank' => FALSE, 'icon' => ''];
                 //
                 if (!is_array($val))
                 {
-                    $val = array('id' => $key, 'label' => $val);
+                    $val = ['id' => $key, 'label' => $val];
                 }
                 $return[$id] = array_merge($defaults, $val);
 
@@ -739,7 +739,7 @@ class Menu {
             $this->delimiter = ' &nbsp;|&nbsp; ';
         }
 
-        $links = array();
+        $links = [];
         foreach($menu as $val)
         {
             if (!empty($this->item_id_prefix))
@@ -786,7 +786,7 @@ class Menu {
      */
     protected function _render_array($menu, $level = 0)
     {
-        $return = array();
+        $return = [];
         if (!empty($menu) AND (isset($this->depth) AND $level < $this->depth) OR !isset($this->depth))
         {
             foreach($menu as $key => $val)
@@ -1024,7 +1024,7 @@ class Menu {
     protected function _get_li_classes($val, $level, $i, $is_last = FALSE)
     {
         $str = '';
-        $css_classes = array();
+        $css_classes = [];
         $active = (is_array($val)) ? $val['id'] : $val;
 
         if (!empty($this->first_class) AND $i == 0) $css_classes[] = $this->first_class;
@@ -1104,12 +1104,12 @@ class Menu {
      * @return      string
      */
     public function get_items_in_path($active, $first_time = TRUE){
-        static $active_items = array();
+        static $active_items = [];
 
         // reset it if is called more then once
         if ($first_time)
         {
-            $active_items = array();
+            $active_items = [];
         }
 
         if ( isset($this->_items[$active]))
@@ -1164,7 +1164,7 @@ class Menu {
     {
         if (empty($items)) $items = $this->_items;
         $str = '';
-        $subitems = array();
+        $subitems = [];
         foreach($items as $key => $val)
         {
             // force numbers to be integers if numeric so we can do a strict comparison
@@ -1190,7 +1190,7 @@ class Menu {
      */
     protected function _filter_hidden($menu)
     {
-        $filtered_menu = array();
+        $filtered_menu = [];
         if (!$this->include_hidden)
         {
             foreach($menu as $key => $val)

@@ -4,7 +4,7 @@
   * author: Ivano Raffeca
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Italian",
     '_native' => "Italiano",
@@ -129,4 +129,4 @@ $lang = array(
     "Next" => "Successivo",
     "Confirmation" => "Conferma",
     "Warning" => "Attenzione",
-);
+];

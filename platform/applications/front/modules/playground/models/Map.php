@@ -14,12 +14,12 @@ class Map extends CI_Model {
 
     public function guess($known_data) {
 
-        $vars = array(
+        $vars = [
             'latitude',
             'longitude',
             'zoom',
             'country_id',
-        );
+        ];
 
         foreach ($vars as $var) {
             ${$var} = null;
@@ -57,13 +57,13 @@ class Map extends CI_Model {
             }
         }
 
-        $result = array(
+        $result = [
             'latitude' => (float) $latitude,
             'longitude' => (float) $longitude,
             'zoom' => (float) $zoom,
             'link' => $found ? gmap_url($latitude, $longitude, $zoom) : '',
             'found' => $found,
-        );
+        ];
 
         return $result;
     }

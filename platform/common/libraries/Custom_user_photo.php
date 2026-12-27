@@ -16,12 +16,12 @@ class Custom_user_photo {
     protected $default_image = '';
     protected $force_default_image = false;
 
-    public function __construct($config = array()) {
+    public function __construct($config = []) {
 
         $this->ci = get_instance();
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         $this->base_url = DEFAULT_BASE_URL.'userphotos/';
@@ -55,7 +55,7 @@ class Custom_user_photo {
 
         $url = $this->base_url.'avatar/'.$photo;
 
-        $query = array();
+        $query = [];
 
         $size = (int) $size;
 
@@ -88,7 +88,7 @@ class Custom_user_photo {
         }
 
         if (!empty($query)) {
-            $url = http_build_url($url, array('query' => http_build_query($query)));
+            $url = http_build_url($url, ['query' => http_build_query($query)]);
         }
 
         return $url;

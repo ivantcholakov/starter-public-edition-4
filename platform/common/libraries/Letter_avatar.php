@@ -23,12 +23,12 @@ class Letter_avatar {
         $this->ci->load->helper('url');
         $this->ci->load->config('custom_user_photo');
 
-        $config = array(
+        $config = [
             'custom_user_photo_base_url' => $this->ci->config->item('custom_user_photo_base_url'),
             'custom_user_photo_image_size' => $this->ci->config->item('custom_user_photo_image_size'),
             'custom_user_photo_default_image' => $this->ci->config->item('custom_user_photo_default_image'),
             'custom_user_photo_force_default_image' => $this->ci->config->item('custom_user_photo_force_default_image'),
-        );
+        ];
 
         $this->base_url = DEFAULT_BASE_URL.'userphotos/';
 
@@ -61,7 +61,7 @@ class Letter_avatar {
 
         $url = $this->base_url.'letter-avatar';
 
-        $query = array();
+        $query = [];
 
         $name = preg_replace('/[^\p{L}\s]/u', '', UTF8::strtoupper(url_title($name, ' ', false, false)));
         $name = preg_split('/\s/m', $name, -1, PREG_SPLIT_NO_EMPTY);
@@ -78,7 +78,7 @@ class Letter_avatar {
                 $name0 = UTF8::str_split($name[0]);
                 $name1 = UTF8::str_split($name[1]);
 
-                $name = array($name0[0], $name1[0]);
+                $name = [$name0[0], $name1[0]];
             }
         }
 
@@ -119,7 +119,7 @@ class Letter_avatar {
         }
 
         if (!empty($query)) {
-            $url = http_build_url($url, array('query' => http_build_query($query)));
+            $url = http_build_url($url, ['query' => http_build_query($query)]);
         }
 
         return $url;

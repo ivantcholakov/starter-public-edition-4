@@ -27,8 +27,8 @@ class TSCompiler {
 	  * Default options which shall be used in TSCompiler::buildCommand().
 	  * @see TSCompiler::buildCommand()
 	  */
-	protected static $DEFAULT_OPTIONS = array(
-	);
+	protected static $DEFAULT_OPTIONS = [
+	];
 
 	/**
 	  * Hide constructor because it's a static class
@@ -62,14 +62,14 @@ class TSCompiler {
 	  * @return Returns TRUE on success and FALSE if the error stream was not empty, i.e. when an error occured.
 	  * @see TSCompiler::buildCommand()
 	  */
-	public static function compile(Array $options, &$errorInfo=array()) {
+	public static function compile(Array $options, &$errorInfo=[]) {
 		$options = array_merge(self::$DEFAULT_OPTIONS, $options);
 
-		$descriptorspec = array(
-			0 => array("pipe", "r"), // stdin
-			1 => array("pipe", "w"), // stdout
-			2 => array("pipe", "w")  // stderr
-		);
+		$descriptorspec = [
+			0 => ["pipe", "r"], // stdin
+			1 => ["pipe", "w"], // stdout
+			2 => ["pipe", "w"]  // stderr
+		];
 
 		$process = proc_open(self::buildCommand($options), $descriptorspec, $pipes, dirname(__FILE__), null);
 
@@ -86,7 +86,7 @@ class TSCompiler {
 		else {
 			// Modified by Ivan Tcholakov, 02-OCT-2015;
 			//$errorInfo = array('stdout' => $stdout, 'stdin' => $stderr);
-			$errorInfo = array('stdout' => $stdout, 'stderr' => $stderr);
+			$errorInfo = ['stdout' => $stdout, 'stderr' => $stderr];
 			//
 			return false;
 		}
@@ -99,7 +99,7 @@ class TSCompiler {
 	  * @return Returns TRUE on success and FALSE if the error stream was not empty, i.e. when an error occured.
 	  * @see TSCompiler::compile()
 	  */
-	public static function compileToStr($file, $options=array(), &$errorInfo=array()) {
+	public static function compileToStr($file, $options=[], &$errorInfo=[]) {
 		if (file_exists($file)) {
 			$file = realpath($file);
 		}
@@ -121,7 +121,7 @@ class TSCompiler {
 		}
 	}
 
-	public static function compileStr($str, $options=array(), &$errorInfo=array()) {
+	public static function compileStr($str, $options=[], &$errorInfo=[]) {
 		// Modified by Ivan Tcholakov, 02-OCT-2015.
 		//$tmpFile = tempnam(self::$TMP_DIR, 'TS_') . '.ts';
 		//file_put_contents($tmpFile, $str);

@@ -53,16 +53,16 @@ class CI_Parser extends CI_Driver_Library {
 	 *
 	 * @var	array
 	 */
-	public $params = array();
+	public $params = [];
 
 	/**
 	 * Valid parser drivers
 	 *
 	 * @var array
 	 */
-	protected $valid_drivers = array(
+	protected $valid_drivers = [
 		'parser'
-	);
+	];
 
 	/**
 	 * Reference to the driver
@@ -81,7 +81,7 @@ class CI_Parser extends CI_Driver_Library {
 	 *
 	 * @return	void
 	 */
-	public function __construct(array $params = array())
+	public function __construct(array $params = [])
 	{
 		$CI = &get_instance();
 
@@ -91,7 +91,7 @@ class CI_Parser extends CI_Driver_Library {
 		}
 		else
 		{
-			$config = array();
+			$config = [];
 		}
 
 		$tmp_vdrivers = array_map('strtolower', $this->valid_drivers);
@@ -101,7 +101,7 @@ class CI_Parser extends CI_Driver_Library {
 			? $params['parser_valid_drivers']
 			: (isset($config['parser_valid_drivers'])
 				? $config['parser_valid_drivers']
-				: array());
+				: []);
 
 		if ($drivers)
 		{
@@ -156,7 +156,7 @@ class CI_Parser extends CI_Driver_Library {
 	 */
 	// Modified by Ivan Tcholakov, 27-DEC-2013.
 	//public function parse($template, $data = array(), $return = FALSE)
-	public function parse($template, $data = array(), $return = FALSE, $options = array())
+	public function parse($template, $data = [], $return = FALSE, $options = [])
 	//
 	{
 		// Added by Ivan Tcholakov, 28-DEC-2013.
@@ -222,7 +222,7 @@ class CI_Parser extends CI_Driver_Library {
 	 */
 	// Modified by Ivan Tcholakov, 27-DEC-2013.
 	//public function parse_string($template, $data = array(), $return = FALSE)
-	public function parse_string($template, $data = array(), $return = FALSE, $options = array())
+	public function parse_string($template, $data = [], $return = FALSE, $options = [])
 	//
 	{
 		// Added by Ivan Tcholakov, 28-DEC-2013.
@@ -277,11 +277,11 @@ class CI_Parser extends CI_Driver_Library {
 
 			if ($options != '')
 			{
-				$options = array($options);
+				$options = [$options];
 			}
 			else
 			{
-				$options = array();
+				$options = [];
 			}
 		}
 
@@ -303,11 +303,11 @@ class CI_Parser extends CI_Driver_Library {
 
 			if ($options != '')
 			{
-				$options = array($options);
+				$options = [$options];
 			}
 			else
 			{
-				$options = array();
+				$options = [];
 			}
 		}
 
@@ -345,17 +345,17 @@ class CI_Parser extends CI_Driver_Library {
 	// Renamed by Ivan Tcholakov, 16-JAN-2016.
 	protected function get_parser_chain($options)
 	{
-		$result = array();
+		$result = [];
 
 		foreach ($options as $driver => $driver_options)
 		{
 			if (is_string($driver))
 			{
-				$result[] = array('parser' => $driver, 'options' => $driver_options);
+				$result[] = ['parser' => $driver, 'options' => $driver_options];
 			}
 			elseif (is_string($driver_options))
 			{
-				$result[] = array('parser' => $driver_options, 'options' => array());
+				$result[] = ['parser' => $driver_options, 'options' => []];
 			}
 		}
 
@@ -382,7 +382,7 @@ class CI_Parser extends CI_Driver_Library {
 			}
 		}
 
-		return array($ci, $is_mx);
+		return [$ci, $is_mx];
 	}
 
 	// Added by Ivan Tcholakov, 28-DEC-2013.
@@ -421,7 +421,7 @@ class CI_Parser extends CI_Driver_Library {
 
 		if ($extensions === null)
 		{
-			$extensions = array();
+			$extensions = [];
 
 			$CI = & get_instance();
 
@@ -431,7 +431,7 @@ class CI_Parser extends CI_Driver_Library {
 			}
 			else
 			{
-				$config = array();
+				$config = [];
 			}
 
 			if (!empty($config['parser_file_extensions']) && is_array($config['parser_file_extensions']))
@@ -462,7 +462,7 @@ class CI_Parser extends CI_Driver_Library {
 			return $extensions;
 		}
 
-		return isset($extensions[$parser_name]) ? $extensions[$parser_name] : array();
+		return isset($extensions[$parser_name]) ? $extensions[$parser_name] : [];
 	}
 
 	// Added by Ivan Tcholakov, 12-JAN-2016.
@@ -472,7 +472,7 @@ class CI_Parser extends CI_Driver_Library {
 
 		if ($parsers === null)
 		{
-			$parsers = array();
+			$parsers = [];
 			$all_extensions = & $this->get_file_extensions();
 
 			foreach ($all_extensions as $parser_name => $extensions)
@@ -508,7 +508,7 @@ class CI_Parser extends CI_Driver_Library {
 
 			// Sort by keys, move the longer extensions to top.
 			// This is for ensuring correct extension detection.
-			uksort($parsers, array($this, '_compare_file_extensions'));
+			uksort($parsers, [$this, '_compare_file_extensions']);
 		}
 
 		$file_name = (string) $file_name;
@@ -641,11 +641,11 @@ class CI_Parser extends CI_Driver_Library {
 	 * @param	array
 	 * @return	mixed
 	 */
-	public function __call($method, $args = array())
+	public function __call($method, $args = [])
 	{
 		if (method_exists($this->driver, $method))
 		{
-			return call_user_func_array(array($this->driver, $method), $args);
+			return call_user_func_array([$this->driver, $method], $args);
 		}
 
 		return NULL;
@@ -699,7 +699,7 @@ abstract class CI_Parser_driver extends CI_Driver {
 	 */
 	// Modified by Ivan Tcholakov, 27-DEC-2013.
 	//abstract public function parse($template, $data = array(), $return = FALSE);
-	abstract public function parse($template, $data = array(), $return = FALSE, $options = array());
+	abstract public function parse($template, $data = [], $return = FALSE, $options = []);
 	//
 
 	/**
@@ -717,7 +717,7 @@ abstract class CI_Parser_driver extends CI_Driver {
 	 */
 	// Modified by Ivan Tcholakov, 27-DEC-2013.
 	// abstract public function parse_string($template, $data = array(), $return = FALSE);
-	abstract public function parse_string($template, $data = array(), $return = FALSE, $options = array());
+	abstract public function parse_string($template, $data = [], $return = FALSE, $options = []);
 	//
 
 	/**
@@ -767,7 +767,7 @@ abstract class CI_Parser_driver extends CI_Driver {
 			}
 		}
 
-		return array($ci, $is_mx);
+		return [$ci, $is_mx];
 	}
 
 	// Added by Ivan Tcholakov, 28-DEC-2013.
@@ -815,15 +815,15 @@ abstract class CI_Parser_driver extends CI_Driver {
 			}
 			else
 			{
-				$config = array();
+				$config = [];
 			}
 
 			$blacklist = isset($config['parser_config_settings_balcklist'])
 				? $config['parser_config_settings_balcklist']
-				: array();
+				: [];
 
 			if (!is_array($blacklist)) {
-				$blacklist = array();
+				$blacklist = [];
 			}
 
 			if (!empty($blacklist)) {
@@ -872,15 +872,15 @@ abstract class CI_Parser_driver extends CI_Driver {
 			}
 			else
 			{
-				$config = array();
+				$config = [];
 			}
 
 			$blacklist = isset($config['parser_session_balcklist'])
 				? $config['parser_session_balcklist']
-				: array();
+				: [];
 
 			if (!is_array($blacklist)) {
-				$blacklist = array();
+				$blacklist = [];
 			}
                 }
 
@@ -918,15 +918,15 @@ abstract class CI_Parser_driver extends CI_Driver {
 			}
 			else
 			{
-				$config = array();
+				$config = [];
 			}
 
 			$read_only = isset($config['parser_session_read_only'])
 				? $config['parser_session_read_only']
-				: array();
+				: [];
 
 			if (!is_array($read_only)) {
-				$read_only = array();
+				$read_only = [];
 			}
                 }
 

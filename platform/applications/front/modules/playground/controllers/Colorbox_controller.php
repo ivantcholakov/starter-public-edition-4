@@ -22,20 +22,20 @@ class Colorbox_controller extends Playground_Base_Controller {
 
     public function index() {
 
-        $images = array(
-            array(
+        $images = [
+            [
                 'image' => 'ohoopee1.jpg',
                 'title' => 'Me and my grandfather on the Ohoopee',
-            ),
-            array(
+            ],
+            [
                 'image' => 'ohoopee2.jpg',
                 'title' => 'On the Ohoopee as a child',
-            ),
-            array(
+            ],
+            [
                 'image' => 'ohoopee3.jpg',
                 'title' => 'On the Ohoopee as an adult',
-            ),
-        );
+            ],
+        ];
 
         $this->template
             ->set('images', $images)

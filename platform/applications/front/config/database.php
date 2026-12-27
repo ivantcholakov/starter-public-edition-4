@@ -4,7 +4,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = true;
 
-$db['default'] = array(
+$db['default'] = [
     'dsn'      => '',
     'hostname' => 'sqlite:'.APPPATH.'demo_data/demo.sqlite',
     'username' => '',
@@ -22,6 +22,6 @@ $db['default'] = array(
     'encrypt'  => FALSE,
     'compress' => FALSE,
     'stricton' => FALSE,
-    'failover' => array(),
+    'failover' => [],
     'save_queries' => TRUE
-);
+];

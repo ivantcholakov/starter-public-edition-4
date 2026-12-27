@@ -153,7 +153,7 @@ if (!function_exists('detect_url')) {
 
     function detect_url($returnAutodetectedPart = null) {
 
-        static $result = array();
+        static $result = [];
 
         if (empty($result)) {
 
@@ -271,12 +271,12 @@ if (!function_exists('str_to_bool')) {
 
         $value = strtolower(@ (string) $value);
 
-        if (in_array($value, array('no', 'n', 'false', 'off'))) {
+        if (in_array($value, ['no', 'n', 'false', 'off'])) {
             return false;
         }
 
         if ($strict) {
-            return in_array($value, array('yes', 'y', 'true', '1', 'on'));
+            return in_array($value, ['yes', 'y', 'true', '1', 'on']);
         }
 
         return true;

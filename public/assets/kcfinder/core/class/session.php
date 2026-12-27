@@ -37,17 +37,17 @@ class session {
                 $session = &$_SESSION[$session];
 
             if (!is_array($session))
-                $session = array();
+                $session = [];
 
         // Use global _SESSION array if _sessionVar option is not set
         } else
             $session = &$_SESSION;
 
         // Securing the session
-        $stamp = array(
+        $stamp = [
             'ip' => $_SERVER['REMOTE_ADDR'],
             'agent' => md5($_SERVER['HTTP_USER_AGENT'])
-        );
+        ];
         if (!isset($session['stamp']))
             $session['stamp'] = $stamp;
         // Buggy. Removed by Ivan Tcholakov, 20-DEC-2016.
@@ -67,7 +67,7 @@ class session {
 
         // Session data goes to 'self' element
         if (!isset($session['self']))
-            $session['self'] = array();
+            $session['self'] = [];
         $this->values = &$session['self'];
     }
 

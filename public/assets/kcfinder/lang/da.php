@@ -4,7 +4,7 @@
   * Danish corrections by Mikael Lyngvig <mikael@lyngvig.org>
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Danish",
     '_native' => "Dansk",
@@ -124,4 +124,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Du kan ikke ændre typen på filer!",
     "Uploading file {number} of {count}... {progress}" => "Uploader fil {number} af {count} ... {progress}",
     "Failed to upload {filename}!" => "Kunne ikke uploade {filename}!",
-);
+];

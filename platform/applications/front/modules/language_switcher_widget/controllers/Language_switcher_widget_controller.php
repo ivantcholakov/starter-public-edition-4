@@ -19,11 +19,11 @@ class Language_switcher_widget_controller extends Base_Widget_Controller {
             $display_type = '';
         }
 
-        if (!in_array($display_type, array('', 'navbar'))) {
+        if (!in_array($display_type, ['', 'navbar'])) {
             $display_type = '';
         }
 
-        $languages = array();
+        $languages = [];
         $enabled_languages = $this->lang->enabled();
 
         if (!empty($enabled_languages) && is_array($enabled_languages)) {
@@ -42,16 +42,16 @@ class Language_switcher_widget_controller extends Base_Widget_Controller {
             return; // Don't show the language switcher, something is wrong with configuration data.
         }
 
-        $language_switcher = array();
+        $language_switcher = [];
 
         foreach ($languages as $key => $value) {
 
-            $item = array(
+            $item = [
                 'language' => $key,
                 'label' => isset($value['name']) ? $value['name'] : $key,
                 'link' => BASE_URL.$this->lang->switch_uri($key),
                 'flag' => isset($value['flag']) ? $value['flag'] : null,
-            );
+            ];
 
             if ($this->lang->current() == $key) {
                 $item['active'] = true;

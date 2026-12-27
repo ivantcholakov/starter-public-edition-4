@@ -148,12 +148,12 @@ if (!function_exists('user_agent_ie')) {
 
         if (!is_array($result)) {
 
-            $result = array(
+            $result = [
                 'is_ie' => false,
                 'ie_version' => null,
                 'is_ie_mobile' => false,
                 'ie_mobile_version' => null,
-            );
+            ];
 
             $data = user_agent();
 
@@ -193,9 +193,9 @@ if (!function_exists('user_agent_ios')) {
 
         if (!is_array($result)) {
 
-            $result = array(
+            $result = [
                 'is_ios' => false,
-            );
+            ];
 
             $data = user_agent();
 

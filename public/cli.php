@@ -10,7 +10,7 @@ if (!((PHP_SAPI == 'cli') || defined('STDIN'))) {
 // Added by Ivan Tcholakov, 04-JUN-2020.
 // A fix about the language segment for command-line interface.
 
-$languages = array('bg', 'en', 'de', 'es', 'es-419', 'fr', 'it', 'pt', 'pt-br', 'ru', 'nl', 'tr', 'sq', 'ar', 'bs', 'el', 'da', 'et', 'ga', 'is', 'lv', 'lt', 'mk', 'no', 'pl', 'ro', 'sk', 'sl', 'sr', 'uk', 'hu', 'fi', 'hr', 'cs', 'sv', 'id', 'ja', 'ko', 'fa', 'zh-cn', 'th', 'zh-tw', 'ca', 'fil', 'gu', 'km', 'ta', 'ur', 'hi', 'az');
+$languages = ['bg', 'en', 'de', 'es', 'es-419', 'fr', 'it', 'pt', 'pt-br', 'ru', 'nl', 'tr', 'sq', 'ar', 'bs', 'el', 'da', 'et', 'ga', 'is', 'lv', 'lt', 'mk', 'no', 'pl', 'ro', 'sk', 'sl', 'sr', 'uk', 'hu', 'fi', 'hr', 'cs', 'sv', 'id', 'ja', 'ko', 'fa', 'zh-cn', 'th', 'zh-tw', 'ca', 'fil', 'gu', 'km', 'ta', 'ur', 'hi', 'az'];
 $default_cli_language = 'en';
 $argv_1 = explode('/', isset($argv[1]) ? $argv[1] : '');
 

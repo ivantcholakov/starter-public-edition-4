@@ -82,6 +82,6 @@ $config['theme'] = '';
 |
 */
 
-$config['theme_locations'] = array(
+$config['theme_locations'] = [
     APPPATH.'themes/'
-);
+];

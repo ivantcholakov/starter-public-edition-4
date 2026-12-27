@@ -14,15 +14,15 @@ class Which_browser {
     protected $with_clause = false;
     protected $wb_parser_2;
 
-    public function __construct($config = array()) {
+    public function __construct($config = []) {
 
         $this->initialize($config);
     }
 
-    public function initialize($config = array()) {
+    public function initialize($config = []) {
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         $raw_info = isset($config['raw_info'])

@@ -14,7 +14,7 @@ class Refresh_controller extends Base_Controller {
         $allowed_ips = config_item('twig_http_refresh_allowed_ips');
 
         if (empty($allowed_ips)) {
-            $allowed_ips = array();
+            $allowed_ips = [];
         }
 
         $allowed = in_array($_SERVER['REMOTE_ADDR'], $allowed_ips);

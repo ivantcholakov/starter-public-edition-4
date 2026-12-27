@@ -23,6 +23,6 @@ class Tab_controller extends Base_Authenticated_Ajax_Controller {
             $this->session->set_userdata('error_logs_active_tab', $active);
         }
 
-        $this->output->set_output(json_encode(array('active' => $active)));
+        $this->output->set_output(json_encode(['active' => $active]));
     }
 }

@@ -9,7 +9,7 @@ class Footer_widget_controller extends Base_Widget_Controller {
 
     public function index() {
 
-        $data = array();
+        $data = [];
 
         $this->load->view('footer_widget', $data);
     }

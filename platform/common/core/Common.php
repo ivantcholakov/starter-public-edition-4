@@ -65,7 +65,7 @@ if ( ! function_exists('get_config'))
      * @param     array
      * @return    array
      */
-    function &get_config(Array $replace = array())
+    function &get_config(Array $replace = [])
     {
         static $config;
 
@@ -145,7 +145,7 @@ if ( ! function_exists('load_class'))
      */
     function &load_class($class, $directory = 'libraries', $param = NULL)
     {
-        static $_classes = array();
+        static $_classes = [];
 
         // Does the class exist? If so, we're done...
         if (isset($_classes[$class]))
@@ -157,7 +157,7 @@ if ( ! function_exists('load_class'))
 
         // Look for the class first in the local application/libraries folder
         // then in the native system/libraries folder
-        foreach (array(APPPATH, BASEPATH) as $path)
+        foreach ([APPPATH, BASEPATH] as $path)
         {
             if (file_exists($path.$directory.'/'.$class.'.php'))
             {
@@ -231,7 +231,7 @@ if ( ! function_exists('get_mimes'))
         {
             $_mimes = file_exists(COMMONPATH.'config/mimes.php')
                 ? include(COMMONPATH.'config/mimes.php')
-                : array();
+                : [];
 
             if (file_exists(COMMONPATH.'config/'.ENVIRONMENT.'/mimes.php'))
             {
@@ -310,7 +310,7 @@ if ( ! function_exists('_error_handler'))
         $_error->log_exception($severity, $message, $filepath, $line);
 
         // Should we display the error?
-        if (str_ireplace(array('off', 'none', 'no', 'false', 'null'), '', ini_get('display_errors')))
+        if (str_ireplace(['off', 'none', 'no', 'false', 'null'], '', ini_get('display_errors')))
         {
             $_error->show_php_error($severity, $message, $filepath, $line);
         }
@@ -403,7 +403,7 @@ if (!function_exists('esc')) {
                 return $data;
             }
 
-            if (!in_array($context, array('html', 'js', 'css', 'url', 'attr'))) {
+            if (!in_array($context, ['html', 'js', 'css', 'url', 'attr'])) {
                 throw new InvalidArgumentException('Invalid escape context provided.');
             }
 
@@ -426,7 +426,7 @@ if (!function_exists('_get_simple_twig_instance')) {
 
     function _get_simple_twig_instance($charset = null) {
 
-        static $instance = array();
+        static $instance = [];
 
         $charset = (string) $charset;
 
@@ -440,7 +440,7 @@ if (!function_exists('_get_simple_twig_instance')) {
 
             $instance[$charset] = new \Twig\Environment(
                 new \Parser_Twig_Loader_Filesystem([]),
-                array(
+                [
                     'debug' => false,
                     'charset' => $charset,
                     'strict_variables' => false,
@@ -448,7 +448,7 @@ if (!function_exists('_get_simple_twig_instance')) {
                     'cache' => false,
                     'auto_reload' => null,
                     'optimizations' => -1,
-                )
+                ]
             );
         }
 
@@ -686,7 +686,7 @@ if (!function_exists('html_attr_remove_class')) {
 // Added by Ivan Tcholakov, 03-JAN-2016.
 if (!function_exists('html_tag')) {
 
-    function html_tag($tag = null, $attributes = array(), $content = false) {
+    function html_tag($tag = null, $attributes = [], $content = false) {
 
         $tag = trim(@ (string) $tag);
 
@@ -708,7 +708,7 @@ if (!function_exists('html_tag')) {
 // Added by Ivan Tcholakov, 03-JAN-2016.
 if (!function_exists('html_tag_open')) {
 
-    function html_tag_open($tag, $attributes = array()) {
+    function html_tag_open($tag, $attributes = []) {
 
         $tag = trim(@ (string) $tag);
 

@@ -25,19 +25,19 @@ class Smileys_controller extends Playground_Base_Controller {
         $this->load->helper('smiley');  // This is needed only for calling _get_smiley_array().
         $smileys = _get_smiley_array();
 
-        $items = array();
+        $items = [];
 
         if (!empty($smileys)) {
 
             foreach ($smileys as $key => $value) {
-                $items[] = array(
+                $items[] = [
                     'key' => $key,
                     'key_escaped' => $this->_force_htmlentities($key),
                     'image_name' => $value[0],
                     'width' => $value[1],
                     'height' => $value[2],
                     'alt' => $value[3],
-                );
+                ];
             }
         }
 

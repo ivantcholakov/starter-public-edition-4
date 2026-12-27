@@ -9,17 +9,17 @@
 
 class Parser_Twig_Extension_Asset {
 
-    public static function css($asset_name, $attributes = array()) {
+    public static function css($asset_name, $attributes = []) {
 
         return css($asset_name, null, $attributes);
     }
 
-    public static function image($asset_name, $attributes = array()) {
+    public static function image($asset_name, $attributes = []) {
 
         return image($asset_name, null, $attributes);
     }
 
-    public static function js($asset_name, $attributes = array()) {
+    public static function js($asset_name, $attributes = []) {
 
         return js($asset_name, null, $attributes);
     }

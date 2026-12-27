@@ -5,9 +5,9 @@
  * @license The MIT License, http://opensource.org/licenses/MIT
  */
 
-$config['enabled_languages'] = array(
+$config['enabled_languages'] = [
     'english',
     'bulgarian',
     'french',
     'polish',
-);
+];

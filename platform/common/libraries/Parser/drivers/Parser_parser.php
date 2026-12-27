@@ -84,11 +84,11 @@ class CI_Parser_parser extends CI_Parser_driver {
 
 		// Default configuration options.
 
-		$this->config = array(
+		$this->config = [
 			'l_delim' => '{',
 			'r_delim' => '}',
 			'full_path' => FALSE,
-		);
+		];
 
 		if ($this->ci->config->load('parser_parser', TRUE, TRUE))
 		{
@@ -126,11 +126,11 @@ class CI_Parser_parser extends CI_Parser_driver {
 	 * @return	string
 	 */
 	// Modified by Ivan Tcholakov, 27-DEC-2013, JAN-2016.
-	public function parse($template, $data = array(), $return = FALSE, $options = array())
+	public function parse($template, $data = [], $return = FALSE, $options = [])
 	{
 		if (!is_array($options))
 		{
-			$options = array();
+			$options = [];
 		}
 
 		$options = array_merge($this->config, $options);
@@ -142,7 +142,7 @@ class CI_Parser_parser extends CI_Parser_driver {
 
 		if (!is_array($data))
 		{
-			$data = array();
+			$data = [];
 		}
 
 		$ci = $this->ci;
@@ -158,7 +158,7 @@ class CI_Parser_parser extends CI_Parser_driver {
 			$template = $ci->load->path($template);
 		}
 
-		$template = $ci->load->_ci_load(array('_ci_vars' => $data, '_ci_return' => true, '_ci_template_content' => (@ file_get_contents($template))));
+		$template = $ci->load->_ci_load(['_ci_vars' => $data, '_ci_return' => true, '_ci_template_content' => (@ file_get_contents($template))]);
 
 		$options['ci'] = $ci;
 		$options['is_mx'] = $is_mx;
@@ -180,11 +180,11 @@ class CI_Parser_parser extends CI_Parser_driver {
 	 * @return	string
 	 */
 	// Modified by Ivan Tcholakov, 27-DEC-2013, JAN-2016.
-	public function parse_string($template, $data = array(), $return = FALSE, $options = array())
+	public function parse_string($template, $data = [], $return = FALSE, $options = [])
 	{
 		if (!is_array($options))
 		{
-			$options = array();
+			$options = [];
 		}
 
 		$options = array_merge($this->config, $options);
@@ -196,7 +196,7 @@ class CI_Parser_parser extends CI_Parser_driver {
 
 		if (!is_array($data))
 		{
-			$data = array();
+			$data = [];
 		}
 
 		$ci = $this->ci;
@@ -227,7 +227,7 @@ class CI_Parser_parser extends CI_Parser_driver {
 	 * @return	string
 	 */
 	// Modified by Ivan Tcholakov, 27-DEC-2013, JAN-2016.
-	protected function _parse($template, $data, $return = FALSE, $options = array())
+	protected function _parse($template, $data, $return = FALSE, $options = [])
 	{
 		$ci = $options['ci'];
 		$is_mx = $options['is_mx'];
@@ -239,7 +239,7 @@ class CI_Parser_parser extends CI_Parser_driver {
 			return FALSE;
 		}
 
-		$replace = array();
+		$replace = [];
 		foreach ($data as $key => $val)
 		{
 			$replace = array_merge(
@@ -283,7 +283,7 @@ class CI_Parser_parser extends CI_Parser_driver {
 	 */
 	protected function _parse_single($key, $val, $string)
 	{
-		return array($this->l_delim.$key.$this->r_delim => (string) $val);
+		return [$this->l_delim.$key.$this->r_delim => (string) $val];
 	}
 
 	// --------------------------------------------------------------------
@@ -300,7 +300,7 @@ class CI_Parser_parser extends CI_Parser_driver {
 	 */
 	protected function _parse_pair($variable, $data, $string)
 	{
-		$replace = array();
+		$replace = [];
 		preg_match_all(
 			'#'.preg_quote($this->l_delim.$variable.$this->r_delim).'(.+?)'.preg_quote($this->l_delim.'/'.$variable.$this->r_delim).'#s',
 			$string,
@@ -313,7 +313,7 @@ class CI_Parser_parser extends CI_Parser_driver {
 			$str = '';
 			foreach ($data as $row)
 			{
-				$temp = array();
+				$temp = [];
 				foreach ($row as $key => $val)
 				{
 					if (is_array($val))

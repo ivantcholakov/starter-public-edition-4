@@ -37,7 +37,7 @@ if (!function_exists('fix_unchecked'))
 
         if (!is_array($name))
         {
-            $name = array($name);
+            $name = [$name];
         }
 
         foreach ($name as $item)

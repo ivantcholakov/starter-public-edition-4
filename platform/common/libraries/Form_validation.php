@@ -4,7 +4,7 @@ class Form_validation extends CI_Form_validation {
 
     public $CI; // See https://bitbucket.org/wiredesignz/codeigniter-modular-extensions-hmvc/wiki/Home
 
-    public function __construct($rules = array()) {
+    public function __construct($rules = []) {
 
         parent::__construct($rules);
 

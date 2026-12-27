@@ -3,7 +3,7 @@
 if (!function_exists('form_ckeditor')) {
 
     // Added by Ivan Tcholakov, 20-FEB-2016.
-    function form_ckeditor($name, $value = null, $config_name = null, $options = array(), $events = array()) {
+    function form_ckeditor($name, $value = null, $config_name = null, $options = [], $events = []) {
 
         $config_name = trim(@ (string) $config_name);
 
@@ -16,7 +16,7 @@ if (!function_exists('form_ckeditor')) {
         if (empty($config)) {
 
             // Avoid these defaults, make sure that a configuration file exists.
-            $config = array();
+            $config = [];
 
             $config['basePath'] = DEFAULT_BASE_URL.'assets/js/ckeditor/';
             $config['config']['baseHref'] = http_build_url(DEFAULT_BASE_URL.'../');
@@ -31,7 +31,7 @@ if (!function_exists('form_ckeditor')) {
             $config['config']['width'] = '';
             $config['config']['height'] = '100';
             $config['config']['resize_enabled'] = false;
-            $config['textareaAttributes'] = array('rows' => 8, 'cols' => 60);
+            $config['textareaAttributes'] = ['rows' => 8, 'cols' => 60];
 
             $config['config']['entities_latin'] = false;
             $config['config']['entities_greek'] = false;
@@ -106,7 +106,7 @@ if (!function_exists('form_per_page')) {
         $ci = get_instance();
 
         if (empty($options) || !is_array($options)) {
-            $options = array(5, 10, 20, 30, 40, 50, 100, 200, 300, 400, 500, 1000);
+            $options = [5, 10, 20, 30, 40, 50, 100, 200, 300, 400, 500, 1000];
         }
 
         $min = (int) $min;
@@ -127,7 +127,7 @@ if (!function_exists('form_per_page')) {
             $max = $min;
         }
 
-        $result_options = array();
+        $result_options = [];
 
         foreach ($options as $option) {
 
@@ -159,7 +159,7 @@ if ( ! function_exists('form_open'))
      * @param       array       a key/value pair hidden data
      * @return      string
      */
-    function form_open($action = '', $attributes = array(), $hidden = array())
+    function form_open($action = '', $attributes = [], $hidden = [])
     {
         $CI =& get_instance();
 
@@ -266,7 +266,7 @@ if ( ! function_exists('validation_errors_array'))
     {
         if (FALSE === ($OBJ =& _get_validation_object()))
         {
-            return array();
+            return [];
         }
 
         return $OBJ->error_array();
@@ -292,7 +292,7 @@ if ( ! function_exists('build_validation_message'))
 
         $line = get_instance()->lang->line('form_validation_'.$rule);
 
-        return str_replace(array('{field}', '{param}'), array($field, $param), (string) $line);
+        return str_replace(['{field}', '{param}'], [$field, $param], (string) $line);
     }
 }
 
@@ -388,11 +388,11 @@ if ( ! function_exists('form_textarea'))
      */
     function form_textarea($data = '', $value = '', $extra = '')
     {
-        $defaults = array(
+        $defaults = [
             'name' => is_array($data) ? '' : $data,
             'cols' => '40',
             'rows' => '10'
-        );
+        ];
 
         if ( ! is_array($data) OR ! isset($data['value']))
         {
@@ -421,9 +421,9 @@ if ( ! function_exists('form_dropdown'))
      * @param       mixed       $extra
      * @return      string
      */
-    function form_dropdown($data = '', $options = array(), $selected = array(), $extra = '')
+    function form_dropdown($data = '', $options = [], $selected = [], $extra = '')
     {
-        $defaults = array();
+        $defaults = [];
 
         if (is_array($data))
         {
@@ -441,11 +441,11 @@ if ( ! function_exists('form_dropdown'))
         }
         else
         {
-            $defaults = array('name' => $data);
+            $defaults = ['name' => $data];
         }
 
-        is_array($selected) OR $selected = array($selected);
-        is_array($options) OR $options = array($options);
+        is_array($selected) OR $selected = [$selected];
+        is_array($options) OR $options = [$options];
 
         // If no selected state was submitted we will attempt to set it automatically
         if (empty($selected))
@@ -454,12 +454,12 @@ if ( ! function_exists('form_dropdown'))
             {
                 if (isset($data['name'], $_POST[$data['name']]))
                 {
-                    $selected = array($_POST[$data['name']]);
+                    $selected = [$_POST[$data['name']]];
                 }
             }
             elseif (isset($_POST[$data]))
             {
-                $selected = array($_POST[$data]);
+                $selected = [$_POST[$data]];
             }
         }
 
@@ -533,7 +533,7 @@ if ( ! function_exists('form_prep'))
             return html_escape((string) $str);
         }
 
-        return str_replace(array("'", '"'), array('&#39;', '&quot;'), html_escape((string) $str));
+        return str_replace(["'", '"'], ['&#39;', '&quot;'], html_escape((string) $str));
     }
 }
 
@@ -569,7 +569,7 @@ if ( ! function_exists('set_value'))
         }
         elseif ($escape === 'attr')
         {
-            return str_replace(array("'", '"'), array('&#39;', '&quot;'), html_escape((string) $value));
+            return str_replace(["'", '"'], ['&#39;', '&quot;'], html_escape((string) $value));
         }
 
         return html_escape($value);

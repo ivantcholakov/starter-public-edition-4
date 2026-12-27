@@ -82,7 +82,7 @@ class LaravelAdministrator {
             }
 
             if (!isset($_SESSION['KCFINDER'])) {
-                $_SESSION['KCFINDER'] = array();
+                $_SESSION['KCFINDER'] = [];
             }
 
             //if this is a simple true value, user is logged in
@@ -114,7 +114,7 @@ class LaravelAdministrator {
             }
             else {
                 //clean and reset the session variable
-                $_SESSION['KCFINDER'] = array();
+                $_SESSION['KCFINDER'] = [];
             }
 
             //close the session if I started it

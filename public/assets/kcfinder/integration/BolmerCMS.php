@@ -24,7 +24,7 @@ class BolmerCMS{
             if($type=='manager'){
                 self::$authenticated = true;
                 if (!isset($_SESSION['KCFINDER'])) {
-                    $_SESSION['KCFINDER'] = array();
+                    $_SESSION['KCFINDER'] = [];
                 }
                 if(!isset($_SESSION['KCFINDER']['disabled'])) {
                     $_SESSION['KCFINDER']['disabled'] = false;

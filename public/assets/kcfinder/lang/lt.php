@@ -4,7 +4,7 @@
   * author: Paulius Leščinskas <paulius.lescinskas@gmail.com>
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Lithuanian",
     '_native' => "Lietuvių",
@@ -129,4 +129,4 @@ $lang = array(
     "Next" => "Kitas",
     "Confirmation" => "Patvirtinimas",
     "Warning" => "Įspėjimas",
-);
+];

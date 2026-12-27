@@ -16,14 +16,14 @@ class Swiper_controller extends Playground_Base_Controller {
 
     public function index() {
 
-        $images = array();
+        $images = [];
 
         for ($i = 1; $i <= 8; $i++) {
 
-            $images[] = array(
+            $images[] = [
                 'title' => 'Image '.$i,
                 'src' => image_url('lib/ihover/'.$i.'.jpg'),
-            );
+            ];
         }
 
         $title = 'Swiper Slider Test';

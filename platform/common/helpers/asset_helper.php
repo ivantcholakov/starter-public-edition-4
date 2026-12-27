@@ -28,7 +28,7 @@
 
 if (!function_exists('css')) {
 
-    function css($asset_name, $module_name = NULL, $attributes = array()) {
+    function css($asset_name, $module_name = NULL, $attributes = []) {
 
         $CI =& get_instance();
         $CI->load->library('asset');
@@ -39,7 +39,7 @@ if (!function_exists('css')) {
 
 if (!function_exists('theme_css')) {
 
-    function theme_css($asset, $attributes = array()) {
+    function theme_css($asset, $attributes = []) {
 
         return css($asset, '_theme_', $attributes);
     }
@@ -90,7 +90,7 @@ if (!function_exists('theme_css_path')) {
 
 if (!function_exists('image')) {
 
-    function image($asset_name, $module_name = NULL, $attributes = array()) {
+    function image($asset_name, $module_name = NULL, $attributes = []) {
 
         $CI =& get_instance();
         $CI->load->library('asset');
@@ -101,7 +101,7 @@ if (!function_exists('image')) {
 
 if (!function_exists('theme_image')) {
 
-    function theme_image($asset, $attributes = array()) {
+    function theme_image($asset, $attributes = []) {
 
         return image($asset, '_theme_', $attributes);
     }
@@ -152,7 +152,7 @@ if (!function_exists('theme_image_path')) {
 
 if (!function_exists('js')) {
 
-    function js($asset_name, $module_name = NULL, $attributes = array()) {
+    function js($asset_name, $module_name = NULL, $attributes = []) {
 
         $CI =& get_instance();
         $CI->load->library('asset');
@@ -163,7 +163,7 @@ if (!function_exists('js')) {
 
 if (!function_exists('theme_js')) {
 
-    function theme_js($asset, $attributes = array()) {
+    function theme_js($asset, $attributes = []) {
 
         return js($asset, '_theme_', $attributes);
     }

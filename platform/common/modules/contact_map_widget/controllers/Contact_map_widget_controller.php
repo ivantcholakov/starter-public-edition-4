@@ -23,16 +23,16 @@ class Contact_map_widget_controller extends Core_Controller {
         ;
     }
 
-    public function _remap($method, $params = array()) {
+    public function _remap($method, $params = []) {
 
         show_404();
     }
 
     public function index() {
 
-        $data = $this->settings->get(array(
+        $data = $this->settings->get([
             'contact_map',
-        ));
+        ]);
 
         $this->load->view('contact_map_widget', $data, false, 'i18n');
     }

@@ -4,7 +4,7 @@
   * author: Rostislav Sivak <rsivak@rsivak.com>
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Czech",
     '_native' => "Čeština",
@@ -129,4 +129,4 @@ $lang = array(
     "Next" => "Další",
     "Confirmation" => "Potvrzení",
     "Warning" => "Varování",
-);
+];

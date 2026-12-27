@@ -4,7 +4,7 @@
   * author: drejk1 <drejk@inmail.sk>
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Slovak",
     '_native' => "Slovenčina",
@@ -124,4 +124,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Nemôžete premenovať príponu súborov",
     "Uploading file {number} of {count}... {progress}" => "Nahrávam súbor {number} z {count}... {progress}",
     "Failed to upload {filename}!" => "Nepodarilo sa nahrať súbor {filename}!",
-);
+];

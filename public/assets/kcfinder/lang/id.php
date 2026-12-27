@@ -4,7 +4,7 @@
   * -Razi Senseio (Author)
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Indonesian",
     '_native' => "Indonesia",
@@ -124,4 +124,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "Anda tidak bisa mengubah ekstensi file!",
     "Uploading file {number} of {count}... {progress}" => "Mengunggah file {number} of {count}... {progress}",
     "Failed to upload {filename}!" => "Gagal untuk mengunggah {filename}",
-);
+];

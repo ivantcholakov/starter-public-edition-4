@@ -187,7 +187,7 @@ class Random {
         $bytes  = self::bytes($length);
 
         $pos = 0;
-        $result = array();
+        $result = [];
 
         for ($i = 0; $i < $length; $i++) {
 

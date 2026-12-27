@@ -4,7 +4,7 @@
   * author: Pavel Tzonkov <sunhater@sunhater.com>
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Bulgarian",
     '_native' => "Български",
@@ -275,4 +275,4 @@ $lang = array(
     "Uploading file {current} of {count}" => "Качване на файл {current} от общо {count}",
     "Uploaded {uploaded} of {total}" => "Качено {uploaded} от общо {total}",
     "Errors:" => "Грешки:"
-);
+];

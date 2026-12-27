@@ -152,12 +152,12 @@ if ( ! function_exists('word_wrap') && IS_UTF8_CHARSET)
         // Standardize newlines
         if (strpos($str, "\r") !== FALSE)
         {
-            $str = str_replace(array("\r\n", "\r"), "\n", $str);
+            $str = str_replace(["\r\n", "\r"], "\n", $str);
         }
 
         // If the current word is surrounded by {unwrap} tags we'll
         // strip the entire chunk and replace it with a marker.
-        $unwrap = array();
+        $unwrap = [];
         if (preg_match_all('|\{unwrap\}(.+?)\{/unwrap\}|s'.(IS_UTF8_CHARSET && PCRE_UTF8_INSTALLED ? 'u' : ''), $str, $matches))
         {
             for ($i = 0, $c = count($matches[0]); $i < $c; $i++)

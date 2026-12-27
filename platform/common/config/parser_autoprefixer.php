@@ -19,4 +19,4 @@ $config['tmp_dir'] = TMP_PATH;
 // Examples:
 // $config['browsers'] = array('last 2 versions', 'ie 6-8', 'Firefox > 20');
 // $config['browsers'] = array('> 1%', 'last 2 versions', 'Firefox ESR', 'Opera 12.1')
-$config['browsers'] = array('> 1%', 'last 2 versions', 'Firefox ESR');
+$config['browsers'] = ['> 1%', 'last 2 versions', 'Firefox ESR'];

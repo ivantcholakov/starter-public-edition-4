@@ -32,7 +32,7 @@ class Compile_controller extends Core_Controller {
         $this->tasks
             = !empty($this->config->config['tasks']) && is_array($this->config->config['tasks'])
             ? $this->config->config['tasks']
-            : array();
+            : [];
 
         $this->load->parser();
         $this->load->helper('file');

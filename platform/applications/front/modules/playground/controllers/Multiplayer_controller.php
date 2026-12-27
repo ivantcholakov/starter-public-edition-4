@@ -24,12 +24,12 @@ class Multiplayer_controller extends Playground_Base_Controller {
 
         $this->load->library('multiplayer');
 
-        $videos = array(
+        $videos = [
             'https://www.youtube.com/watch?v=NRhVcTTMlrM',
             'http://vimeo.com/60743823',
             'http://www.dailymotion.com/video/x9kdze',
             'http://vbox7.com/play:25c4115f2d',
-        );
+        ];
 
         $this->template
             ->set('multiplayer', $this->multiplayer)

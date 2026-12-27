@@ -15,7 +15,7 @@ function _common_autoloader($class) {
 
     if (!isset($locations)) {
 
-        $locations = array();
+        $locations = [];
         $autoload = null;
 
         _autoload_classes_read_config($autoload, COMMONPATH.'config/autoload_classes.php');
@@ -157,12 +157,12 @@ function _common_autoloader($class) {
 
     // PSR-0 autoloading.
 
-    if (is_file($location = APPPATH.'classes/'.str_replace(array('_', '\\'), DIRECTORY_SEPARATOR, $class).'.php')) {
+    if (is_file($location = APPPATH.'classes/'.str_replace(['_', '\\'], DIRECTORY_SEPARATOR, $class).'.php')) {
         require $location;
         return true;
     }
 
-    if (is_file($location = COMMONPATH.'classes/'.str_replace(array('_', '\\'), DIRECTORY_SEPARATOR, $class).'.php')) {
+    if (is_file($location = COMMONPATH.'classes/'.str_replace(['_', '\\'], DIRECTORY_SEPARATOR, $class).'.php')) {
         require $location;
         return true;
     }
@@ -193,7 +193,7 @@ function _autoload_classes_read_config(& $config_output, $config_file) {
         if (isset($autoload) && is_array($autoload)) {
 
             if (!isset($config_output) || !is_array($config_output)) {
-                $config_output = array();
+                $config_output = [];
             }
 
             $config_output = array_merge_recursive_distinct($config_output, $autoload);

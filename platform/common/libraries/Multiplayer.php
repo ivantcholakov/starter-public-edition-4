@@ -7,10 +7,10 @@
 
 class Multiplayer extends \Multiplayer\Multiplayer {
 
-    public function __construct($config = array()) {
+    public function __construct($config = []) {
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         parent::__construct($config);

@@ -37,8 +37,8 @@ class MX_Loader extends CI_Loader
 {
     protected $_module;
 
-    public $_ci_plugins = array();
-    public $_ci_cached_vars = array();
+    public $_ci_plugins = [];
+    public $_ci_cached_vars = [];
 
     /**
      * CORE LOAD CONSTRUCTOR
@@ -50,11 +50,11 @@ class MX_Loader extends CI_Loader
     {
         parent::__construct();
 
-        $this->_ci_library_paths = array(APPPATH, COMMONPATH, BASEPATH);
-        $this->_ci_helper_paths = array(APPPATH, COMMONPATH, BASEPATH);
-        $this->_ci_model_paths = array(APPPATH, COMMONPATH);
-        $this->_ci_view_paths = array(APPPATH.'views/' => TRUE, COMMONPATH.'views/' => TRUE);
-        $this->config->_config_paths = array(COMMONPATH, APPPATH);
+        $this->_ci_library_paths = [APPPATH, COMMONPATH, BASEPATH];
+        $this->_ci_helper_paths = [APPPATH, COMMONPATH, BASEPATH];
+        $this->_ci_model_paths = [APPPATH, COMMONPATH];
+        $this->_ci_view_paths = [APPPATH.'views/' => TRUE, COMMONPATH.'views/' => TRUE];
+        $this->config->_config_paths = [COMMONPATH, APPPATH];
     }
 
     /** Initialize the loader variables **/
@@ -84,7 +84,7 @@ class MX_Loader extends CI_Loader
             parent::initialize();
 
             /* autoload module items */
-            $this->_autoloader(array());
+            $this->_autoloader([]);
         }
 
         /* add this module path to the loader variables */
@@ -328,7 +328,7 @@ class MX_Loader extends CI_Loader
     }
 
     /** Load a module helper **/
-    public function helper($helper = array()) {
+    public function helper($helper = []) {
 
         if (is_array($helper)) {
             return $this->helpers($helper);
@@ -365,9 +365,9 @@ class MX_Loader extends CI_Loader
     }
 
     // This is a customized version of the method CI_Loader::helper().
-    protected function _ci_load_helper($helpers = array())
+    protected function _ci_load_helper($helpers = [])
     {
-        is_array($helpers) OR $helpers = array($helpers);
+        is_array($helpers) OR $helpers = [$helpers];
         foreach ($helpers as &$helper)
         {
             $filename = basename($helper);
@@ -434,7 +434,7 @@ class MX_Loader extends CI_Loader
     }
 
     /** Load an array of helpers **/
-    public function helpers($helpers = array()) {
+    public function helpers($helpers = []) {
 
         foreach ($helpers as $_helper) {
             $this->helper($_helper);
@@ -446,7 +446,7 @@ class MX_Loader extends CI_Loader
     }
 
     /** Load a module language file **/
-    public function language($langfile = array(), $idiom = '', $return = FALSE, $add_suffix = TRUE, $alt_path = '') {
+    public function language($langfile = [], $idiom = '', $return = FALSE, $add_suffix = TRUE, $alt_path = '') {
 
         // Modified by Ivan Tcholakov, 12-DEC-2013.
         // See https://github.com/EllisLab/CodeIgniter/issues/2165
@@ -801,7 +801,7 @@ class MX_Loader extends CI_Loader
         }
 
         $_alias = strtolower(basename($module));
-        CI::$APP->$_alias = Modules::load(array($module => $params));
+        CI::$APP->$_alias = Modules::load([$module => $params]);
         // Modified by Ivan Tcholakov, 12-DEC-2013.
         // See https://github.com/EllisLab/CodeIgniter/issues/2165
         //return CI::$APP->$_alias;
@@ -824,7 +824,7 @@ class MX_Loader extends CI_Loader
     /** Load a module view **/
     // Modified by Ivan Tcholakov, 27-DEC-2013.
     //public function view($view, $vars = array(), $return = FALSE) {
-    public function view($view, $vars = array(), $return = FALSE, $parsers = array()) {
+    public function view($view, $vars = [], $return = FALSE, $parsers = []) {
     //
 
         $vars = $this->_ci_prepare_view_vars($vars);
@@ -838,10 +838,10 @@ class MX_Loader extends CI_Loader
             if (!empty($options['full_path'])) {
 
                 if ($return) {
-                    return $this->_ci_load(array('_ci_path' => $view, '_ci_vars' => $vars, '_ci_return' => $return, '_ci_parsers' => $parsers));
+                    return $this->_ci_load(['_ci_path' => $view, '_ci_vars' => $vars, '_ci_return' => $return, '_ci_parsers' => $parsers]);
                 }
 
-                $this->_ci_load(array('_ci_path' => $view, '_ci_vars' => $vars, '_ci_return' => $return, '_ci_parsers' => $parsers));
+                $this->_ci_load(['_ci_path' => $view, '_ci_vars' => $vars, '_ci_return' => $return, '_ci_parsers' => $parsers]);
 
                 return $this;
             }
@@ -852,7 +852,7 @@ class MX_Loader extends CI_Loader
 
         if ($path !== FALSE) {
 
-            $this->_ci_view_paths = array($path => TRUE) + $this->_ci_view_paths;
+            $this->_ci_view_paths = [$path => TRUE] + $this->_ci_view_paths;
             $view = $_view;
         }
 
@@ -862,10 +862,10 @@ class MX_Loader extends CI_Loader
         //return $this->_ci_load(array('_ci_view' => $view, '_ci_vars' => $this->_ci_object_to_array($vars), '_ci_return' => $return));
 
         if ($return) {
-            return $this->_ci_load(array('_ci_view' => $view, '_ci_vars' => $vars, '_ci_return' => $return, '_ci_parsers' => $parsers));
+            return $this->_ci_load(['_ci_view' => $view, '_ci_vars' => $vars, '_ci_return' => $return, '_ci_parsers' => $parsers]);
         }
 
-        $this->_ci_load(array('_ci_view' => $view, '_ci_vars' => $vars, '_ci_return' => $return, '_ci_parsers' => $parsers));
+        $this->_ci_load(['_ci_view' => $view, '_ci_vars' => $vars, '_ci_return' => $return, '_ci_parsers' => $parsers]);
 
         return $this;
         //
@@ -918,7 +918,7 @@ class MX_Loader extends CI_Loader
     {
         if (is_string($vars))
         {
-            $vars = array($vars => $val);
+            $vars = [$vars => $val];
         }
 
         // Modified by Ivan Tcholakov, 14-JAN-2016.
@@ -952,11 +952,11 @@ class MX_Loader extends CI_Loader
 
         if (!empty($params) && is_array($params))
         {
-            $params = array_merge($params, array('parser_driver' => $driver));
+            $params = array_merge($params, ['parser_driver' => $driver]);
         }
         else
         {
-            $params = array('parser_driver' => $driver);
+            $params = ['parser_driver' => $driver];
         }
 
         if (!isset($object_name) || $object_name == '')
@@ -977,7 +977,7 @@ class MX_Loader extends CI_Loader
         list($path, $_view) = Modules::find($view, $this->_module, 'views/');
 
         if ($path !== FALSE) {
-            $this->_ci_view_paths = array($path => TRUE) + $this->_ci_view_paths;
+            $this->_ci_view_paths = [$path => TRUE] + $this->_ci_view_paths;
             $view = $_view;
         }
 
@@ -1015,8 +1015,8 @@ class MX_Loader extends CI_Loader
 
         $base = trim((string) $base, '/');
 
-        $paths = array();
-        $result = array();
+        $paths = [];
+        $result = [];
 
         $ci = & get_instance();
 
@@ -1088,7 +1088,7 @@ class MX_Loader extends CI_Loader
 
     public function _ci_load($_ci_data) {
 
-        foreach (array('_ci_view', '_ci_vars', '_ci_path', '_ci_return', '_ci_parsers', '_ci_template_content') as $_ci_val) {
+        foreach (['_ci_view', '_ci_vars', '_ci_path', '_ci_return', '_ci_parsers', '_ci_template_content'] as $_ci_val) {
             $$_ci_val = isset($_ci_data[$_ci_val]) ? $_ci_data[$_ci_val] : null;
         }
 
@@ -1163,18 +1163,18 @@ class MX_Loader extends CI_Loader
             if ($_ci_parser != '' && $_ci_parsers[0]['parser'] != $_ci_parser) {
 
                 if (CI::$APP->parser->has_file_extension($_ci_parsers[0]['parser']) && CI::$APP->parser->has_file_extension($_ci_parser)) {
-                    $_ci_parsers[0] = array('parser' => $_ci_parser, 'options' => array());
+                    $_ci_parsers[0] = ['parser' => $_ci_parser, 'options' => []];
                 } else {
-                    array_unshift($_ci_parsers, array('parser' => $_ci_parser, 'options' => array()));
+                    array_unshift($_ci_parsers, ['parser' => $_ci_parser, 'options' => []]);
                 }
             }
 
         } else {
 
-            $_ci_parsers = array();
+            $_ci_parsers = [];
 
             if ($_ci_parser != '') {
-                $_ci_parsers[] = array('parser' => $_ci_parser, 'options' => array());
+                $_ci_parsers[] = ['parser' => $_ci_parser, 'options' => []];
             }
         }
         //
@@ -1197,7 +1197,7 @@ class MX_Loader extends CI_Loader
             // This conditional branch has been added by Ivan Tcholakov, 27-DEC-2013, 16-JAN-2016.
 
             if (!isset($_ci_vars)) {
-                $_ci_vars = array();
+                $_ci_vars = [];
             }
 
             $_ci_parser = array_shift($_ci_parsers);
@@ -1295,7 +1295,7 @@ class MX_Loader extends CI_Loader
         }
 
         /* autoload helpers, languages */
-        foreach (array('helper', 'language') as $type) {
+        foreach (['helper', 'language'] as $type) {
 
             if (isset($autoload[$type])) {
 
@@ -1318,7 +1318,7 @@ class MX_Loader extends CI_Loader
                 }
 
                 $this->database($db['params'], FALSE, $db['active_record']);
-                $autoload['libraries'] = array_diff($autoload['libraries'], array('database'));
+                $autoload['libraries'] = array_diff($autoload['libraries'], ['database']);
             }
 
             /* autoload libraries */
@@ -1689,7 +1689,7 @@ class MX_Loader extends CI_Loader
         }
 
         // Autoload helpers and languages
-        foreach (array('helper', 'language') as $type)
+        foreach (['helper', 'language'] as $type)
         {
             if (isset($autoload[$type]) && count($autoload[$type]) > 0)
             {
@@ -1710,7 +1710,7 @@ class MX_Loader extends CI_Loader
             if (in_array('database', $autoload['libraries']))
             {
                 $this->database();
-                $autoload['libraries'] = array_diff($autoload['libraries'], array('database'));
+                $autoload['libraries'] = array_diff($autoload['libraries'], ['database']);
             }
 
             // Load all other libraries
@@ -1744,7 +1744,7 @@ class MX_Loader extends CI_Loader
             if (isset($autoload) && is_array($autoload)) {
 
                 if (!isset($config_output) || !is_array($config_output)) {
-                    $config_output = array();
+                    $config_output = [];
                 }
 
                 $config_output = array_merge_recursive_distinct($config_output, $autoload);

@@ -52,7 +52,7 @@ INSERT INTO `users` (`id`, `username`, `password`, `email`, `group_id`, `first_n
 class Users extends Core_Model {
 
     protected $check_for_existing_fields = true;
-    public $protected_attributes = array('id');
+    public $protected_attributes = ['id'];
 
     protected $_table = 'users';
     protected $return_type = 'array';
@@ -263,7 +263,7 @@ class Users extends Core_Model {
 
     public function change_password($id, $password) {
 
-        $this->skip_observers()->update((int) $id, array('password' => $this->protect_password($password)));
+        $this->skip_observers()->update((int) $id, ['password' => $this->protect_password($password)]);
     }
 
     protected function store_password($data) {
@@ -282,12 +282,12 @@ class Users extends Core_Model {
 
     public function set_verified($id) {
 
-        $this->skip_observers()->update((int) $id, array('verified_at' => date('Y-m-d H:i:s')));
+        $this->skip_observers()->update((int) $id, ['verified_at' => date('Y-m-d H:i:s')]);
     }
 
     public function unset_verified($id) {
 
-        $this->skip_observers()->update((int) $id, array('verified_at' => null));
+        $this->skip_observers()->update((int) $id, ['verified_at' => null]);
     }
 
     /**

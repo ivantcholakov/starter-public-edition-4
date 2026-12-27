@@ -18,8 +18,8 @@ class Curl {
     protected $response = '';       // Contains the cURL response for debug
     protected $session;             // Contains the cURL handler for a session
     protected $url;                 // URL of the session
-    protected $options = array();   // Populates curl_setopt_array
-    protected $headers = array();   // Populates extra HTTP headers
+    protected $options = [];   // Populates curl_setopt_array
+    protected $headers = [];   // Populates extra HTTP headers
     public $error_code;             // Error code returned as an int
     public $error_string;           // Error message returned as a string
     public $info;                   // Returned after request (elapsed time, etc)
@@ -40,12 +40,12 @@ class Curl {
 
     public function __call($method, $arguments)
     {
-        if (in_array($method, array('simple_get', 'simple_post', 'simple_put', 'simple_delete', 'simple_patch')))
+        if (in_array($method, ['simple_get', 'simple_post', 'simple_put', 'simple_delete', 'simple_patch']))
         {
             // Take off the "simple_" and past get/post/put/delete/patch to _simple_call
             $verb = str_replace('simple_', '', $method);
             array_unshift($arguments, $verb);
-            return call_user_func_array(array($this, '_simple_call'), $arguments);
+            return call_user_func_array([$this, '_simple_call'], $arguments);
         }
     }
 
@@ -54,7 +54,7 @@ class Curl {
      * Using these methods you can make a quick and easy cURL call with one line.
      * ================================================================================= */
 
-    public function _simple_call($method, $url, $params = array(), $options = array())
+    public function _simple_call($method, $url, $params = [], $options = [])
     {
         // Get acts differently, as it doesnt accept parameters in the same way
         if ($method === 'get')
@@ -121,7 +121,7 @@ class Curl {
     }
     //
 
-    public function post($params = array(), $options = array())
+    public function post($params = [], $options = [])
     {
         // If its an array (instead of a query string) then format it correctly
         if (is_array($params))
@@ -140,7 +140,7 @@ class Curl {
         return $this;
     }
 
-    public function put($params = array(), $options = array())
+    public function put($params = [], $options = [])
     {
         // If its an array (instead of a query string) then format it correctly
         if (is_array($params))
@@ -155,12 +155,12 @@ class Curl {
         $this->option(CURLOPT_POSTFIELDS, $params);
 
         // Override method, I think this overrides $_POST with PUT data but... we'll see eh?
-        $this->option(CURLOPT_HTTPHEADER, array('X-HTTP-Method-Override: PUT'));
+        $this->option(CURLOPT_HTTPHEADER, ['X-HTTP-Method-Override: PUT']);
 
         return $this;
     }
 
-    public function patch($params = array(), $options = array())
+    public function patch($params = [], $options = [])
     {
         // If its an array (instead of a query string) then format it correctly
         if (is_array($params))
@@ -175,12 +175,12 @@ class Curl {
         $this->option(CURLOPT_POSTFIELDS, $params);
 
         // Override method, I think this overrides $_POST with PATCH data but... we'll see eh?
-        $this->option(CURLOPT_HTTPHEADER, array('X-HTTP-Method-Override: PATCH'));
+        $this->option(CURLOPT_HTTPHEADER, ['X-HTTP-Method-Override: PATCH']);
 
         return $this;
     }
 
-    public function delete($params, $options = array())
+    public function delete($params, $options = [])
     {
         // If its an array (instead of a query string) then format it correctly
         if (is_array($params))
@@ -198,7 +198,7 @@ class Curl {
         return $this;
     }
 
-    public function set_cookies($params = array())
+    public function set_cookies($params = [])
     {
         if (is_array($params))
         {
@@ -260,7 +260,7 @@ class Curl {
         return $this;
     }
 
-    public function options($options = array())
+    public function options($options = [])
     {
         // Merge options in with the rest - done as array_merge() does not overwrite numeric keys
         foreach ($options as $option_code => $option_value)
@@ -400,16 +400,16 @@ class Curl {
 
     public function debug_request()
     {
-        return array(
+        return [
             'url' => $this->url
-        );
+        ];
     }
 
     public function set_defaults()
     {
         $this->response = '';
-        $this->headers = array();
-        $this->options = array();
+        $this->headers = [];
+        $this->options = [];
         $this->error_code = NULL;
         $this->error_string = '';
         $this->session = NULL;

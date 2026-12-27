@@ -122,7 +122,7 @@ class Core_Lang extends MX_Lang {
             {
                 $format = substr($string, $offset, $pos_tag_end - $offset);
 
-                $matches = array();
+                $matches = [];
                 // Check for value of 'format' attribute and explode it into $format_values.
                 preg_match('/' . $replacement_attr . '="([^"]*)"/', $format, $matches);
                 if (isset($matches[1]))
@@ -153,7 +153,7 @@ class Core_Lang extends MX_Lang {
         // i18n:placeholder
         $string = preg_replace_callback(
             '/i18n:(title|alt|placeholder|value|data\-content)(\s*=\s*["\'])([^"\']+)(["\'])/im',
-            array($this, '_parse_i18n_attributes_callback'),
+            [$this, '_parse_i18n_attributes_callback'],
             $string
         );
         //
@@ -223,7 +223,7 @@ class Core_Lang extends MX_Lang {
                         $langfileToRemove .= '.php';
                     }
 
-                    $this->is_loaded = array_diff($this->is_loaded, array($langfileToRemove));
+                    $this->is_loaded = array_diff($this->is_loaded, [$langfileToRemove]);
                 }
             }
         }
@@ -516,7 +516,7 @@ class Core_Lang extends MX_Lang {
             return $codes;
         }
 
-        $codes = array();
+        $codes = [];
 
         foreach ($this->all_keys() as $key) {
             $codes[] = $this->code($key);
@@ -574,7 +574,7 @@ class Core_Lang extends MX_Lang {
             return $codes;
         }
 
-        $codes = array();
+        $codes = [];
 
         foreach ($this->active_keys() as $key) {
             $codes[] = $this->code($key);
@@ -592,7 +592,7 @@ class Core_Lang extends MX_Lang {
             return $result;
         }
 
-        $result = array();
+        $result = [];
 
         foreach ($this->active_keys() as $key) {
             $result[$key] = $this->code($key);

@@ -4,7 +4,7 @@
   * Sig: 1f4f9aee887c97f618c19a82040a4dad
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Hebrew",
     '_native' => "עברית",
@@ -124,4 +124,4 @@ $lang = array(
     "You cannot rename the extension of files!" => "לא ניתו לערוך סיומות קבצים!",
     "Uploading file {number} of {count}... {progress}" => "מעלה קובץ {number} מתוך {count}... {progress}",
     "Failed to upload {filename}!" => "העלאת הקובץ נכשלה!",
-);
+];

@@ -34,13 +34,13 @@ class Admin_mode_controller extends Playground_Base_Controller {
         $content .= '{{ widget(\'contact_info_widget\') }}';
         $content .= '<br />';
 
-        $validation_rules = array(
-            array(
+        $validation_rules = [
+            [
                 'field' => 'content',
                 'label' => 'Content',
                 'rules' => 'html_filter_admin'
-            )
-        );
+            ]
+        ];
 
         $this->form_validation->set_rules($validation_rules);
 

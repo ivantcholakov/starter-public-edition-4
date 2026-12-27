@@ -18,23 +18,23 @@ class Login_controller extends Base_Controller {
 
         $this->load->library('form_validation');
 
-        $login_rules = array(
-            array(
+        $login_rules = [
+            [
                 'field' => 'username',
                 'label' => $this->lang->line('ui_username').' / '.'E-mail',
                 'rules' => 'nohtml|trim|max_length[256]|required'
-            ),
-            array(
+            ],
+            [
                 'field' => 'password',
                 'label' => 'lang:ui_password',
                 'rules' => 'nohtml|trim|max_length[256]|required'
-            ),
-            array(
+            ],
+            [
                 'field' => 'captcha',
                 'label' => 'Captcha',
                 'rules' => 'nohtml|trim|max_length[256]|callback__captcha'
-            ),
-        );
+            ],
+        ];
 
         $this->form_validation->set_rules($login_rules);
 

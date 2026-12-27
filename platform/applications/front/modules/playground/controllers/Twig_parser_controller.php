@@ -20,7 +20,7 @@ class Twig_parser_controller extends Playground_Base_Controller {
 
         $this->template
             ->append_title($title)
-            ->set_breadcrumb($title, http_build_url(site_url('playground/twig-parser'), array('query' => http_build_query(array('q_1' => 'query_param_1', 'q_2' => 'query_param_2')))));
+            ->set_breadcrumb($title, http_build_url(site_url('playground/twig-parser'), ['query' => http_build_query(['q_1' => 'query_param_1', 'q_2' => 'query_param_2'])]));
 
         $this->registry->set('nav', 'playground/twig');
     }
@@ -44,18 +44,18 @@ class Twig_parser_controller extends Playground_Base_Controller {
         $twig_test_name = 'test.html.twig';
         $twig_test_path = $this->load->path($twig_test_name);
         $twig_test_source = @ (string) file_get_contents($twig_test_path);
-        $twig_test_1 = $this->parser->parse_string($twig_test_source, array(), true, array('twig' => array('debug' => true)));
-        $twig_test_2 = $this->load->view($twig_test_name, array(), true);
+        $twig_test_1 = $this->parser->parse_string($twig_test_source, [], true, ['twig' => ['debug' => true]]);
+        $twig_test_2 = $this->load->view($twig_test_name, [], true);
 
         $this->template
             ->set('br', '<br />')
             ->set('hr', '<hr />')
             ->set('name', 'John')
-            ->set('array_1', array('one', 'two', 'three'))
-            ->set('array_2', array('one', 'two', 'three', array('four', 'five')))
+            ->set('array_1', ['one', 'two', 'three'])
+            ->set('array_2', ['one', 'two', 'three', ['four', 'five']])
             ->set('string_123', 'one, two, three')
             ->set('string_empty', '')
-            ->set('json_123', json_encode(array('one', 'two', 'three')))
+            ->set('json_123', json_encode(['one', 'two', 'three']))
             ->set('very_long_text', 'Very long text. Very long text. Very long text. Very long text.')
             ->set('value_0', 0)
             ->set('value_1', 1)
@@ -64,7 +64,7 @@ class Twig_parser_controller extends Playground_Base_Controller {
             ->set('boolean_true', true)
             ->set('value_null', null)
             ->set('string_10', '10')
-            ->set('object_123', (object) array('one', 'two', 'three'))
+            ->set('object_123', (object) ['one', 'two', 'three'])
             ->set('float_value', 250.5)
             ->set('dog', "I'll \"walk\" the <b>dog</b> now.")
             ->set('dog_entities', htmlentities("I'll \"walk\" the <b>dog</b> now.", ENT_QUOTES, 'UTF-8'))
@@ -75,7 +75,7 @@ class Twig_parser_controller extends Playground_Base_Controller {
             ->set('string_markdown', 'Formatted **text**')
             ->set('string_textile', 'Formatted _text_')
             ->set('dangerous_value', 'A dangerous value <script>alert("Hi, I am dangerous.")</script>')
-            ->set('my_blog', array('posts' => array(array('title' => 'Blog Post One'), array('title' => 'Blog Post Two'))))
+            ->set('my_blog', ['posts' => [['title' => 'Blog Post One'], ['title' => 'Blog Post Two']]])
             ->set('twig_test_name', $twig_test_name)
             ->set('twig_test_source', $twig_test_source)
             ->set('twig_test_1', $twig_test_1)
@@ -84,7 +84,7 @@ class Twig_parser_controller extends Playground_Base_Controller {
             ->set_partial('twig_partial', 'twig_partial')
             ->set_metadata('description', 'Twig parser testing page')
             ->set_metadata('keywords', 'CodeIgniter Twig Template Parser')
-            ->enable_parser_body(array('twig' => array('debug' => true)))
+            ->enable_parser_body(['twig' => ['debug' => true]])
             ->build('twig_parser');
     }
 
@@ -97,7 +97,7 @@ class Twig_parser_controller extends Playground_Base_Controller {
         foreach ($items as & $item) {
 
             $values = explode(';', $item);
-            $item = (array('code' => $values[0], 'name' => $values[1]));
+            $item = (['code' => $values[0], 'name' => $values[1]]);
         }
 
         return $items;

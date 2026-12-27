@@ -14,14 +14,14 @@ class Feedback_messages_widget_controller extends Base_Widget_Controller {
     // 'full_width' - TRUE (default) - width 100%, FALSE - width that fits to the content, centered box.
     // 'with_javascript' - TRUE (default)/FALSE, whether to include a typical JavaScript for message manipulations.
 
-    public function index($data = array()) {
+    public function index($data = []) {
 
         if (is_object($data)) {
             $data = get_object_vars($data);
         }
 
         if (empty($data)) {
-            $data = array();
+            $data = [];
         }
 
         if (!is_array($data)) {
@@ -29,9 +29,9 @@ class Feedback_messages_widget_controller extends Base_Widget_Controller {
             $data = (string) $data;
 
             if ($data != '') {
-                $data = array('feedback_message_id' => $data);
+                $data = ['feedback_message_id' => $data];
             } else {
-                $data = array();
+                $data = [];
             }
         }
 

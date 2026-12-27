@@ -281,7 +281,7 @@ class Current_user extends CI_Model {
             return $this->login_failed(LOGIN_NO_PASSWORD_MATCH);
         }
 
-        Events::trigger('before_user_login', array('id' => $id));
+        Events::trigger('before_user_login', ['id' => $id]);
 
         $result = $this->login_by_id($id);
 
@@ -313,7 +313,7 @@ class Current_user extends CI_Model {
 
         $id = (int) $id;
 
-        Events::trigger('before_user_login_by_id', array('id' => $id));
+        Events::trigger('before_user_login_by_id', ['id' => $id]);
 
         $this->assign(null);
         $this->last_login_error = LOGIN_NO_ERROR;
@@ -357,7 +357,7 @@ class Current_user extends CI_Model {
             return $this->login_failed(LOGIN_NO_USER_FOUND);
         }
 
-        $this->users->skip_observers()->update($id, array('previous_login_at' => $user['last_login_at'], 'last_login_at' => date('Y-m-d H:i:s')));
+        $this->users->skip_observers()->update($id, ['previous_login_at' => $user['last_login_at'], 'last_login_at' => date('Y-m-d H:i:s')]);
 
         if (!$this->refresh()) {
             return $this->login_failed(LOGIN_NO_USER_FOUND);
@@ -377,7 +377,7 @@ class Current_user extends CI_Model {
         $this->set_authentication_method(AUTHENTICATION_NONE);
         $this->delete_autologin();
 
-        Events::trigger('user_login_failure', array('error' => $this->last_login_error));
+        Events::trigger('user_login_failure', ['error' => $this->last_login_error]);
 
         return false;
     }
@@ -497,7 +497,7 @@ class Current_user extends CI_Model {
     public function is_group_member($group_ids) {
 
         if (!is_array($group_ids)) {
-            $group_ids = array($group_ids);
+            $group_ids = [$group_ids];
         }
 
         $group_id = isset($this->data['group_id']) ? (int) $this->data['group_id'] : null;

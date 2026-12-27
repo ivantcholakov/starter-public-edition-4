@@ -214,7 +214,7 @@ abstract class CI_DB_driver {
 	 * @see	CI_DB_driver::$save_queries
 	 * @var	string[]
 	 */
-	public $queries			= array();
+	public $queries			= [];
 
 	/**
 	 * Query times
@@ -223,7 +223,7 @@ abstract class CI_DB_driver {
 	 *
 	 * @var	array
 	 */
-	public $query_times		= array();
+	public $query_times		= [];
 
 	/**
 	 * Data cache
@@ -232,7 +232,7 @@ abstract class CI_DB_driver {
 	 *
 	 * @var	array
 	 */
-	public $data_cache		= array();
+	public $data_cache		= [];
 
 	/**
 	 * Transaction enabled flag
@@ -316,7 +316,7 @@ abstract class CI_DB_driver {
 	 *
 	 * @var	string[]
 	 */
-	protected $_reserved_identifiers	= array('*');
+	protected $_reserved_identifiers	= ['*'];
 
 	/**
 	 * Identifier escape character
@@ -344,7 +344,7 @@ abstract class CI_DB_driver {
 	 *
 	 * @var	array
 	 */
-	protected $_random_keyword = array('RAND()', 'RAND(%d)');
+	protected $_random_keyword = ['RAND()', 'RAND(%d)'];
 
 	/**
 	 * COUNT string
@@ -513,7 +513,7 @@ abstract class CI_DB_driver {
 	 */
 	public function error()
 	{
-		return array('code' => NULL, 'message' => NULL);
+		return ['code' => NULL, 'message' => NULL];
 	}
 
 	// --------------------------------------------------------------------
@@ -690,7 +690,7 @@ abstract class CI_DB_driver {
 				}
 
 				// Display errors
-				return $this->display_error(array('Error Number: '.$error['code'], $error['message'], $sql));
+				return $this->display_error(['Error Number: '.$error['code'], $error['message'], $sql]);
 			}
 
 			return FALSE;
@@ -1029,7 +1029,7 @@ abstract class CI_DB_driver {
 		}
 		elseif ( ! is_array($binds))
 		{
-			$binds = array($binds);
+			$binds = [$binds];
 			$bind_count = 1;
 		}
 		else
@@ -1142,7 +1142,7 @@ abstract class CI_DB_driver {
 	{
 		if (is_array($str))
 		{
-			$str = array_map(array(&$this, 'escape'), $str);
+			$str = array_map([&$this, 'escape'], $str);
 			return $str;
 		}
 		elseif (is_string($str) OR (is_object($str) && method_exists($str, '__toString')))
@@ -1188,8 +1188,8 @@ abstract class CI_DB_driver {
 		if ($like === TRUE)
 		{
 			return str_replace(
-				array($this->_like_escape_chr, '%', '_'),
-				array($this->_like_escape_chr.$this->_like_escape_chr, $this->_like_escape_chr.'%', $this->_like_escape_chr.'_'),
+				[$this->_like_escape_chr, '%', '_'],
+				[$this->_like_escape_chr.$this->_like_escape_chr, $this->_like_escape_chr.'%', $this->_like_escape_chr.'_'],
 				$str
 			);
 		}
@@ -1293,7 +1293,7 @@ abstract class CI_DB_driver {
 			return ($this->db_debug) ? $this->display_error('db_unsupported_function') : FALSE;
 		}
 
-		$this->data_cache['table_names'] = array();
+		$this->data_cache['table_names'] = [];
 		$query = $this->query($sql);
 
 		foreach ($query->result_array() as $row)
@@ -1356,7 +1356,7 @@ abstract class CI_DB_driver {
 		}
 
 		$query = $this->query($sql);
-		$fields = array();
+		$fields = [];
 
 		foreach ($query->result_array() as $row)
 		{
@@ -1443,18 +1443,18 @@ abstract class CI_DB_driver {
 			return $item;
 		}
 
-		static $preg_ec = array();
+		static $preg_ec = [];
 
 		if (empty($preg_ec))
 		{
 			if (is_array($this->_escape_char))
 			{
-				$preg_ec = array(
+				$preg_ec = [
 					preg_quote($this->_escape_char[0], '/'),
 					preg_quote($this->_escape_char[1], '/'),
 					$this->_escape_char[0],
 					$this->_escape_char[1]
-				);
+				];
 			}
 			else
 			{
@@ -1485,7 +1485,7 @@ abstract class CI_DB_driver {
 	 */
 	public function insert_string($table, $data)
 	{
-		$fields = $values = array();
+		$fields = $values = [];
 
 		foreach ($data as $key => $val)
 		{
@@ -1532,7 +1532,7 @@ abstract class CI_DB_driver {
 
 		$this->where($where);
 
-		$fields = array();
+		$fields = [];
 		foreach ($data as $key => $val)
 		{
 			$fields[$this->protect_identifiers($key)] = $this->escape($val);
@@ -1597,7 +1597,7 @@ abstract class CI_DB_driver {
 			$_les = ($this->_like_escape_str !== '')
 				? '\s+'.preg_quote(trim(sprintf($this->_like_escape_str, $this->_like_escape_chr)), '/')
 				: '';
-			$_operators = array(
+			$_operators = [
 				'\s*(?:<|>|!)?=\s*',             // =, <=, >=, !=
 				'\s*<>?\s*',                     // <, <>
 				'\s*>\s*',                       // >
@@ -1611,7 +1611,7 @@ abstract class CI_DB_driver {
 				'\s+NOT IN\s*\(.*\)',        // NOT IN (list)
 				'\s+LIKE\s+\S.*('.$_les.')?',    // LIKE 'expr'[ ESCAPE '%s']
 				'\s+NOT LIKE\s+\S.*('.$_les.')?' // NOT LIKE 'expr'[ ESCAPE '%s']
-			);
+			];
 
 		}
 
@@ -1806,7 +1806,7 @@ abstract class CI_DB_driver {
 		}
 		else
 		{
-			$message = is_array($error) ? $error : array(str_replace('%s', $swap, $LANG->line($error)));
+			$message = is_array($error) ? $error : [str_replace('%s', $swap, $LANG->line($error))];
 		}
 
 		// Find the most likely culprit of the error by going through
@@ -1833,7 +1833,7 @@ abstract class CI_DB_driver {
 					// Modified by Ivan Tcholakov, 25-DEC-2013.
 					// See https://github.com/ivantcholakov/starter-public-edition-4/issues/5
 					//$message[] = 'Filename: '.str_replace(array(APPPATH, BASEPATH), '', $call['file']);
-					$message[] = 'Filename: '.str_replace(array(APPPATH, COMMONPATH, BASEPATH), '', $call['file']);
+					$message[] = 'Filename: '.str_replace([APPPATH, COMMONPATH, BASEPATH], '', $call['file']);
 					//
 					$message[] = 'Line Number: '.$call['line'];
 					break;
@@ -1883,7 +1883,7 @@ abstract class CI_DB_driver {
 
 		if (is_array($item))
 		{
-			$escaped_array = array();
+			$escaped_array = [];
 			foreach ($item as $k => $v)
 			{
 				$escaped_array[$this->protect_identifiers($k)] = $this->protect_identifiers($v, $prefix_single, $protect_identifiers, $field_exists);

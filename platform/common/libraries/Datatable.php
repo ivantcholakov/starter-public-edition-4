@@ -190,7 +190,7 @@ class Datatable {
                 $t = $this->db->table();
                 $primary_key = $this->db->primary_key();
 
-                $ids = array();
+                $ids = [];
                 $items = $this->db->select("$t.$primary_key")->as_array()->find();
 
                 if (!empty($items)) {
@@ -198,7 +198,7 @@ class Datatable {
                     foreach ($items as $item) {
 
                         $id = (int) $item[$primary_key];
-                        $ids = array_merge($ids, array($id), $this->db->get_parents($id));
+                        $ids = array_merge($ids, [$id], $this->db->get_parents($id));
                     }
                 }
 
@@ -211,9 +211,9 @@ class Datatable {
                     $this->set_limit()->set_order();
 
                     if (empty($select)) {
-                        $data = $this->db->get_tree_list(null, '', array("$t.$primary_key", $ids));
+                        $data = $this->db->get_tree_list(null, '', ["$t.$primary_key", $ids]);
                     } else {
-                        $data = $this->db->get_tree_list(null, $select, array("$t.$primary_key", $ids));
+                        $data = $this->db->get_tree_list(null, $select, ["$t.$primary_key", $ids]);
                     }
 
                     $recordsTotal = $this->db->get_last_tree_list_total_count();
@@ -221,7 +221,7 @@ class Datatable {
                 } else {
 
                     $this->db->reset_query();
-                    $data = array();
+                    $data = [];
                     $recordsTotal = 0;
                 }
             }
@@ -230,12 +230,12 @@ class Datatable {
         // Ivan: Strange, the table works fine when $recordsFiltered = $recordsTotal
         $recordsFiltered = $recordsTotal;
 
-        $result = array(
+        $result = [
             'draw'            => isset($this->request['draw']) ? (int) $this->request['draw'] : 0,
             'recordsTotal'    => $recordsTotal,
             'recordsFiltered' => $recordsFiltered,
             'data'            => $this->data_output($data)
-        );
+        ];
 
         $this->clear();
 
@@ -808,11 +808,11 @@ class Datatable {
 
     protected function data_output (& $data) {
 
-        $out = array();
+        $out = [];
 
         for ($i = 0, $ien = count($data); $i < $ien; $i++) {
 
-            $row = array();
+            $row = [];
 
             for ($j = 0, $jen = count($this->columns); $j < $jen; $j++) {
 
@@ -853,7 +853,7 @@ class Datatable {
      */
     protected function pluck($a, $prop) {
 
-        $out = array();
+        $out = [];
 
         for ($i = 0, $len = count($a); $i < $len; $i++) {
 

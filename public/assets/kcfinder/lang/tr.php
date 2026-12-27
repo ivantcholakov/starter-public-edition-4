@@ -4,7 +4,7 @@
   * translation by: Kursad Olmez <kursad.olmez@gmail.com>
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Turkish",
     '_native' => "Türkçe",
@@ -129,4 +129,4 @@ $lang = array(
     "Next" => "Sonraki",
     "Confirmation" => "Onay",
     "Warning" => "Uyarı",
-);
+];

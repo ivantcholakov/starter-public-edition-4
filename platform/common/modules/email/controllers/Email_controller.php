@@ -16,7 +16,7 @@ class Email_controller extends Core_Controller {
         $this->load->library('registry');
     }
 
-    public function _remap($method, $params = array()) {
+    public function _remap($method, $params = []) {
 
         show_404();
     }
@@ -31,10 +31,10 @@ class Email_controller extends Core_Controller {
      *                                      'attach' (array of file names).
      * @return      boolean                 TRUE on success, FALSE on failure
      */
-    public function index($data = array()) {
+    public function index($data = []) {
 
         if (!is_array($data)) {
-            $data = array();
+            $data = [];
         }
 
         $this->registry->delete('email_debugger');
@@ -42,7 +42,7 @@ class Email_controller extends Core_Controller {
         $settings = get_email_settings();
 
         if (!is_array($settings)) {
-            $settings = array();
+            $settings = [];
         }
 
         $settings = array_replace($settings, $data);
@@ -117,9 +117,9 @@ class Email_controller extends Core_Controller {
         if (!is_array($cc_email)) {
 
             if ($cc_email != '') {
-                $cc_email = array($cc_email);
+                $cc_email = [$cc_email];
             } else {
-                $cc_email = array();
+                $cc_email = [];
             }
         }
 
@@ -128,9 +128,9 @@ class Email_controller extends Core_Controller {
             if (!is_array($data['cc'])) {
 
                 if ($data['cc'] != '') {
-                    $cc = array($data['cc']);
+                    $cc = [$data['cc']];
                 } else {
-                    $cc = array();
+                    $cc = [];
                 }
 
             } else {
@@ -148,9 +148,9 @@ class Email_controller extends Core_Controller {
         if (!is_array($bcc_email)) {
 
             if ($bcc_email != '') {
-                $bcc_email = array($bcc_email);
+                $bcc_email = [$bcc_email];
             } else {
-                $bcc_email = array();
+                $bcc_email = [];
             }
         }
 
@@ -159,9 +159,9 @@ class Email_controller extends Core_Controller {
             if (!is_array($data['bcc'])) {
 
                 if ($data['bcc'] != '') {
-                    $bcc = array($data['bcc']);
+                    $bcc = [$data['bcc']];
                 } else {
-                    $bcc = array();
+                    $bcc = [];
                 }
 
             } else {
@@ -199,13 +199,13 @@ class Email_controller extends Core_Controller {
             if (isset($data['attach'])) {
 
                 if (!is_array($data['attach'])) {
-                    $data['attach'] = array((string) $data['attach']);
+                    $data['attach'] = [(string) $data['attach']];
                 }
 
                 foreach ($data['attach'] as $attachment) {
 
                     if (!is_array($attachment)) {
-                        $attachment = array('file' => $attachment);
+                        $attachment = ['file' => $attachment];
                     }
 
                     $attachment['file'] = isset($attachment['file']) ? (string) $attachment['file'] : '';

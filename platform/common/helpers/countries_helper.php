@@ -9,7 +9,7 @@ if (!function_exists('country_flag')) {
 
     function country_flag($country_code) {
 
-        static $cache = array();
+        static $cache = [];
 
         // Mostly a two letter ISO 3166-1 code is expected here.
         $country_code = (string) $country_code;

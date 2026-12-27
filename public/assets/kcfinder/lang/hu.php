@@ -4,7 +4,7 @@
   * Dubravszky József <joe@chilicreative.hu>
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Hungarian",
     '_native' => "Magyar",
@@ -129,4 +129,4 @@ $lang = array(
     "Next" => "Következő",
     "Confirmation" => "Megerősítés",
     "Warning" => "Figyelem"
-);
+];

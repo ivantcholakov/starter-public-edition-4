@@ -42,14 +42,14 @@ function print_d($var, $options = false)
 {
 	if (is_bool($options))
 	{
-		$options = array('methods' => $options);
+		$options = ['methods' => $options];
 	}
 
 	$options['recursive'] = isset($options['recursive']) ? $options['recursive'] : false;
 
 	$ret = '';
 
-	$css = array(
+	$css = [
 		'holder' => 'border: 1px solid #ddd; padding: 6px; background: #fff; float: left; margin: 3px; font-size: 11px; font-family:Lucida Console, Monaco, monospace;',
 		'table' => 'border: 1px solid #ddd; border-collapse:collapse;',
 		'table-methods' => 'margin-top: 4px; width: 100%;',
@@ -73,7 +73,7 @@ function print_d($var, $options = false)
 		'type-resource' => 'font-weight: bold; max-width: 250px; color: #bbb;',
 		'void' => 'font-style: italic; color: #bbb;',
 		'emptystring' => 'color: #bbb; font-style: italic; font-weight: normal;'
-	);
+	];
 
 	if (!$options['recursive'])
 	{
@@ -169,7 +169,7 @@ function print_d($var, $options = false)
 		 			$v_type = strtolower(gettype($v));
 
 		 			if ($v_type === 'object' || $v_type === 'array')
-		 				$v = print_d($v, array('recursive' => true));
+		 				$v = print_d($v, ['recursive' => true]);
 		 			else if ($v_type === 'boolean')
 		 				$v = $v ? 'TRUE' : 'FALSE';
 		 			else if ($v_type === 'string' && $v === '')

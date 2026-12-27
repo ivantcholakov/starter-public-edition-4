@@ -3,7 +3,7 @@
 /** Afrikaans localization file for KCFinder
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Afrikaans",
     '_native' => "Afrikaans",
@@ -243,4 +243,4 @@ $lang = array(
     "Type" => "Tipe",
     "Select Thumbnails" => "Kies duimnaels",
     "Download files" => "Laai lêers af",
-);
+];

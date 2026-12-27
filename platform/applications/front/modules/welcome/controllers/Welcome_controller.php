@@ -25,34 +25,34 @@ class Welcome_controller extends Base_Controller {
 
         // Collecting diagnostics data.
 
-        $writable_folders = array(
+        $writable_folders = [
 
             'platform/writable/' =>
-                array(
+                [
                     'path' => WRITABLEPATH,
                     'is_writable' => NULL
-                ),
+                ],
             'platform/upload/' =>
-                array(
+                [
                     'path' => PLATFORM_UPLOAD_PATH,
                     'is_writable' => NULL
-                ),
+                ],
             'public/upload/' =>
-                array(
+                [
                     'path' => PUBLIC_UPLOAD_PATH,
                     'is_writable' => NULL
-                ),
+                ],
             'public/cache/' =>
-                array(
+                [
                     'path' => PUBLIC_CACHE_PATH,
                     'is_writable' => NULL
-                ),
+                ],
             'public/editor/' =>
-                array(
+                [
                     'path' => DEFAULTFCPATH.'editor/',
                     'is_writable' => NULL
-                ),
-        );
+                ],
+        ];
 
         foreach ($writable_folders as $key => $folder) {
 
@@ -61,7 +61,7 @@ class Welcome_controller extends Base_Controller {
 
         // Diagnostics data decoration.
 
-        $diagnostics = array();
+        $diagnostics = [];
 
         //----------------------------------------------------------------------
 

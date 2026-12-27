@@ -22,11 +22,11 @@ class Ajax_controller extends Base_Authenticated_Ajax_Controller {
         $success = false;
         $feedback_message = null;
 
-        $result = array(
+        $result = [
             'i' => & $i,
             'success' => & $success,
             'feedback_message' => & $feedback_message,
-        );
+        ];
 
         if ($i == '') {
 

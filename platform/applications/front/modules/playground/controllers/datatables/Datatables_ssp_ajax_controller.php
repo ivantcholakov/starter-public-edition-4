@@ -24,40 +24,40 @@ class Datatables_ssp_ajax_controller extends Base_Ajax_Controller {
 
         $this->output->set_header('Content-Type: application/json; charset=utf-8');
 
-        $columns = array(
-            array(
+        $columns = [
+            [
                 'db' => 'id',
                 'dt' => 'id',
                 'exact_match' => true   // An instruction to the individual filter, it forces WHERE instead of LIKE clause.
-            ),
-            array(
+            ],
+            [
                 'db' => 'code',
                 'dt' => 'code',
-                'formatter' => array($this, '_formatter_code')
-            ),
-            array(
+                'formatter' => [$this, '_formatter_code']
+            ],
+            [
                 'db' => 'name',
                 'dt' => 'name',
-                'formatter' => array($this, '_formatter_name')
-            ),
-            array(
+                'formatter' => [$this, '_formatter_name']
+            ],
+            [
                 'dt' => 'flag',
-                'formatter' => array($this, '_formatter_flag')
-            ),
-            array(
+                'formatter' => [$this, '_formatter_flag']
+            ],
+            [
                 'db' => 'latitude',
-            ),
-            array(
+            ],
+            [
                 'db' => 'longitude',
-            ),
-            array(
+            ],
+            [
                 'db' => 'link',
-            ),
-            array(
+            ],
+            [
                 'dt' => 'actions',
-                'formatter' => array($this, '_formatter_actions')
-            ),
-        );
+                'formatter' => [$this, '_formatter_actions']
+            ],
+        ];
 
         $this->output->set_output(
 
@@ -87,7 +87,7 @@ class Datatables_ssp_ajax_controller extends Base_Ajax_Controller {
 
     public function _formatter_actions($value, $item) {
 
-        $result = array();
+        $result = [];
 
         $gmap_url = gmap_url($item['latitude'], $item['longitude'], 6);
 

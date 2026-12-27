@@ -5,7 +5,7 @@
   * E-mail: dark@darklab.ru
   */
 
-$lang = array(
+$lang = [
 
     '_lang' => "Russian",
     '_native' => "Русский",
@@ -130,4 +130,4 @@ $lang = array(
     "Next" => "Следующий",
     "Confirmation" => "Подтверждение",
     "Warning" => "Предупреждение",
-);
+];

@@ -11,4 +11,4 @@
 // http://stackoverflow.com/questions/12685995/cant-find-typescript-compiler-command-tsc-is-not-valid
 
 // The Default Command Line Options (tsc)
-$config['options'] = array();
+$config['options'] = [];

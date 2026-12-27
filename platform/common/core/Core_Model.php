@@ -85,18 +85,18 @@ class Core_Model extends CI_Model
      * The various callbacks available to the model. Each are
      * simple lists of method names (methods will be run on $this).
      */
-    protected $before_create = array();
-    protected $after_create = array();
-    protected $before_update = array();
-    protected $after_update = array();
-    protected $before_get = array();
-    protected $after_get = array();
-    protected $before_delete = array();
-    protected $after_delete = array();
-    protected $before_dropdown = array();
-    protected $after_dropdown = array();
+    protected $before_create = [];
+    protected $after_create = [];
+    protected $before_update = [];
+    protected $after_update = [];
+    protected $before_get = [];
+    protected $after_get = [];
+    protected $before_delete = [];
+    protected $after_delete = [];
+    protected $before_dropdown = [];
+    protected $after_dropdown = [];
 
-    protected $callback_parameters = array();
+    protected $callback_parameters = [];
 
     /**
      * Support for skip_observers() scope.
@@ -106,7 +106,7 @@ class Core_Model extends CI_Model
     /**
      * Protected, non-modifiable attributes
      */
-    protected $protected_attributes = array();
+    protected $protected_attributes = [];
 
     /**
      * If this flag is TRUE before insert and before update, non-existent
@@ -119,16 +119,16 @@ class Core_Model extends CI_Model
      * Relationship arrays. Use flat strings for defaults or string
      * => array to customise the class name and primary key
      */
-    protected $belongs_to = array();
-    protected $has_many = array();
+    protected $belongs_to = [];
+    protected $has_many = [];
 
-    protected $_with = array();
+    protected $_with = [];
 
     /**
      * An array of validation rules. This needs to be the same format
      * as validation rules passed to the Form_validation library.
      */
-    protected $validate = array();
+    protected $validate = [];
 
     /**
      * Optionally skip the validation. Used in conjunction with
@@ -368,7 +368,7 @@ class Core_Model extends CI_Model
 
         $row = $get
             ? $get->{$this->_return_type()}()
-            : ($this->_temporary_return_type == 'array' ? array() : null);
+            : ($this->_temporary_return_type == 'array' ? [] : null);
 
         $row = $this->trigger('after_get', $row);
 
@@ -395,7 +395,7 @@ class Core_Model extends CI_Model
     {
         $args = func_get_args();
 
-        return call_user_func_array(array($this, 'get_by'), $args);
+        return call_user_func_array([$this, 'get_by'], $args);
     }
 
     /**
@@ -426,7 +426,7 @@ class Core_Model extends CI_Model
     {
         $args = func_get_args();
 
-        return call_user_func_array(array($this, 'get_many_by'), $args);
+        return call_user_func_array([$this, 'get_many_by'], $args);
     }
 
     /**
@@ -453,7 +453,7 @@ class Core_Model extends CI_Model
 
         $result = $get
             ? $get->{$this->_return_type(1)}()
-            : array();
+            : [];
 
         foreach ($result as $key => &$row)
         {
@@ -519,7 +519,7 @@ class Core_Model extends CI_Model
         $return_sql = $this->qb_as_sql;
         $skip_observers = $this->_temporary_skip_observers;
 
-        $ids = array();
+        $ids = [];
 
         foreach ($data as $key => $row)
         {
@@ -572,7 +572,7 @@ class Core_Model extends CI_Model
 
             $result = $this->_database->update($this->_table);
 
-            $this->trigger('after_update', array($data, $result, $primary_value));
+            $this->trigger('after_update', [$data, $result, $primary_value]);
 
             $this->_reset_state();
 
@@ -616,7 +616,7 @@ class Core_Model extends CI_Model
 
             $result = $this->_database->update($this->_table);
 
-            $this->trigger('after_update', array($data, $result, $primary_values));
+            $this->trigger('after_update', [$data, $result, $primary_values]);
 
             $this->_reset_state();
 
@@ -673,7 +673,7 @@ class Core_Model extends CI_Model
 
             $result = $this->_database->update($this->_table);
 
-            $this->trigger('after_update', array($data, $result));
+            $this->trigger('after_update', [$data, $result]);
 
             $this->_reset_state();
 
@@ -725,7 +725,7 @@ class Core_Model extends CI_Model
 
             $result = $this->_database->update($this->_table);
 
-            $this->trigger('after_update', array($data, $result));
+            $this->trigger('after_update', [$data, $result]);
 
             $this->_reset_state();
 
@@ -761,7 +761,7 @@ class Core_Model extends CI_Model
 
         $result = $this->_database->update($this->_table);
 
-        $this->trigger('after_update', array($data, $result));
+        $this->trigger('after_update', [$data, $result]);
 
         $this->_reset_state();
 
@@ -791,7 +791,7 @@ class Core_Model extends CI_Model
                 return $this->_return_sql('update');
             }
 
-            $result = $this->_database->update($this->_table, array( $this->soft_delete_key_full => TRUE ));
+            $result = $this->_database->update($this->_table, [ $this->soft_delete_key_full => TRUE ]);
         }
         else
         {
@@ -842,7 +842,7 @@ class Core_Model extends CI_Model
             }
 
             $result = $this->_database
-                ->update($this->_table, array( $this->soft_delete_key_full => TRUE ));
+                ->update($this->_table, [ $this->soft_delete_key_full => TRUE ]);
         }
         else
         {
@@ -885,7 +885,7 @@ class Core_Model extends CI_Model
                 return $this->_return_sql('update');
             }
 
-            $result = $this->_database->update($this->_table, array( $this->soft_delete_key_full => TRUE ));
+            $result = $this->_database->update($this->_table, [ $this->soft_delete_key_full => TRUE ]);
         }
         else
         {
@@ -925,7 +925,7 @@ class Core_Model extends CI_Model
                 return $this->_return_sql('update');
             }
 
-            $result = $this->_database->update($this->_table, array( $this->soft_delete_key_full => TRUE ));
+            $result = $this->_database->update($this->_table, [ $this->soft_delete_key_full => TRUE ]);
         }
         else
         {
@@ -994,7 +994,7 @@ class Core_Model extends CI_Model
             if (is_string($value))
             {
                 $relationship = $value;
-                $options = array( 'primary_key' => $value . '_id', 'model' => $value . '_model' );
+                $options = [ 'primary_key' => $value . '_id', 'model' => $value . '_model' ];
             }
             else
             {
@@ -1021,7 +1021,7 @@ class Core_Model extends CI_Model
             if (is_string($value))
             {
                 $relationship = $value;
-                $options = array( 'primary_key' => singular($this->_table) . '_id', 'model' => singular($value) . '_model' );
+                $options = [ 'primary_key' => singular($this->_table) . '_id', 'model' => singular($value) . '_model' ];
             }
             else
             {
@@ -1098,7 +1098,7 @@ class Core_Model extends CI_Model
 
         $row = $get
             ? $get->row_array()
-            : array();
+            : [];
 
         $result = isset($row[$this->primary_key]);
 
@@ -1157,14 +1157,14 @@ class Core_Model extends CI_Model
             $value = $args[0];
         }
 
-        $this->trigger('before_dropdown', array( $key, $value ));
+        $this->trigger('before_dropdown', [ $key, $value ]);
 
         if ($this->soft_delete && $this->_temporary_with_deleted !== TRUE)
         {
             $this->_database->where($this->soft_delete_key_full, (bool)$this->_temporary_only_deleted);
         }
 
-        $this->_database->select(array($key, $value));
+        $this->_database->select([$key, $value]);
 
         if ($this->qb_as_sql)
         {
@@ -1177,7 +1177,7 @@ class Core_Model extends CI_Model
 
         $result = $get
             ? $get->result_array()
-            : array();
+            : [];
 
         if ($this->_function_exists_array_column)
         {
@@ -1185,7 +1185,7 @@ class Core_Model extends CI_Model
         }
         else
         {
-            $options = array();
+            $options = [];
 
             foreach ($result as $row)
             {
@@ -1354,7 +1354,7 @@ class Core_Model extends CI_Model
 
             if (empty($this->_fields))
             {
-                $this->_fields = array();
+                $this->_fields = [];
             }
         }
 
@@ -2244,7 +2244,7 @@ class Core_Model extends CI_Model
                     $this->callback_parameters = explode(',', $matches[3]);
                 }
 
-                $data = call_user_func_array(array($this, $method), array($data, $last));
+                $data = call_user_func_array([$this, $method], [$data, $last]);
             }
         }
 
@@ -2488,7 +2488,7 @@ class Core_Model extends CI_Model
      */
     protected function _reset_state()
     {
-        $this->_with = array();
+        $this->_with = [];
         $this->_temporary_return_type = $this->return_type;
         $this->_temporary_with_deleted = FALSE;
         $this->_temporary_only_deleted = FALSE;
@@ -2578,12 +2578,12 @@ class Core_Model extends CI_Model
     {
         if (method_exists($this->common_module_extender, $name))
         {
-            return call_user_func_array(array($this->common_module_extender, $name), $arguments);
+            return call_user_func_array([$this->common_module_extender, $name], $arguments);
         }
 
         if (method_exists(CI::$APP, $name))
         {
-            return call_user_func_array(array(CI::$APP, $name), $arguments);
+            return call_user_func_array([CI::$APP, $name], $arguments);
         }
 
         throw new Exception('Core_Model:There is no such method: ' . $name);

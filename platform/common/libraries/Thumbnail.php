@@ -71,7 +71,7 @@ class Thumbnail {
     // Overrides no_crop property.
     protected $force_crop;
 
-    public function __construct($config = array()) {
+    public function __construct($config = []) {
 
         $this->ci = & get_instance();
 
@@ -80,7 +80,7 @@ class Thumbnail {
             ->helper('url')
         ;
 
-        $this->defaults = array(
+        $this->defaults = [
 
             'image_base_url' => default_base_url(),
             'image_base_path' => DEFAULTFCPATH,
@@ -88,14 +88,14 @@ class Thumbnail {
             'image_public_cache_path' => PUBLIC_CACHE_PATH.'thumbnails/',
             'image_public_cache_url' => PUBLIC_CACHE_URL.'thumbnails/',
 
-            'enable_dynamic_output' => array(),
+            'enable_dynamic_output' => [],
 
             'bg_r' => 255,
             'bg_g' => 255,
             'bg_b' => 255,
             'bg_alpha' => 127,
 
-            'enable_watermark' => array(),
+            'enable_watermark' => [],
             'wm_enabled_min_w' => 100,
             'wm_enabled_min_h' => 50,
 
@@ -119,10 +119,10 @@ class Thumbnail {
             'wm_y_transp' => false,
 
             'force_crop' => false,
-        );
+        ];
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         $this->defaults = array_merge($this->defaults, $config);
@@ -130,10 +130,10 @@ class Thumbnail {
         $this->initialize($this->defaults);
     }
 
-    public function initialize($config = array()) {
+    public function initialize($config = []) {
 
         if (!is_array($config)) {
-            $config = array();
+            $config = [];
         }
 
         if (isset($config['image_base_path'])) {
@@ -278,7 +278,7 @@ class Thumbnail {
 
                     } else {
 
-                        $this->{$key} = array();
+                        $this->{$key} = [];
                     }
 
                     break;
@@ -316,7 +316,7 @@ class Thumbnail {
 
         if (is_array($src)) {
 
-            $src = array_only($src, array('src', 'width', 'w', 'height', 'h', 'no_crop', 'keep_canvas_size', 'dynamic_output'));
+            $src = array_only($src, ['src', 'width', 'w', 'height', 'h', 'no_crop', 'keep_canvas_size', 'dynamic_output']);
 
             if (isset($src['width'])) {
                 $width = $src['width'];
@@ -568,7 +568,7 @@ class Thumbnail {
 
             // Resize the image and write it to destination file.
 
-            $config = array();
+            $config = [];
             $config['source_image'] = $src_path;
             $config['dynamic_output'] = false;
             $config['new_image'] = $cached_image_file;
@@ -636,7 +636,7 @@ class Thumbnail {
 
                 $this->ci->image_lib->clear();
 
-                $config = array();
+                $config = [];
                 $config['source_image'] = $backgrund_image;
                 $config['wm_type'] = 'overlay';
                 $config['wm_overlay_path'] = $cached_image_file;
@@ -700,7 +700,7 @@ class Thumbnail {
 
                 if ($has_watermark) {
 
-                    $config = array();
+                    $config = [];
                     $config['source_image'] = $cached_image_file;
                     $config['dynamic_output'] = false;
                     $config['new_image'] = $cached_image_file;
@@ -742,29 +742,29 @@ class Thumbnail {
 
         if ($public) {
 
-            return array(
+            return [
                 'path' => $cached_image_file,
                 'url' => $this->image_public_cache_url.$image_cache_subdirectory.'/'.pathinfo($cached_image_file, PATHINFO_BASENAME),
-            );
+            ];
         }
 
         $uri = 'thumbnail';
 
-        $url = http_build_url(default_base_url($uri), array(
-                'query' => http_build_query(array(
+        $url = http_build_url(default_base_url($uri), [
+                'query' => http_build_query([
                     'src' => $src,
                     'w' => $width,
                     'h' => $height,
                     'no_crop' => $no_crop_saved ? 0 : 1,
                     'keep_canvas_size' => $keep_canvas_size ? 0 : 1
-                )
+                ]
             )
-        ), HTTP_URL_JOIN_QUERY);
+        ], HTTP_URL_JOIN_QUERY);
 
-        return array(
+        return [
             'path' => $cached_image_file,
             'url' => $url,
-        );
+        ];
     }
 
     public function delete($src_path) {
@@ -842,7 +842,7 @@ class Thumbnail {
 
     protected function _get_image_defaults() {
 
-        return array_only(get_object_vars($this),array(
+        return array_only(get_object_vars($this),[
             'bg_r',
             'bg_g',
             'bg_b',
@@ -871,7 +871,7 @@ class Thumbnail {
             'wm_y_transp',
 
             'force_crop',
-        ));
+        ]);
     }
 
     // http://ernieleseberg.com/php-image-output-and-browser-caching/

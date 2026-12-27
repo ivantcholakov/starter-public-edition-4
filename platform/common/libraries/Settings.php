@@ -9,8 +9,8 @@ class Settings {
 
     public $encryption;
 
-    protected $settings = array();
-    protected $encrypted_settings = array();
+    protected $settings = [];
+    protected $encrypted_settings = [];
 
     protected $ci;
     protected $settings_model;
@@ -28,7 +28,7 @@ class Settings {
         $this->encryption = $this->ci->settings_encryption;
 
         $encryption_key = $this->ci->config->item('encryption_key_for_settings');
-        $this->encryption->initialize(array('cipher' => 'aes-128', 'mode' => 'cbc', 'key' => $encryption_key));
+        $this->encryption->initialize(['cipher' => 'aes-128', 'mode' => 'cbc', 'key' => $encryption_key]);
 
         $this->refresh();
     }
@@ -54,7 +54,7 @@ class Settings {
 
         if (is_array($key)) {
 
-            $result = array();
+            $result = [];
 
             foreach ($key as $k) {
                 $result[$k] = $this->get($k, $hide_encrypted);
@@ -92,7 +92,7 @@ class Settings {
 
         if (is_array($key)) {
 
-            $result = array();
+            $result = [];
 
             foreach ($key as $k) {
                 $result[$k] = $this->lang($k, $language, $hide_encrypted);
@@ -215,7 +215,7 @@ class Settings {
         }
 
         $id = $this->settings_model->select('id')->where('name', $key)->as_value()->first();
-        $data = array('name' => $key, 'value' => $value);
+        $data = ['name' => $key, 'value' => $value];
 
         if ($id === null) {
             $this->settings_model->insert($data);
@@ -261,8 +261,8 @@ class Settings {
     // Reads all the settings from database and holds them within memory.
     public function refresh() {
 
-        $this->settings = array();
-        $this->encrypted_settings = array();
+        $this->settings = [];
+        $this->encrypted_settings = [];
 
         if (!$this->settings_model->table_exists()) {
             return $this;

@@ -27,62 +27,62 @@ class Datatables_ssp_2_ajax_controller extends Base_Ajax_Controller {
 
         $this->output->set_header('Content-Type: application/json; charset=utf-8');
 
-        $columns = array(
-            array(
+        $columns = [
+            [
                 'db' => 'id',
                 'dt' => 'id',
                 'exact_match' => true   // An instruction to the individual filter, it forces WHERE instead of LIKE clause.
-            ),
-            array(
+            ],
+            [
                 'db' => 'code',
                 'dt' => 'code',
-                'formatter' => array($this, '_formatter_code')
-            ),
-            array(
+                'formatter' => [$this, '_formatter_code']
+            ],
+            [
                 'db' => 'name',
                 'dt' => 'name',
-                'formatter' => array($this, '_formatter_name')
-            ),
-            array(
+                'formatter' => [$this, '_formatter_name']
+            ],
+            [
                 'dt' => 'flag',
-                'formatter' => array($this, '_formatter_flag')
-            ),
-            array(
+                'formatter' => [$this, '_formatter_flag']
+            ],
+            [
                 'dt' => 'display_order',
                 'db' => 'display_order',
-            ),
-            array(
+            ],
+            [
                 'db' => 'latitude',
-            ),
-            array(
+            ],
+            [
                 'db' => 'longitude',
-            ),
-            array(
+            ],
+            [
                 'db' => 'link',
-            ),
-        );
+            ],
+        ];
 
-        $columns = array_merge($columns, array(
-            array(
+        $columns = array_merge($columns, [
+            [
                 'dt' => 'action_reorder',
-                'formatter' => array($this, '_formatter_action_reorder')
-            ),
-            array(
+                'formatter' => [$this, '_formatter_action_reorder']
+            ],
+            [
                 'dt' => 'action_up_or_down',
-                'formatter' => array($this, '_formatter_action_up_or_down')
-            ),
-            array(
+                'formatter' => [$this, '_formatter_action_up_or_down']
+            ],
+            [
                 'dt' => 'actions',
-                'formatter' => array($this, '_formatter_actions')
-            ),
-        ));
+                'formatter' => [$this, '_formatter_actions']
+            ],
+        ]);
 
-        $columns = array_merge($columns, array(
-            array(
+        $columns = array_merge($columns, [
+            [
                 'dt' => 'DT_RowId',
-                'formatter' => array($this, '_formatter_DT_RowId')
-            ),
-        ));
+                'formatter' => [$this, '_formatter_DT_RowId']
+            ],
+        ]);
 
         $this->datatable->set_columns($columns);
         $this->has_order = $this->datatable->has_order();
@@ -136,7 +136,7 @@ class Datatables_ssp_2_ajax_controller extends Base_Ajax_Controller {
 
     public function _formatter_actions($value, $item) {
 
-        $result = array();
+        $result = [];
 
         $gmap_url = gmap_url($item['latitude'], $item['longitude'], 6);
 
@@ -263,10 +263,10 @@ class Datatables_ssp_2_ajax_controller extends Base_Ajax_Controller {
 
                     if (!empty($item_test)) {
 
-                        $this->countries->where('display_order >=', $new_order)->with_deleted()->skip_observers()->update_all(array('display_order' => 'display_order + 1'), false);
+                        $this->countries->where('display_order >=', $new_order)->with_deleted()->skip_observers()->update_all(['display_order' => 'display_order + 1'], false);
                     }
 
-                    $this->countries->skip_observers()->update($id, array('display_order' => $new_order));
+                    $this->countries->skip_observers()->update($id, ['display_order' => $new_order]);
 
                     $success = true;
 
@@ -283,10 +283,10 @@ class Datatables_ssp_2_ajax_controller extends Base_Ajax_Controller {
                     if (!empty($item_test)) {
 
                         $new_order = $order_next;
-                        $this->countries->where('display_order >=', $new_order)->with_deleted()->skip_observers()->update_all(array('display_order' => 'display_order + 1'), false);
+                        $this->countries->where('display_order >=', $new_order)->with_deleted()->skip_observers()->update_all(['display_order' => 'display_order + 1'], false);
                     }
 
-                    $this->countries->skip_observers()->update($id, array('display_order' => $new_order));
+                    $this->countries->skip_observers()->update($id, ['display_order' => $new_order]);
 
                     $success = true;
                 }

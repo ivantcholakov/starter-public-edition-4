@@ -38,7 +38,7 @@ class Kcaptcha {
     /**
      * The constructor.
      */
-    public function __construct($config = array()) {
+    public function __construct($config = []) {
 
         $this->ci = get_instance();
         $this->ci->load->helper('url');
@@ -82,8 +82,8 @@ class Kcaptcha {
         // CAPTCHA image colors (RGB, 0-255)
         //$foreground_color = array(0, 0, 0);
         //$background_color = array(220, 230, 255);
-        $foreground_color = array(mt_rand(0, 80), mt_rand(0, 80), mt_rand(0, 80));
-        $background_color = array(mt_rand(220, 255), mt_rand(220, 255), mt_rand(220, 255));
+        $foreground_color = [mt_rand(0, 80), mt_rand(0, 80), mt_rand(0, 80)];
+        $background_color = [mt_rand(220, 255), mt_rand(220, 255), mt_rand(220, 255)];
 
         $foreground_color_saved = $foreground_color;
         $background_color_saved = $background_color;
@@ -145,7 +145,7 @@ class Kcaptcha {
 
         extract($this->config);
 
-        $fonts = array();
+        $fonts = [];
 
         $fontsdir_absolute = dirname(__FILE__).'/'.$fontsdir;
 
@@ -178,7 +178,7 @@ class Kcaptcha {
             $fontfile_width = imagesx($font);
             $fontfile_height = imagesy($font) - 1;
 
-            $font_metrics = array();
+            $font_metrics = [];
             $symbol = 0;
             $reading_symbol = false;
 
@@ -189,7 +189,7 @@ class Kcaptcha {
 
                 if (!$reading_symbol && !$transparent) {
 
-                    $font_metrics[$alphabet[$symbol]] = array('start' => $i);
+                    $font_metrics[$alphabet[$symbol]] = ['start' => $i];
                     $reading_symbol = true;
 
                     continue;

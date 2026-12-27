@@ -58,10 +58,10 @@ class browser extends uploader {
 
         // Remove temporary zip downloads if exists
         if (!$this->config['disabled']) {
-            $files = dir::content($this->config['uploadDir'], array(
+            $files = dir::content($this->config['uploadDir'], [
                 'types' => "file",
                 'pattern' => '/^.*\.zip$/i'
-            ));
+            ]);
 
             if (is_array($files) && count($files)) {
                 $time = time();
@@ -87,13 +87,13 @@ class browser extends uploader {
 
         if ($this->config['disabled']) {
             $message = $this->label("You don't have permissions to browse server.");
-            if (in_array($act, array("browser", "upload")) ||
+            if (in_array($act, ["browser", "upload"]) ||
                 (substr($act, 0, 8) == "download")
             )
                 $this->backMsg($message);
             else {
                 header("Content-Type: text/plain; charset={$this->charset}");
-                die(json_encode(array('error' => $message), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+                die(json_encode(['error' => $message], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
             }
         }
 
@@ -115,7 +115,7 @@ class browser extends uploader {
         // Ajax requests
         } elseif (
             (substr($act, 0, 8) != "download") &&
-            !in_array($act, array("thumb", "upload"))
+            !in_array($act, ["thumb", "upload"])
         )
             header("Content-Type: text/plain; charset={$this->charset}");
 
@@ -141,11 +141,11 @@ class browser extends uploader {
             unset($tree['dirs']);
         $files = $this->getFiles($this->session['dir']);
         $dirWritable = dir::isWritable("{$this->config['uploadDir']}/{$this->session['dir']}");
-        $data = array(
+        $data = [
             'tree' => &$tree,
             'files' => &$files,
             'dirWritable' => $dirWritable
-        );
+        ];
         return json_encode($data);
     }
 
@@ -172,7 +172,7 @@ class browser extends uploader {
             $type = $img->getType();
             $img->close();
 
-            if (in_array($type, array("gif", "jpeg", "png")) &&
+            if (in_array($type, ["gif", "jpeg", "png"]) &&
                 ($image->width <= $this->config['thumbWidth']) &&
                 ($image->height <= $this->config['thumbHeight'])
             ) {
@@ -191,17 +191,17 @@ class browser extends uploader {
     }
 
     protected function act_expand() {
-        return json_encode(array('dirs' => $this->getDirs($this->postDir())));
+        return json_encode(['dirs' => $this->getDirs($this->postDir())]);
     }
 
     protected function act_chDir() {
         $this->postDir(); // Just for existing check
         $this->session['dir'] = "{$this->type}/{$_POST['dir']}";
         $dirWritable = dir::isWritable("{$this->config['uploadDir']}/{$this->session['dir']}");
-        return json_encode(array(
+        return json_encode([
             'files' => $this->getFiles($this->session['dir']),
             'dirWritable' => $dirWritable
-        ));
+        ]);
     }
 
     protected function act_newDir() {
@@ -223,7 +223,7 @@ class browser extends uploader {
         if (file_exists("$dir/$newDir"))
             $this->errorMsg("A file or folder with that name already exists.");
         if (!@mkdir("$dir/$newDir", $this->config['dirPerms']))
-            $this->errorMsg("Cannot create {dir} folder.", array('dir' => $this->htmlData($newDir)));
+            $this->errorMsg("Cannot create {dir} folder.", ['dir' => $this->htmlData($newDir)]);
         return true;
     }
 
@@ -249,7 +249,7 @@ class browser extends uploader {
         $thumbDir = "$this->thumbsTypeDir/{$_POST['dir']}";
         if (is_dir($thumbDir))
             @rename($thumbDir, dirname($thumbDir) . "/$newName");
-        return json_encode(array('name' => $newName));
+        return json_encode(['name' => $newName]);
     }
 
     protected function act_deleteDir() {
@@ -266,7 +266,7 @@ class browser extends uploader {
         $result = !dir::prune($dir, false);
         if (is_array($result) && count($result))
             $this->errorMsg("Failed to delete {count} files/folders.",
-                array('count' => count($result)));
+                ['count' => count($result)]);
         $thumbDir = "$this->thumbsTypeDir/{$_POST['dir']}";
         if (is_dir($thumbDir)) dir::prune($thumbDir);
         return true;
@@ -286,13 +286,13 @@ class browser extends uploader {
             $this->errorMsg("Cannot access or write to upload folder.");
 
         if (is_array($this->file['name'])) {
-            $return = array();
+            $return = [];
             foreach ($this->file['name'] as $i => $name) {
-                $return[] = $this->moveUploadFile(array(
+                $return[] = $this->moveUploadFile([
                     'name' => $name,
                     'tmp_name' => $this->file['tmp_name'][$i],
                     'error' => $this->file['error'][$i]
-                ), $dir);
+                ], $dir);
             }
             return implode("\n", $return);
         } else
@@ -415,7 +415,7 @@ class browser extends uploader {
         )
             $this->errorMsg("Unknown error.");
 
-        $error = array();
+        $error = [];
         foreach($_POST['files'] as $file) {
             $file = path::normalize($file);
             if (substr($file, 0, 1) == ".") continue;
@@ -425,7 +425,7 @@ class browser extends uploader {
             $path = "{$this->config['uploadDir']}/$file";
             if (!$this->checkFilePath($path)) continue;
             $base = basename($file);
-            $replace = array('file' => $this->htmlData($base));
+            $replace = ['file' => $this->htmlData($base)];
             $ext = file::getExtension($base);
             if (!file_exists($path))
                 $error[] = $this->label("The file '{file}' does not exist.", $replace);
@@ -453,7 +453,7 @@ class browser extends uploader {
             }
         }
         if (count($error))
-            return json_encode(array('error' => $error), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+            return json_encode(['error' => $error], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         return true;
     }
 
@@ -467,7 +467,7 @@ class browser extends uploader {
         )
             $this->errorMsg("Unknown error.");
 
-        $error = array();
+        $error = [];
         foreach($_POST['files'] as $file) {
             $file = path::normalize($file);
             if (substr($file, 0, 1) == ".") continue;
@@ -477,7 +477,7 @@ class browser extends uploader {
             $path = "{$this->config['uploadDir']}/$file";
             if (!$this->checkFilePath($path)) continue;
             $base = basename($file);
-            $replace = array('file' => $this->htmlData($base));
+            $replace = ['file' => $this->htmlData($base)];
             $ext = file::getExtension($base);
             if (!file_exists($path))
                 $error[] = $this->label("The file '{file}' does not exist.", $replace);
@@ -505,7 +505,7 @@ class browser extends uploader {
             }
         }
         if (count($error))
-            return json_encode(array('error' => $error), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+            return json_encode(['error' => $error], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         return true;
     }
 
@@ -517,7 +517,7 @@ class browser extends uploader {
         )
             $this->errorMsg("Unknown error.");
 
-        $error = array();
+        $error = [];
         foreach($_POST['files'] as $file) {
             $file = path::normalize($file);
             if (substr($file, 0, 1) == ".") continue;
@@ -527,7 +527,7 @@ class browser extends uploader {
             $path = "{$this->config['uploadDir']}/$file";
             if (!$this->checkFilePath($path)) continue;
             $base = basename($file);
-            $replace = array('file' => $this->htmlData($base));
+            $replace = ['file' => $this->htmlData($base)];
             if (!is_file($path))
                 $error[] = $this->label("The file '{file}' does not exist.", $replace);
             elseif (!@unlink($path))
@@ -538,7 +538,7 @@ class browser extends uploader {
             }
         }
         if (count($error))
-            return json_encode(array('error' => $error), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+            return json_encode(['error' => $error], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         return true;
     }
 
@@ -569,7 +569,7 @@ class browser extends uploader {
         )
             $this->errorMsg("Unknown error.");
 
-        $zipFiles = array();
+        $zipFiles = [];
         foreach ($_POST['files'] as $file) {
             $file = path::normalize($file);
             if ((substr($file, 0, 1) == ".") || (strpos($file, '/') !== false))
@@ -607,7 +607,7 @@ class browser extends uploader {
         )
             $this->errorMsg("Unknown error.");
 
-        $zipFiles = array();
+        $zipFiles = [];
         foreach ($_POST['files'] as $file) {
             $file = path::normalize($file);
             if ((substr($file, 0, 1) == "."))
@@ -644,23 +644,23 @@ class browser extends uploader {
 
     protected function act_check4Update() {
         if ($this->config['denyUpdateCheck'])
-            return json_encode(array('version' => false), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+            return json_encode(['version' => false], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 
         // Caching HTTP request for 6 hours
         if (isset($this->session['checkVersion']) &&
             isset($this->session['checkVersionTime']) &&
             ((time() - $this->session['checkVersionTime']) < 21600)
         )
-            return json_encode(array('version' => $this->session['checkVersion']));
+            return json_encode(['version' => $this->session['checkVersion']]);
 
         $ver = phpGet::get("http://kcfinder.sunhater.com/checkVersion.php");
 
         if (isset($ver) && preg_match('/^\d+\.\d+$/', $ver)) {
             $this->session['checkVersion'] = $ver;
             $this->session['checkVersionTime'] = time();
-            return json_encode(array('version' => $ver));
+            return json_encode(['version' => $ver]);
         } else
-            return json_encode(array('version' => false));
+            return json_encode(['version' => false]);
     }
 
     protected function moveUploadFile($file, $dir) {
@@ -703,8 +703,8 @@ class browser extends uploader {
     protected function getFiles($dir) {
         $thumbDir = "{$this->config['uploadDir']}/{$this->config['thumbsDir']}/$dir";
         $dir = "{$this->config['uploadDir']}/$dir";
-        $return = array();
-        $files = dir::content($dir, array('types' => "file"));
+        $return = [];
+        $files = dir::content($dir, ['types' => "file"]);
         if ($files === false)
             return $return;
 
@@ -722,7 +722,7 @@ class browser extends uploader {
                     $smallThumb =
                         ($size[0] <= $this->config['thumbWidth']) &&
                         ($size[1] <= $this->config['thumbHeight']) &&
-                        in_array($type, array("gif", "jpeg", "png"));
+                        in_array($type, ["gif", "jpeg", "png"]);
                 } else
                     $smallThumb = false;
             } else
@@ -737,7 +737,7 @@ class browser extends uploader {
             $bigIcon = file_exists("themes/{$this->config['theme']}/img/files/big/$ext.png");
             $smallIcon = file_exists("themes/{$this->config['theme']}/img/files/small/$ext.png");
             $thumb = file_exists("$thumbDir/$name");
-            $return[] = array(
+            $return[] = [
                 'name' => stripcslashes($name),
                 'size' => $stat['size'],
                 'mtime' => $stat['mtime'],
@@ -748,7 +748,7 @@ class browser extends uploader {
                 'smallIcon' => $smallIcon,
                 'thumb' => $thumb,
                 'smallThumb' => $smallThumb
-            );
+            ];
         }
         return $return;
     }
@@ -811,8 +811,8 @@ class browser extends uploader {
     }
 
     protected function getDirs($dir) {
-        $dirs = dir::content($dir, array('types' => "dir"));
-        $return = array();
+        $dirs = dir::content($dir, ['types' => "dir"]);
+        $return = [];
         if (is_array($dirs)) {
             $writable = dir::isWritable($dir);
             foreach ($dirs as $cdir) {
@@ -828,7 +828,7 @@ class browser extends uploader {
     protected function getDirInfo($dir, $removable=false) {
         if ((substr(basename($dir), 0, 1) == ".") || !is_dir($dir) || !is_readable($dir))
             return false;
-        $dirs = dir::content($dir, array('types' => "dir"));
+        $dirs = dir::content($dir, ['types' => "dir"]);
         if (is_array($dirs)) {
             foreach ($dirs as $key => $cdir)
                 if (substr(basename($cdir), 0, 1) == ".")
@@ -838,13 +838,13 @@ class browser extends uploader {
             $hasDirs = false;
 
         $writable = dir::isWritable($dir);
-        $info = array(
+        $info = [
             'name' => stripslashes(basename($dir)),
             'readable' => is_readable($dir),
             'writable' => $writable,
             'removable' => $removable && $writable && dir::isWritable(dirname($dir)),
             'hasDirs' => $hasDirs
-        );
+        ];
 
         if ($dir == "{$this->config['uploadDir']}/{$this->session['dir']}")
             $info['current'] = true;
@@ -853,7 +853,7 @@ class browser extends uploader {
     }
 
     protected function output($data=null, $template=null) {
-        if (!is_array($data)) $data = array();
+        if (!is_array($data)) $data = [];
         if ($template === null)
             $template = $this->action;
 
@@ -873,13 +873,13 @@ class browser extends uploader {
     }
 
     protected function errorMsg($message, array $data=null) {
-        if (in_array($this->action, array("thumb", "upload", "download", "downloadDir")))
+        if (in_array($this->action, ["thumb", "upload", "download", "downloadDir"]))
             die($this->label($message, $data));
         if (($this->action === null) || ($this->action == "browser"))
             $this->backMsg($message, $data);
         else {
             $message = $this->label($message, $data);
-            die(json_encode(array('error' => $message), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+            die(json_encode(['error' => $message], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         }
     }
 
@@ -902,11 +902,11 @@ class browser extends uploader {
         $file = tempnam(sys_get_temp_dir(), $filename);
 
         if (phpGet::get($url, $file))
-            $this->moveUploadFile(array(
+            $this->moveUploadFile([
                 'name' => $filename,
                 'tmp_name' => $file,
                 'error' => UPLOAD_ERR_OK
-            ), $dir);
+            ], $dir);
         else
             @unlink($file);
     }
@@ -915,12 +915,12 @@ class browser extends uploader {
         if (isset($this->session['langs']))
             return $this->session['langs'];
 
-        $files = dir::content("lang", array(
+        $files = dir::content("lang", [
             'pattern' => '/^[a-z]{2,3}(\-[a-z]{2})?\.php$/',
             'types' => "file"
-        ));
+        ]);
 
-        $langs = array();
+        $langs = [];
         if (is_array($files))
             foreach ($files as $file) {
                 include $file;
@@ -938,7 +938,7 @@ class browser extends uploader {
 
     // Added by Ivan Tcholakov, 04-JUN-2020.
 
-    protected function callBack($message = '', $data = array()) {
+    protected function callBack($message = '', $data = []) {
 
         $html = '<p>'.html_escape($message).'</p>'.
             '<p>'.json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT).'</p>';

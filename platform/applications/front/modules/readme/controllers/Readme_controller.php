@@ -36,7 +36,7 @@ class Readme_controller extends Base_Controller {
         }
 
         if ($path != '') {
-            $content = $this->load->view($path, null, true, array('markdown' => array('full_path' => true)));
+            $content = $this->load->view($path, null, true, ['markdown' => ['full_path' => true]]);
         }
 
         $this->template

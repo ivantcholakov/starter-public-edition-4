@@ -29,21 +29,21 @@ class Contact_form_widget_controller extends Core_Controller {
         $this->config->load('contact_page', FALSE, TRUE);
     }
 
-    public function _remap($method, $params = array()) {
+    public function _remap($method, $params = []) {
 
         show_404();
     }
 
     public function index() {
 
-        $data = $this->settings->get(array(
+        $data = $this->settings->get([
             'contact_form_has_phone',
             'contact_form_phone_required',
             'contact_form_has_organization',
             'contact_form_organization_required',
-        ));
+        ]);
 
-        $data['mailer_error_html'] = $this->load->view('messages_html', array('success' => false, 'message' => $this->lang->line('mailer_error').' (AJAX)'), true);
+        $data['mailer_error_html'] = $this->load->view('messages_html', ['success' => false, 'message' => $this->lang->line('mailer_error').' (AJAX)'], true);
 
         $this->load->view('contact_form_widget', $data);
     }

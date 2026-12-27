@@ -10,22 +10,22 @@ $config['uploadDir'] = resolve_path(DEFAULTFCPATH.'editor/');
 $config['dirPerms'] = DIR_WRITE_MODE;
 $config['filePerms'] = FILE_WRITE_MODE;
 
-$config['access'] = array(
+$config['access'] = [
 
-    'files' => array(
+    'files' => [
         'upload' => true,
         'delete' => true,
         'copy' => true,
         'move' => true,
         'rename' => true
-    ),
+    ],
 
-    'dirs' => array(
+    'dirs' => [
         'create' => true,
         'delete' => true,
         'rename' => true
-    )
-);
+    ]
+];
 
 $config['deniedExts'] = 'exe com msi bat cgi pl php phps phtml php3 php4 php5 php6 py pyc pyo pcgi pcgi3 pcgi4 pcgi5 pchi6';
 // Native CKEditor types
@@ -37,15 +37,15 @@ $config['types']['file'] = '';
 $config['types']['media'] = 'swf flv avi mpg mpeg qt mov wmv asf rm';
 $config['types']['image'] = '*img';
 
-$config['filenameChangeChars'] = array(/*
+$config['filenameChangeChars'] = [/*
     ' ' => "_",
     ':' => "."
-*/);
+*/];
 
-$config['dirnameChangeChars'] = array(/*
+$config['dirnameChangeChars'] = [/*
     ' ' => "_",
     ':' => "."
-*/);
+*/];
 
 $config['mime_magic'] = '';
 $config['maxImageWidth'] = 0;
