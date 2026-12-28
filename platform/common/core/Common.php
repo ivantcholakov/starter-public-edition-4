@@ -413,7 +413,10 @@ if (!function_exists('esc')) {
 
             $twig = & _get_simple_twig_instance($charset);
 
-            $data = call_user_func($twig->getFilter('escape')->getCallable(), $twig, $data, $context);
+            $data =
+                $twig
+                    ->getRuntime(\Twig\Runtime\EscaperRuntime::class)
+                    ->escape($data, $context);
         }
 
         return $data;
